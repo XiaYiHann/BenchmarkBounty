@@ -1,0 +1,1864 @@
+{
+  "format": "benchmark-bounty/2",
+  "market": {
+    "contract": {
+      "order": "6434698e18f3ed9978eb5491d24411ee",
+      "benchmark": {
+        "task": "vsr-math500",
+        "protocol": "bb-community-2",
+        "rows": 5709,
+        "records_sha256": "3cc77470877cbd0bb44d157518aaaa9c10f18c0edcbf0b9549a4f41c60f1c3eb",
+        "graders": {
+          "v1": "261a73947e07f9b46bed686869e8b923a51013cc079fa60e8acd0b969ce5c6e9",
+          "v2": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5"
+        },
+        "roots": [
+          "vsr/normalized-string-vs-exact-rational"
+        ],
+        "oracle": "exact rational value",
+        "implementation": "signed-miners-v1",
+        "synthetic": false
+      },
+      "registry": {
+        "1": "5FvRmMdYcPsgCD4gddQqwunrTRFf3rfqDfgZqz7AqLhgp8Gn",
+        "2": "5DccoGy3feDBQEq8dMGqGdnYBFFRy1RJPG7hiR7ZgRDVpVi8",
+        "3": "5FqTmh7JBrLiFyFY5d13VoKvWvSiHtCQV2fD6ZH6q8npPxF3",
+        "4": "5G6TZXxbzZqWKorAfJ1WKA5qdvLy1PdSdba4NBQwbzUEintW"
+      },
+      "seed": 0,
+      "policies": {
+        "3": "cross",
+        "4": "symbolic"
+      },
+      "draw_commitments": {
+        "v1": "83aa4cd9c1a28f226af3f1b9352345331fa5745cb2a91d578cbd85390e51fc66",
+        "v2": "44379ab8185b652c9cfa950da0482c4ec8fbb85818cd05a90702d0f714a7a7fa"
+      },
+      "roles": {
+        "1": "challenge",
+        "2": "challenge",
+        "3": "audit",
+        "4": "audit"
+      },
+      "version_order": [
+        "v1",
+        "v2"
+      ],
+      "budget": 10000,
+      "priority": "first valid sealed position, split simultaneous ties",
+      "audit_per_version_per_uid": 750,
+      "bounty": 7000,
+      "units": "hundredths of one simulated point",
+      "max_reports": 3,
+      "sample_size": 64,
+      "call_timeout": 60,
+      "chain": {
+        "network": "local",
+        "genesis": "0x200021ae80ab9a7b0865522207969eccce83d3a22b982533dbd66d756c333028",
+        "netuid": 2,
+        "registered_at": 479,
+        "uid_by_actor": {
+          "1": 1,
+          "2": 2,
+          "3": 3,
+          "4": 4
+        },
+        "validator_uid": 0
+      }
+    },
+    "validator": "5FF9WmqSGmGkN2nvrPJVL96A1s1chYBTcAdgu9hHpq5MzcG2",
+    "transcript": [
+      {
+        "op": "commit",
+        "uid": "1",
+        "version": "v1",
+        "request": {
+          "headers": {
+            "X-Bittensor-Version": "1",
+            "X-Bittensor-Hotkey": "5FF9WmqSGmGkN2nvrPJVL96A1s1chYBTcAdgu9hHpq5MzcG2",
+            "X-Bittensor-Nonce": "1797144891945287208",
+            "X-Bittensor-Signature": "0x0c7534f7af95c5c7df84478b1f6bbd7a800ea92444e449196e5eef7eada5d506a7c6555f1f0a7d25d07a2af42e38e23f7677327952998ff04544b43b0d6d9b8d",
+            "X-Bittensor-Receiver": "5FvRmMdYcPsgCD4gddQqwunrTRFf3rfqDfgZqz7AqLhgp8Gn"
+          },
+          "body": {
+            "contract": {
+              "order": "6434698e18f3ed9978eb5491d24411ee",
+              "benchmark": {
+                "task": "vsr-math500",
+                "protocol": "bb-community-2",
+                "rows": 5709,
+                "records_sha256": "3cc77470877cbd0bb44d157518aaaa9c10f18c0edcbf0b9549a4f41c60f1c3eb",
+                "graders": {
+                  "v1": "261a73947e07f9b46bed686869e8b923a51013cc079fa60e8acd0b969ce5c6e9",
+                  "v2": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5"
+                },
+                "roots": [
+                  "vsr/normalized-string-vs-exact-rational"
+                ],
+                "oracle": "exact rational value",
+                "implementation": "signed-miners-v1",
+                "synthetic": false
+              },
+              "registry": {
+                "1": "5FvRmMdYcPsgCD4gddQqwunrTRFf3rfqDfgZqz7AqLhgp8Gn",
+                "2": "5DccoGy3feDBQEq8dMGqGdnYBFFRy1RJPG7hiR7ZgRDVpVi8",
+                "3": "5FqTmh7JBrLiFyFY5d13VoKvWvSiHtCQV2fD6ZH6q8npPxF3",
+                "4": "5G6TZXxbzZqWKorAfJ1WKA5qdvLy1PdSdba4NBQwbzUEintW"
+              },
+              "seed": 0,
+              "policies": {
+                "3": "cross",
+                "4": "symbolic"
+              },
+              "draw_commitments": {
+                "v1": "83aa4cd9c1a28f226af3f1b9352345331fa5745cb2a91d578cbd85390e51fc66",
+                "v2": "44379ab8185b652c9cfa950da0482c4ec8fbb85818cd05a90702d0f714a7a7fa"
+              },
+              "roles": {
+                "1": "challenge",
+                "2": "challenge",
+                "3": "audit",
+                "4": "audit"
+              },
+              "version_order": [
+                "v1",
+                "v2"
+              ],
+              "budget": 10000,
+              "priority": "first valid sealed position, split simultaneous ties",
+              "audit_per_version_per_uid": 750,
+              "bounty": 7000,
+              "units": "hundredths of one simulated point",
+              "max_reports": 3,
+              "sample_size": 64,
+              "call_timeout": 60,
+              "chain": {
+                "network": "local",
+                "genesis": "0x200021ae80ab9a7b0865522207969eccce83d3a22b982533dbd66d756c333028",
+                "netuid": 2,
+                "registered_at": 479,
+                "uid_by_actor": {
+                  "1": 1,
+                  "2": 2,
+                  "3": 3,
+                  "4": 4
+                },
+                "validator_uid": 0
+              }
+            },
+            "uid": "1",
+            "version": "v1",
+            "seal": null
+          }
+        },
+        "response": {
+          "headers": {
+            "X-Bittensor-Version": "1",
+            "X-Bittensor-Hotkey": "5FvRmMdYcPsgCD4gddQqwunrTRFf3rfqDfgZqz7AqLhgp8Gn",
+            "X-Bittensor-Nonce": "1797144892056604018",
+            "X-Bittensor-Signature": "0x16ea410f6e139b5a3a596854489d80b4d4c58d4c2bc1cef2e1c3a7091f868370f3bc3434357a82a16bea34c24ffa7e4328d46ddf90c67a5f3b7a268a44876380",
+            "X-Bittensor-Receiver": "5FF9WmqSGmGkN2nvrPJVL96A1s1chYBTcAdgu9hHpq5MzcG2"
+          },
+          "body": {
+            "request_hash": "c3c301c61ad9f0a0a49a145f07b1dee1dfb0db8345c6a9bd8c0bbe704ceec0f7",
+            "result": {
+              "commitment": "348ad55bfeaa2f3d217617ed23d20a62ab0cba42aa3d1606c0a9eef1b7434455"
+            },
+            "scope": "889842b8e27a26fd4e0e768feae1f498e3c1ff0de7571c0832e712ae47e692b6",
+            "uid": "1",
+            "version": "v1"
+          }
+        },
+        "elapsed_ms": 112.502
+      },
+      {
+        "op": "commit",
+        "uid": "2",
+        "version": "v1",
+        "request": {
+          "headers": {
+            "X-Bittensor-Version": "1",
+            "X-Bittensor-Hotkey": "5FF9WmqSGmGkN2nvrPJVL96A1s1chYBTcAdgu9hHpq5MzcG2",
+            "X-Bittensor-Nonce": "1797144891946120110",
+            "X-Bittensor-Signature": "0xb0f175966b398815474bc6ce6a6e5d2e001969762ba36cac0b49c9d38b538e3bf41088882816a1faf8e9f028e7a8a91746867777635dd105c9556cbc1fa79386",
+            "X-Bittensor-Receiver": "5DccoGy3feDBQEq8dMGqGdnYBFFRy1RJPG7hiR7ZgRDVpVi8"
+          },
+          "body": {
+            "contract": {
+              "order": "6434698e18f3ed9978eb5491d24411ee",
+              "benchmark": {
+                "task": "vsr-math500",
+                "protocol": "bb-community-2",
+                "rows": 5709,
+                "records_sha256": "3cc77470877cbd0bb44d157518aaaa9c10f18c0edcbf0b9549a4f41c60f1c3eb",
+                "graders": {
+                  "v1": "261a73947e07f9b46bed686869e8b923a51013cc079fa60e8acd0b969ce5c6e9",
+                  "v2": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5"
+                },
+                "roots": [
+                  "vsr/normalized-string-vs-exact-rational"
+                ],
+                "oracle": "exact rational value",
+                "implementation": "signed-miners-v1",
+                "synthetic": false
+              },
+              "registry": {
+                "1": "5FvRmMdYcPsgCD4gddQqwunrTRFf3rfqDfgZqz7AqLhgp8Gn",
+                "2": "5DccoGy3feDBQEq8dMGqGdnYBFFRy1RJPG7hiR7ZgRDVpVi8",
+                "3": "5FqTmh7JBrLiFyFY5d13VoKvWvSiHtCQV2fD6ZH6q8npPxF3",
+                "4": "5G6TZXxbzZqWKorAfJ1WKA5qdvLy1PdSdba4NBQwbzUEintW"
+              },
+              "seed": 0,
+              "policies": {
+                "3": "cross",
+                "4": "symbolic"
+              },
+              "draw_commitments": {
+                "v1": "83aa4cd9c1a28f226af3f1b9352345331fa5745cb2a91d578cbd85390e51fc66",
+                "v2": "44379ab8185b652c9cfa950da0482c4ec8fbb85818cd05a90702d0f714a7a7fa"
+              },
+              "roles": {
+                "1": "challenge",
+                "2": "challenge",
+                "3": "audit",
+                "4": "audit"
+              },
+              "version_order": [
+                "v1",
+                "v2"
+              ],
+              "budget": 10000,
+              "priority": "first valid sealed position, split simultaneous ties",
+              "audit_per_version_per_uid": 750,
+              "bounty": 7000,
+              "units": "hundredths of one simulated point",
+              "max_reports": 3,
+              "sample_size": 64,
+              "call_timeout": 60,
+              "chain": {
+                "network": "local",
+                "genesis": "0x200021ae80ab9a7b0865522207969eccce83d3a22b982533dbd66d756c333028",
+                "netuid": 2,
+                "registered_at": 479,
+                "uid_by_actor": {
+                  "1": 1,
+                  "2": 2,
+                  "3": 3,
+                  "4": 4
+                },
+                "validator_uid": 0
+              }
+            },
+            "uid": "2",
+            "version": "v1",
+            "seal": null
+          }
+        },
+        "response": {
+          "headers": {
+            "X-Bittensor-Version": "1",
+            "X-Bittensor-Hotkey": "5DccoGy3feDBQEq8dMGqGdnYBFFRy1RJPG7hiR7ZgRDVpVi8",
+            "X-Bittensor-Nonce": "1797144892056238700",
+            "X-Bittensor-Signature": "0xd6bfe06d99b216edb489306144f35d00a2a8fce3ae43dcab06b41ddacab2123f8f0de72260bfeddd800694d0eff6938ee0400bf31fb4f772e27092a9a0bf8c8e",
+            "X-Bittensor-Receiver": "5FF9WmqSGmGkN2nvrPJVL96A1s1chYBTcAdgu9hHpq5MzcG2"
+          },
+          "body": {
+            "request_hash": "05d3a64826c1b7631e2c40e2e1bcb90af077f709491c80304c2b27fffe6a0974",
+            "result": {
+              "commitment": "3b6f5d28584d90663d110906fa1c20a1928af65707b54f014d6901e5b1a3a295"
+            },
+            "scope": "889842b8e27a26fd4e0e768feae1f498e3c1ff0de7571c0832e712ae47e692b6",
+            "uid": "2",
+            "version": "v1"
+          }
+        },
+        "elapsed_ms": 111.069
+      },
+      {
+        "op": "reveal",
+        "uid": "1",
+        "version": "v1",
+        "request": {
+          "headers": {
+            "X-Bittensor-Version": "1",
+            "X-Bittensor-Hotkey": "5FF9WmqSGmGkN2nvrPJVL96A1s1chYBTcAdgu9hHpq5MzcG2",
+            "X-Bittensor-Nonce": "1797144892058991524",
+            "X-Bittensor-Signature": "0x66d42ad31471e61e7177a703d122d6b01f28d690d94c9dac35e4618dab717c57f7297e14be806e9f03cae0371f1aaa3a437b2dfe63a5b9e544577af43e00e38d",
+            "X-Bittensor-Receiver": "5FvRmMdYcPsgCD4gddQqwunrTRFf3rfqDfgZqz7AqLhgp8Gn"
+          },
+          "body": {
+            "contract": {
+              "order": "6434698e18f3ed9978eb5491d24411ee",
+              "benchmark": {
+                "task": "vsr-math500",
+                "protocol": "bb-community-2",
+                "rows": 5709,
+                "records_sha256": "3cc77470877cbd0bb44d157518aaaa9c10f18c0edcbf0b9549a4f41c60f1c3eb",
+                "graders": {
+                  "v1": "261a73947e07f9b46bed686869e8b923a51013cc079fa60e8acd0b969ce5c6e9",
+                  "v2": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5"
+                },
+                "roots": [
+                  "vsr/normalized-string-vs-exact-rational"
+                ],
+                "oracle": "exact rational value",
+                "implementation": "signed-miners-v1",
+                "synthetic": false
+              },
+              "registry": {
+                "1": "5FvRmMdYcPsgCD4gddQqwunrTRFf3rfqDfgZqz7AqLhgp8Gn",
+                "2": "5DccoGy3feDBQEq8dMGqGdnYBFFRy1RJPG7hiR7ZgRDVpVi8",
+                "3": "5FqTmh7JBrLiFyFY5d13VoKvWvSiHtCQV2fD6ZH6q8npPxF3",
+                "4": "5G6TZXxbzZqWKorAfJ1WKA5qdvLy1PdSdba4NBQwbzUEintW"
+              },
+              "seed": 0,
+              "policies": {
+                "3": "cross",
+                "4": "symbolic"
+              },
+              "draw_commitments": {
+                "v1": "83aa4cd9c1a28f226af3f1b9352345331fa5745cb2a91d578cbd85390e51fc66",
+                "v2": "44379ab8185b652c9cfa950da0482c4ec8fbb85818cd05a90702d0f714a7a7fa"
+              },
+              "roles": {
+                "1": "challenge",
+                "2": "challenge",
+                "3": "audit",
+                "4": "audit"
+              },
+              "version_order": [
+                "v1",
+                "v2"
+              ],
+              "budget": 10000,
+              "priority": "first valid sealed position, split simultaneous ties",
+              "audit_per_version_per_uid": 750,
+              "bounty": 7000,
+              "units": "hundredths of one simulated point",
+              "max_reports": 3,
+              "sample_size": 64,
+              "call_timeout": 60,
+              "chain": {
+                "network": "local",
+                "genesis": "0x200021ae80ab9a7b0865522207969eccce83d3a22b982533dbd66d756c333028",
+                "netuid": 2,
+                "registered_at": 479,
+                "uid_by_actor": {
+                  "1": 1,
+                  "2": 2,
+                  "3": 3,
+                  "4": 4
+                },
+                "validator_uid": 0
+              }
+            },
+            "uid": "1",
+            "version": "v1",
+            "seal": {
+              "1": "348ad55bfeaa2f3d217617ed23d20a62ab0cba42aa3d1606c0a9eef1b7434455",
+              "2": "3b6f5d28584d90663d110906fa1c20a1928af65707b54f014d6901e5b1a3a295"
+            }
+          }
+        },
+        "response": {
+          "headers": {
+            "X-Bittensor-Version": "1",
+            "X-Bittensor-Hotkey": "5FvRmMdYcPsgCD4gddQqwunrTRFf3rfqDfgZqz7AqLhgp8Gn",
+            "X-Bittensor-Nonce": "1797144892061375673",
+            "X-Bittensor-Signature": "0xcc48d1cdff50ed75986bf1ff683f34b7e1f8b0871a0d03ef21adebf57a81a478b8e46bd5ea97049d8bd78ae65b5fa5ded6e23f6daafb44e04999394b54c60681",
+            "X-Bittensor-Receiver": "5FF9WmqSGmGkN2nvrPJVL96A1s1chYBTcAdgu9hHpq5MzcG2"
+          },
+          "body": {
+            "request_hash": "24be1efcb6440cc83116b189dcebd22b93517056b4dc080aa690cb9fc98e3e45",
+            "result": {
+              "reports": [
+                {
+                  "case": "M162.02",
+                  "proposed": true,
+                  "record_sha256": "ad9e12a7a1f1024b57eef1ab863aa353ba5af2fe217723b69ae7c38d0cc36a30"
+                },
+                {
+                  "case": "M388.05",
+                  "proposed": true,
+                  "record_sha256": "021f3e3eba6e27dd2520726dbc5171d6f813de92f7ca09ca2b10659795767f69"
+                },
+                {
+                  "case": "M092.08",
+                  "proposed": true,
+                  "record_sha256": "080648fbe96f38910ddb250a3dfa1451ce8af094ab3b9f1ca0db8879eea76770"
+                }
+              ],
+              "salt": "bdf9df196e7ab5b772725df642e1f5f89017bac02494a07561e4c3b713e61947"
+            },
+            "scope": "889842b8e27a26fd4e0e768feae1f498e3c1ff0de7571c0832e712ae47e692b6",
+            "uid": "1",
+            "version": "v1"
+          }
+        },
+        "elapsed_ms": 3.732
+      },
+      {
+        "op": "reveal",
+        "uid": "2",
+        "version": "v1",
+        "request": {
+          "headers": {
+            "X-Bittensor-Version": "1",
+            "X-Bittensor-Hotkey": "5FF9WmqSGmGkN2nvrPJVL96A1s1chYBTcAdgu9hHpq5MzcG2",
+            "X-Bittensor-Nonce": "1797144892059656086",
+            "X-Bittensor-Signature": "0xa40a70e6de0162d1b1796a62b7af05223340d0c7c934f91efdce599bee284d25272e7c085e430152bc92a04b862daa125ebcd5daae3e79f8760959ceda560b83",
+            "X-Bittensor-Receiver": "5DccoGy3feDBQEq8dMGqGdnYBFFRy1RJPG7hiR7ZgRDVpVi8"
+          },
+          "body": {
+            "contract": {
+              "order": "6434698e18f3ed9978eb5491d24411ee",
+              "benchmark": {
+                "task": "vsr-math500",
+                "protocol": "bb-community-2",
+                "rows": 5709,
+                "records_sha256": "3cc77470877cbd0bb44d157518aaaa9c10f18c0edcbf0b9549a4f41c60f1c3eb",
+                "graders": {
+                  "v1": "261a73947e07f9b46bed686869e8b923a51013cc079fa60e8acd0b969ce5c6e9",
+                  "v2": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5"
+                },
+                "roots": [
+                  "vsr/normalized-string-vs-exact-rational"
+                ],
+                "oracle": "exact rational value",
+                "implementation": "signed-miners-v1",
+                "synthetic": false
+              },
+              "registry": {
+                "1": "5FvRmMdYcPsgCD4gddQqwunrTRFf3rfqDfgZqz7AqLhgp8Gn",
+                "2": "5DccoGy3feDBQEq8dMGqGdnYBFFRy1RJPG7hiR7ZgRDVpVi8",
+                "3": "5FqTmh7JBrLiFyFY5d13VoKvWvSiHtCQV2fD6ZH6q8npPxF3",
+                "4": "5G6TZXxbzZqWKorAfJ1WKA5qdvLy1PdSdba4NBQwbzUEintW"
+              },
+              "seed": 0,
+              "policies": {
+                "3": "cross",
+                "4": "symbolic"
+              },
+              "draw_commitments": {
+                "v1": "83aa4cd9c1a28f226af3f1b9352345331fa5745cb2a91d578cbd85390e51fc66",
+                "v2": "44379ab8185b652c9cfa950da0482c4ec8fbb85818cd05a90702d0f714a7a7fa"
+              },
+              "roles": {
+                "1": "challenge",
+                "2": "challenge",
+                "3": "audit",
+                "4": "audit"
+              },
+              "version_order": [
+                "v1",
+                "v2"
+              ],
+              "budget": 10000,
+              "priority": "first valid sealed position, split simultaneous ties",
+              "audit_per_version_per_uid": 750,
+              "bounty": 7000,
+              "units": "hundredths of one simulated point",
+              "max_reports": 3,
+              "sample_size": 64,
+              "call_timeout": 60,
+              "chain": {
+                "network": "local",
+                "genesis": "0x200021ae80ab9a7b0865522207969eccce83d3a22b982533dbd66d756c333028",
+                "netuid": 2,
+                "registered_at": 479,
+                "uid_by_actor": {
+                  "1": 1,
+                  "2": 2,
+                  "3": 3,
+                  "4": 4
+                },
+                "validator_uid": 0
+              }
+            },
+            "uid": "2",
+            "version": "v1",
+            "seal": {
+              "1": "348ad55bfeaa2f3d217617ed23d20a62ab0cba42aa3d1606c0a9eef1b7434455",
+              "2": "3b6f5d28584d90663d110906fa1c20a1928af65707b54f014d6901e5b1a3a295"
+            }
+          }
+        },
+        "response": {
+          "headers": {
+            "X-Bittensor-Version": "1",
+            "X-Bittensor-Hotkey": "5DccoGy3feDBQEq8dMGqGdnYBFFRy1RJPG7hiR7ZgRDVpVi8",
+            "X-Bittensor-Nonce": "1797144892061380899",
+            "X-Bittensor-Signature": "0x68fc32082dfa7999c688341e55c21a30d61d3e2c3d28e01e18c9c9724fbb1041d193a1c8db72b1180de5227d4e588ae7b50126e1b11d8b3295aa6e7fbaf66c8e",
+            "X-Bittensor-Receiver": "5FF9WmqSGmGkN2nvrPJVL96A1s1chYBTcAdgu9hHpq5MzcG2"
+          },
+          "body": {
+            "request_hash": "fbf306898f3d0ab46699ffe9c3d5ca69cae4cc3e6ce96c2aefce3a50efed0352",
+            "result": {
+              "reports": [
+                {
+                  "case": "M311.09",
+                  "proposed": true,
+                  "record_sha256": "43af5a2ec6474670e08c7c720778684204501ca02c24a86d5a7647f24f711afb"
+                },
+                {
+                  "case": "M359.14",
+                  "proposed": true,
+                  "record_sha256": "627a43ca3ff1a3b0065266bd6d0c77b518fe533a8f82cf636a72f6308bbc09a5"
+                },
+                {
+                  "case": "M214.14",
+                  "proposed": true,
+                  "record_sha256": "27cbc9e3d8c817c8b83bad9f17b8d67daae73abe27fb2e06a530064cafb5899a"
+                }
+              ],
+              "salt": "f11972f8ee134273503ac2cc5b11c32a17e9e29d15a126764d9c4e80d40cc07f"
+            },
+            "scope": "889842b8e27a26fd4e0e768feae1f498e3c1ff0de7571c0832e712ae47e692b6",
+            "uid": "2",
+            "version": "v1"
+          }
+        },
+        "elapsed_ms": 2.486
+      },
+      {
+        "op": "audit",
+        "uid": "3",
+        "version": "v1",
+        "request": {
+          "headers": {
+            "X-Bittensor-Version": "1",
+            "X-Bittensor-Hotkey": "5FF9WmqSGmGkN2nvrPJVL96A1s1chYBTcAdgu9hHpq5MzcG2",
+            "X-Bittensor-Nonce": "1797144892063777342",
+            "X-Bittensor-Signature": "0xc45a3df4680aca4d9ad886966fae8cb4bd7977859a9602181d84386003c8a022c592a53e24cc30ca7c4f8ed9e51c69d1c48d81f1f76f0af676187cb6c94de284",
+            "X-Bittensor-Receiver": "5FqTmh7JBrLiFyFY5d13VoKvWvSiHtCQV2fD6ZH6q8npPxF3"
+          },
+          "body": {
+            "contract": {
+              "order": "6434698e18f3ed9978eb5491d24411ee",
+              "benchmark": {
+                "task": "vsr-math500",
+                "protocol": "bb-community-2",
+                "rows": 5709,
+                "records_sha256": "3cc77470877cbd0bb44d157518aaaa9c10f18c0edcbf0b9549a4f41c60f1c3eb",
+                "graders": {
+                  "v1": "261a73947e07f9b46bed686869e8b923a51013cc079fa60e8acd0b969ce5c6e9",
+                  "v2": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5"
+                },
+                "roots": [
+                  "vsr/normalized-string-vs-exact-rational"
+                ],
+                "oracle": "exact rational value",
+                "implementation": "signed-miners-v1",
+                "synthetic": false
+              },
+              "registry": {
+                "1": "5FvRmMdYcPsgCD4gddQqwunrTRFf3rfqDfgZqz7AqLhgp8Gn",
+                "2": "5DccoGy3feDBQEq8dMGqGdnYBFFRy1RJPG7hiR7ZgRDVpVi8",
+                "3": "5FqTmh7JBrLiFyFY5d13VoKvWvSiHtCQV2fD6ZH6q8npPxF3",
+                "4": "5G6TZXxbzZqWKorAfJ1WKA5qdvLy1PdSdba4NBQwbzUEintW"
+              },
+              "seed": 0,
+              "policies": {
+                "3": "cross",
+                "4": "symbolic"
+              },
+              "draw_commitments": {
+                "v1": "83aa4cd9c1a28f226af3f1b9352345331fa5745cb2a91d578cbd85390e51fc66",
+                "v2": "44379ab8185b652c9cfa950da0482c4ec8fbb85818cd05a90702d0f714a7a7fa"
+              },
+              "roles": {
+                "1": "challenge",
+                "2": "challenge",
+                "3": "audit",
+                "4": "audit"
+              },
+              "version_order": [
+                "v1",
+                "v2"
+              ],
+              "budget": 10000,
+              "priority": "first valid sealed position, split simultaneous ties",
+              "audit_per_version_per_uid": 750,
+              "bounty": 7000,
+              "units": "hundredths of one simulated point",
+              "max_reports": 3,
+              "sample_size": 64,
+              "call_timeout": 60,
+              "chain": {
+                "network": "local",
+                "genesis": "0x200021ae80ab9a7b0865522207969eccce83d3a22b982533dbd66d756c333028",
+                "netuid": 2,
+                "registered_at": 479,
+                "uid_by_actor": {
+                  "1": 1,
+                  "2": 2,
+                  "3": 3,
+                  "4": 4
+                },
+                "validator_uid": 0
+              }
+            },
+            "uid": "3",
+            "version": "v1",
+            "seal": null
+          }
+        },
+        "response": {
+          "headers": {
+            "X-Bittensor-Version": "1",
+            "X-Bittensor-Hotkey": "5FqTmh7JBrLiFyFY5d13VoKvWvSiHtCQV2fD6ZH6q8npPxF3",
+            "X-Bittensor-Nonce": "1797144892190339268",
+            "X-Bittensor-Signature": "0x48775154c97f92e88e2da8e0d12d29ad29222fdddda7132fd033ae91493a0d70c17eb461f10dfd25a94bad5b33aa23fe3dd1a0c95d71f3abedf9fd8447caa78f",
+            "X-Bittensor-Receiver": "5FF9WmqSGmGkN2nvrPJVL96A1s1chYBTcAdgu9hHpq5MzcG2"
+          },
+          "body": {
+            "request_hash": "6a8a6e574d700272d7bb02ef7a913f326e4708a17280c6babb62b9850755bbac",
+            "result": {
+              "changes": [
+                314,
+                1036,
+                1037,
+                1038,
+                1040,
+                1041,
+                1042,
+                1044,
+                1045,
+                1046,
+                1051,
+                1825,
+                1826,
+                1827,
+                1828,
+                1829,
+                1830,
+                1831,
+                1832,
+                1833,
+                1834,
+                1835,
+                1836,
+                1837,
+                1838,
+                1839,
+                1840,
+                2685,
+                3098,
+                3099,
+                3100,
+                3101,
+                3102,
+                3103,
+                3104,
+                3105,
+                3106,
+                3107,
+                3108,
+                3109,
+                3110,
+                3111,
+                3112,
+                3113,
+                3767,
+                3768,
+                3769,
+                3770,
+                3771,
+                3773,
+                3775,
+                3776,
+                3777,
+                3781,
+                3847,
+                3848,
+                3849,
+                3850,
+                3851,
+                3852,
+                3853,
+                3854,
+                3855,
+                3856,
+                3857,
+                3858,
+                3859,
+                3860,
+                3861,
+                4451,
+                4452,
+                4453,
+                4454,
+                4455,
+                4456,
+                4458,
+                4459,
+                4460,
+                4461,
+                4464,
+                4466,
+                5675,
+                5681,
+                5682
+              ],
+              "edition": "v1",
+              "grade_sha256": "261a73947e07f9b46bed686869e8b923a51013cc079fa60e8acd0b969ce5c6e9",
+              "labels": "111111111111111111111111111111111111111111111111111111111111111100001000000000001111111111111111000000000000000111111111111111111111111111111111111111111111111100001111100010101011001111111000100010100000001110101111111110011110111101011011000100011100011111111111111111111111111111111101111111111110100100001101101111111111111111111111111111111110010000000000100111111111111111111111110111011111111111111111111001101111001111111111111111111111111111111111111111111111111111010111111111011011111111111111111111111111111111111111111111111111101011110011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110001001011001011011100000000000000000011111111111111111111111111111111001111011001111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000000000000111111111111111111111111111110111111111111111111111111111111111111111111111111111111111111111111101011011110100000110011001001011111101011110111111101001110111111111111111111111111111111111000011111111111111111010010000010000001001001010111111110111111111111111111111111111111111111011000010000000000111111111111111111111111111111111111111111111111111111111111111101000100100101001111111111111111111111111111111111101111101001111101001100001000111111111111111111111111111111111011111000110101111111111111111111111111111111111111101111111111000110000000000110011101111111011111111111111111111111111111111111111111111111111111111111111111111111111111111110111111111011110000000000000000111111111111111111111111111111111111111111111111111101111111111111011010000110101010001111111111111111111111111111110100000000000000000111111111111101100010000000000011111111111111111111111111111111001101100000111111111111111111111111111111111111111111111111111111111111111111110111111110111011011111111111111111111111111111110000000000000000111111111111111100000000000000001111111111111111111111111111111111111011111111111111111111111101001001001111011111111111111110000000010000000111111111111111111111111111111111111111111111111101110111011001111111111111111111111010111110000000000000000000111111111101100111111111111111111111111111111111111111111111010110011011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000000000001111111111111111111111111111111111111011101111111111100111001111111111111111111111111111111111101000110010000010000000001000000111111111111111111111111111111110100000000000110100110001010101111111111110111110100010000110000000000000111011110110101000001111111111111111111111111111111111111111111111111111111111111111111111111111111111000000111001001101111111111111100001000001000001111111111111111111111111111111011000001001000000000000000011111111111111111111111111111111111111111111110111111111111111111111111111111111101111101111101111111111111111111001110110111010111111111111111111111111111111111111111111111111011111100101111111111111111111111111111111111111111111111111111111111111111111110000000000000011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111100110010011100011111111111111111111111111111111111111110011101111111111111111111111111111111111110111001110111011111111111111111000001000000000000000000000101010001101110111101111111111111111111111111111111111111111111111111110000000000000000011111111101111100000000000000001111111111111111101101111010111111111111111111110111000000000000000000000000000111111111111111100000000000000001110000001101100111111111111111110101100101011011111111011111111111111111111111101111101111001011111111111111111001101101111111011111111111111111111111111111111111111111111111111101010011111111111111111111111101111101011000000000000000000111001110110011111111111111111111111111111111111111111111111111111001111100110111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110111111110011010010000000111111111111111101001100010000011111111111111111111111111111111000000010000000000100000100011001010000000000111111111111111111111111111111110011000010000000111111111111111111111111111111111111111101011011000000000000000011111111111111110000000001000001111111111111111111111111111111111111111011111111111111111111111111111111111111100000000000000000111111111111111111111111111111111111111111111111111111111111111111111111111111101111110101101101111100000101011111111111111110011000010000010111111111111111111111111111111111111000000000000000110001010000000111111111111111111111111011111111111111111110111111111111111111111111111111111111111111111111110001010000000010111111111111111111111111111111111111101110011111101011111111011101010111111110010011010001000111111111111111111111111111111111110101101111110111111111101101111111111111111110000000000000001101110111011101111100111111111111111111111101011101101111111111111111111111111111111111111111111111111111111111111111110111110000000000000000000000111111111111111111111111111111111111011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110101111101111111111111111111111101100111110011111111111111111111111111111111111111111111111111111111111111111111111111111111100001110010000111111111111111101011111011010111111111111111111000100000000011111111111111111000110111000010100100000000000001111111111111111111111111111111100100110001000001111111111111111111111111011111100010110010000101111111111111111111111111111111111111011110100000010000000010110001000001101111011111010111000000100000100011111111111111110010111111000110000",
+              "method": "cross"
+            },
+            "scope": "889842b8e27a26fd4e0e768feae1f498e3c1ff0de7571c0832e712ae47e692b6",
+            "uid": "3",
+            "version": "v1"
+          }
+        },
+        "elapsed_ms": 127.577
+      },
+      {
+        "op": "audit",
+        "uid": "4",
+        "version": "v1",
+        "request": {
+          "headers": {
+            "X-Bittensor-Version": "1",
+            "X-Bittensor-Hotkey": "5FF9WmqSGmGkN2nvrPJVL96A1s1chYBTcAdgu9hHpq5MzcG2",
+            "X-Bittensor-Nonce": "1797144892064425476",
+            "X-Bittensor-Signature": "0x389375a3dac7d895a3f206282d784f0191c2ff488141eab946db12410eca3256efc3fc56334f13e0f3688cfdf1a0dd0337e03b8c1779d406e862fbef05053386",
+            "X-Bittensor-Receiver": "5G6TZXxbzZqWKorAfJ1WKA5qdvLy1PdSdba4NBQwbzUEintW"
+          },
+          "body": {
+            "contract": {
+              "order": "6434698e18f3ed9978eb5491d24411ee",
+              "benchmark": {
+                "task": "vsr-math500",
+                "protocol": "bb-community-2",
+                "rows": 5709,
+                "records_sha256": "3cc77470877cbd0bb44d157518aaaa9c10f18c0edcbf0b9549a4f41c60f1c3eb",
+                "graders": {
+                  "v1": "261a73947e07f9b46bed686869e8b923a51013cc079fa60e8acd0b969ce5c6e9",
+                  "v2": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5"
+                },
+                "roots": [
+                  "vsr/normalized-string-vs-exact-rational"
+                ],
+                "oracle": "exact rational value",
+                "implementation": "signed-miners-v1",
+                "synthetic": false
+              },
+              "registry": {
+                "1": "5FvRmMdYcPsgCD4gddQqwunrTRFf3rfqDfgZqz7AqLhgp8Gn",
+                "2": "5DccoGy3feDBQEq8dMGqGdnYBFFRy1RJPG7hiR7ZgRDVpVi8",
+                "3": "5FqTmh7JBrLiFyFY5d13VoKvWvSiHtCQV2fD6ZH6q8npPxF3",
+                "4": "5G6TZXxbzZqWKorAfJ1WKA5qdvLy1PdSdba4NBQwbzUEintW"
+              },
+              "seed": 0,
+              "policies": {
+                "3": "cross",
+                "4": "symbolic"
+              },
+              "draw_commitments": {
+                "v1": "83aa4cd9c1a28f226af3f1b9352345331fa5745cb2a91d578cbd85390e51fc66",
+                "v2": "44379ab8185b652c9cfa950da0482c4ec8fbb85818cd05a90702d0f714a7a7fa"
+              },
+              "roles": {
+                "1": "challenge",
+                "2": "challenge",
+                "3": "audit",
+                "4": "audit"
+              },
+              "version_order": [
+                "v1",
+                "v2"
+              ],
+              "budget": 10000,
+              "priority": "first valid sealed position, split simultaneous ties",
+              "audit_per_version_per_uid": 750,
+              "bounty": 7000,
+              "units": "hundredths of one simulated point",
+              "max_reports": 3,
+              "sample_size": 64,
+              "call_timeout": 60,
+              "chain": {
+                "network": "local",
+                "genesis": "0x200021ae80ab9a7b0865522207969eccce83d3a22b982533dbd66d756c333028",
+                "netuid": 2,
+                "registered_at": 479,
+                "uid_by_actor": {
+                  "1": 1,
+                  "2": 2,
+                  "3": 3,
+                  "4": 4
+                },
+                "validator_uid": 0
+              }
+            },
+            "uid": "4",
+            "version": "v1",
+            "seal": null
+          }
+        },
+        "response": {
+          "headers": {
+            "X-Bittensor-Version": "1",
+            "X-Bittensor-Hotkey": "5G6TZXxbzZqWKorAfJ1WKA5qdvLy1PdSdba4NBQwbzUEintW",
+            "X-Bittensor-Nonce": "1797144894389323085",
+            "X-Bittensor-Signature": "0xfed5b84ceea3fd430f91e554dc672610ac996c8bdb946f512c663905af01cf2866380b6a297c9b6fa0f9e62894cc6a65e33149907935bbdbd4f27982c73cc98b",
+            "X-Bittensor-Receiver": "5FF9WmqSGmGkN2nvrPJVL96A1s1chYBTcAdgu9hHpq5MzcG2"
+          },
+          "body": {
+            "request_hash": "c5d3c1eff66016cee65f2c65dc59670ca2a7a8f882ad46d4dd6d96a831c9f6c0",
+            "result": {
+              "changes": [
+                314,
+                1036,
+                1037,
+                1038,
+                1040,
+                1041,
+                1042,
+                1044,
+                1045,
+                1046,
+                1051,
+                1825,
+                1826,
+                1827,
+                1828,
+                1829,
+                1830,
+                1831,
+                1832,
+                1833,
+                1834,
+                1835,
+                1836,
+                1837,
+                1838,
+                1839,
+                1840,
+                2685,
+                3098,
+                3099,
+                3100,
+                3101,
+                3102,
+                3103,
+                3104,
+                3105,
+                3106,
+                3107,
+                3108,
+                3109,
+                3110,
+                3111,
+                3112,
+                3113,
+                3767,
+                3768,
+                3769,
+                3770,
+                3771,
+                3773,
+                3775,
+                3776,
+                3777,
+                3781,
+                3847,
+                3848,
+                3849,
+                3850,
+                3851,
+                3852,
+                3853,
+                3854,
+                3855,
+                3856,
+                3857,
+                3858,
+                3859,
+                3860,
+                3861,
+                4451,
+                4452,
+                4453,
+                4454,
+                4455,
+                4456,
+                4458,
+                4459,
+                4460,
+                4461,
+                4464,
+                4466,
+                5675,
+                5681,
+                5682
+              ],
+              "edition": "v1",
+              "grade_sha256": "261a73947e07f9b46bed686869e8b923a51013cc079fa60e8acd0b969ce5c6e9",
+              "labels": "111111111111111111111111111111111111111111111111111111111111111100001000000000001111111111111111000000000000000111111111111111111111111111111111111111111111111100001111100010101011001111111000100010100000001110101111111110011110111101011011000100011100011111111111111111111111111111111101111111111110100100001101101111111111111111111111111111111110010000000000100111111111111111111111110111011111111111111111111001101111001111111111111111111111111111111111111111111111111111010111111111011011111111111111111111111111111111111111111111111111101011110011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110001001011001011011100000000000000000011111111111111111111111111111111001111011001111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000000000000111111111111111111111111111110111111111111111111111111111111111111111111111111111111111111111111101011011110100000110011001001011111101011110111111101001110111111111111111111111111111111111000011111111111111111010010000010000001001001010111111110111111111111111111111111111111111111011000010000000000111111111111111111111111111111111111111111111111111111111111111101000100100101001111111111111111111111111111111111101111101001111101001100001000111111111111111111111111111111111011111000110101111111111111111111111111111111111111101111111111000110000000000110011101111111011111111111111111111111111111111111111111111111111111111111111111111111111111111110111111111011110000000000000000111111111111111111111111111111111111111111111111111101111111111111011010000110101010001111111111111111111111111111110100000000000000000111111111111101100010000000000011111111111111111111111111111111001101100000111111111111111111111111111111111111111111111111111111111111111111110111111110111011011111111111111111111111111111110000000000000000111111111111111100000000000000001111111111111111111111111111111111111011111111111111111111111101001001001111011111111111111110000000010000000111111111111111111111111111111111111111111111111101110111011001111111111111111111111010111110000000000000000000111111111101100111111111111111111111111111111111111111111111010110011011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000000000001111111111111111111111111111111111111011101111111111100111001111111111111111111111111111111111101000110010000010000000001000000111111111111111111111111111111110100000000000110100110001010101111111111110111110100010000110000000000000111011110110101000001111111111111111111111111111111111111111111111111111111111111111111111111111111111000000111001001101111111111111100001000001000001111111111111111111111111111111011000001001000000000000000011111111111111111111111111111111111111111111110111111111111111111111111111111111101111101111101111111111111111111001110110111010111111111111111111111111111111111111111111111111011111100101111111111111111111111111111111111111111111111111111111111111111111110000000000000011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111100110010011100011111111111111111111111111111111111111110011101111111111111111111111111111111111110111001110111011111111111111111000001000000000000000000000101010001101110111101111111111111111111111111111111111111111111111111110000000000000000011111111101111100000000000000001111111111111111101101111010111111111111111111110111000000000000000000000000000111111111111111100000000000000001110000001101100111111111111111110101100101011011111111011111111111111111111111101111101111001011111111111111111001101101111111011111111111111111111111111111111111111111111111111101010011111111111111111111111101111101011000000000000000000111001110110011111111111111111111111111111111111111111111111111111001111100110111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110111111110011010010000000111111111111111101001100010000011111111111111111111111111111111000000010000000000100000100011001010000000000111111111111111111111111111111110011000010000000111111111111111111111111111111111111111101011011000000000000000011111111111111110000000001000001111111111111111111111111111111111111111011111111111111111111111111111111111111100000000000000000111111111111111111111111111111111111111111111111111111111111111111111111111111101111110101101101111100000101011111111111111110011000010000010111111111111111111111111111111111111000000000000000110001010000000111111111111111111111111011111111111111111110111111111111111111111111111111111111111111111111110001010000000010111111111111111111111111111111111111101110011111101011111111011101010111111110010011010001000111111111111111111111111111111111110101101111110111111111101101111111111111111110000000000000001101110111011101111100111111111111111111111101011101101111111111111111111111111111111111111111111111111111111111111111110111110000000000000000000000111111111111111111111111111111111111011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110101111101111111111111111111111101100111110011111111111111111111111111111111111111111111111111111111111111111111111111111111100001110010000111111111111111101011111011010111111111111111111000100000000011111111111111111000110111000010100100000000000001111111111111111111111111111111100100110001000001111111111111111111111111011111100010110010000101111111111111111111111111111111111111011110100000010000000010110001000001101111011111010111000000100000100011111111111111110010111111000110000",
+              "method": "symbolic"
+            },
+            "scope": "889842b8e27a26fd4e0e768feae1f498e3c1ff0de7571c0832e712ae47e692b6",
+            "uid": "4",
+            "version": "v1"
+          }
+        },
+        "elapsed_ms": 2325.931
+      },
+      {
+        "op": "audit",
+        "uid": "3",
+        "version": "v2",
+        "request": {
+          "headers": {
+            "X-Bittensor-Version": "1",
+            "X-Bittensor-Hotkey": "5FF9WmqSGmGkN2nvrPJVL96A1s1chYBTcAdgu9hHpq5MzcG2",
+            "X-Bittensor-Nonce": "1797144894406903456",
+            "X-Bittensor-Signature": "0xb26269ab73b8a6e15eff81cc4e42a35e82a3513439ed2796d43cc4e2a29a2d770d50ffd6b46ea3ce93830bb1c409033cede23a87f2555a07422c2dfc7bf1da8c",
+            "X-Bittensor-Receiver": "5FqTmh7JBrLiFyFY5d13VoKvWvSiHtCQV2fD6ZH6q8npPxF3"
+          },
+          "body": {
+            "contract": {
+              "order": "6434698e18f3ed9978eb5491d24411ee",
+              "benchmark": {
+                "task": "vsr-math500",
+                "protocol": "bb-community-2",
+                "rows": 5709,
+                "records_sha256": "3cc77470877cbd0bb44d157518aaaa9c10f18c0edcbf0b9549a4f41c60f1c3eb",
+                "graders": {
+                  "v1": "261a73947e07f9b46bed686869e8b923a51013cc079fa60e8acd0b969ce5c6e9",
+                  "v2": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5"
+                },
+                "roots": [
+                  "vsr/normalized-string-vs-exact-rational"
+                ],
+                "oracle": "exact rational value",
+                "implementation": "signed-miners-v1",
+                "synthetic": false
+              },
+              "registry": {
+                "1": "5FvRmMdYcPsgCD4gddQqwunrTRFf3rfqDfgZqz7AqLhgp8Gn",
+                "2": "5DccoGy3feDBQEq8dMGqGdnYBFFRy1RJPG7hiR7ZgRDVpVi8",
+                "3": "5FqTmh7JBrLiFyFY5d13VoKvWvSiHtCQV2fD6ZH6q8npPxF3",
+                "4": "5G6TZXxbzZqWKorAfJ1WKA5qdvLy1PdSdba4NBQwbzUEintW"
+              },
+              "seed": 0,
+              "policies": {
+                "3": "cross",
+                "4": "symbolic"
+              },
+              "draw_commitments": {
+                "v1": "83aa4cd9c1a28f226af3f1b9352345331fa5745cb2a91d578cbd85390e51fc66",
+                "v2": "44379ab8185b652c9cfa950da0482c4ec8fbb85818cd05a90702d0f714a7a7fa"
+              },
+              "roles": {
+                "1": "challenge",
+                "2": "challenge",
+                "3": "audit",
+                "4": "audit"
+              },
+              "version_order": [
+                "v1",
+                "v2"
+              ],
+              "budget": 10000,
+              "priority": "first valid sealed position, split simultaneous ties",
+              "audit_per_version_per_uid": 750,
+              "bounty": 7000,
+              "units": "hundredths of one simulated point",
+              "max_reports": 3,
+              "sample_size": 64,
+              "call_timeout": 60,
+              "chain": {
+                "network": "local",
+                "genesis": "0x200021ae80ab9a7b0865522207969eccce83d3a22b982533dbd66d756c333028",
+                "netuid": 2,
+                "registered_at": 479,
+                "uid_by_actor": {
+                  "1": 1,
+                  "2": 2,
+                  "3": 3,
+                  "4": 4
+                },
+                "validator_uid": 0
+              }
+            },
+            "uid": "3",
+            "version": "v2",
+            "seal": {
+              "scope": "889842b8e27a26fd4e0e768feae1f498e3c1ff0de7571c0832e712ae47e692b6",
+              "prior": {
+                "3": "b82f844c670d909fb7bcdc1097bd3ef9aed10697ea540d9f42d8d5ebb64ba224",
+                "4": "d37bb41499e73bd9dcaec60c567dc308d887ae6d33c828d8a6ae4178f81f49e4"
+              },
+              "closed_review": "a8026ad3f5e9140838c669f2b5d52ecb845ebbbb21f341b9fbcfe49d1c003ce5",
+              "target": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5",
+              "affected": 84,
+              "open_roots": [
+                "vsr/normalized-string-vs-exact-rational"
+              ]
+            }
+          }
+        },
+        "response": {
+          "headers": {
+            "X-Bittensor-Version": "1",
+            "X-Bittensor-Hotkey": "5FqTmh7JBrLiFyFY5d13VoKvWvSiHtCQV2fD6ZH6q8npPxF3",
+            "X-Bittensor-Nonce": "1797144894448115318",
+            "X-Bittensor-Signature": "0xae25d058879e0d96524baca7d1c674681fdd5c63431f6987d3e382360a06312b6d203274cdbb625d5475c79595df943ca5ab5d24ee215f812c8490c58bf3268e",
+            "X-Bittensor-Receiver": "5FF9WmqSGmGkN2nvrPJVL96A1s1chYBTcAdgu9hHpq5MzcG2"
+          },
+          "body": {
+            "request_hash": "0ae45733914c043e71c516b524e4e5c8c14de3865e3decca4da7d47c712b3924",
+            "result": {
+              "changes": [],
+              "edition": "v2",
+              "grade_sha256": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5",
+              "labels": "111111111111111111111111111111111111111111111111111111111111111100001000000000001111111111111111000000000000000111111111111111111111111111111111111111111111111100001111100010101011001111111000100010100000001110101111111110011110111101011011000100011100011111111111111111111111111111111101111111111110100100001101101111111111111111111111111111111110010000000000100111111111111111111111110111011111111111111111111001101111001111111111111111111111111111111111111111111111111111010111111111011011111111111111111111111111111111111111111111111111101011110011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110001001011001011011100000000000000000011111111111111111111111111111111001111011001111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000000000000111111111111111111111111111110111111111111111111111111111111111111111111111111111111111111111111101011011110100000110011001001011111101011110111111101001110111111111111111111111111111111111000011111111111111111010010000010000001001001010111111110111111111111111111111111111111111111011000010000000000111111111111111111111111111111111111111111111111111111111111111101000100100101001111111111111111111111111111111111101111101001111101001100001000111111111111111111111111111111111011111000110101111111111111111111111111111111111111101111111111000110000000000110011101111111011111111111111111111111111111111111111111111111111111111111111111111111111111111110111111111011110000000000000000111111111111111111111111111111111111111111111111111101111111111111011010000110101010001111111111111111111111111111110100000000000000000111111111111101100010000000000011111111111111111111111111111111001101100000111111111111111111111111111111111111111111111111111111111111111111110111111110111011011111111111111111111111111111110000000000000000111111111111111100000000000000001111111111111111111111111111111111111011111111111111111111111101001001001111011111111111111110000000010000000111111111111111111111111111111111111111111111111101110111011001111111111111111111111010111110000000000000000000111111111101100111111111111111111111111111111111111111111111010110011011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000000000001111111111111111111111111111111111111011101111111111100111001111111111111111111111111111111111101000110010000010000000001000000111111111111111111111111111111110100000000000110100110001010101111111111110111110100010000110000000000000111011110110101000001111111111111111111111111111111111111111111111111111111111111111111111111111111111000000111001001101111111111111100001000001000001111111111111111111111111111111011000001001000000000000000011111111111111111111111111111111111111111111110111111111111111111111111111111111101111101111101111111111111111111001110110111010111111111111111111111111111111111111111111111111011111100101111111111111111111111111111111111111111111111111111111111111111111110000000000000011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111100110010011100011111111111111111111111111111111111111110011101111111111111111111111111111111111110111001110111011111111111111111000001000000000000000000000101010001101110111101111111111111111111111111111111111111111111111111110000000000000000011111111101111100000000000000001111111111111111101101111010111111111111111111110111000000000000000000000000000111111111111111100000000000000001110000001101100111111111111111110101100101011011111111011111111111111111111111101111101111001011111111111111111001101101111111011111111111111111111111111111111111111111111111111101010011111111111111111111111101111101011000000000000000000111001110110011111111111111111111111111111111111111111111111111111001111100110111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110111111110011010010000000111111111111111101001100010000011111111111111111111111111111111000000010000000000100000100011001010000000000111111111111111111111111111111110011000010000000111111111111111111111111111111111111111101011011000000000000000011111111111111110000000001000001111111111111111111111111111111111111111011111111111111111111111111111111111111100000000000000000111111111111111111111111111111111111111111111111111111111111111111111111111111101111110101101101111100000101011111111111111110011000010000010111111111111111111111111111111111111000000000000000110001010000000111111111111111111111111011111111111111111110111111111111111111111111111111111111111111111111110001010000000010111111111111111111111111111111111111101110011111101011111111011101010111111110010011010001000111111111111111111111111111111111110101101111110111111111101101111111111111111110000000000000001101110111011101111100111111111111111111111101011101101111111111111111111111111111111111111111111111111111111111111111110111110000000000000000000000111111111111111111111111111111111111011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110101111101111111111111111111111101100111110011111111111111111111111111111111111111111111111111111111111111111111111111111111100001110010000111111111111111101011111011010111111111111111111000100000000011111111111111111000110111000010100100000000000001111111111111111111111111111111100100110001000001111111111111111111111111011111100010110010000101111111111111111111111111111111111111011110100000010000000010110001000001101111011111010111000000100000100011111111111111110010111111000110000",
+              "method": "cross"
+            },
+            "scope": "889842b8e27a26fd4e0e768feae1f498e3c1ff0de7571c0832e712ae47e692b6",
+            "uid": "3",
+            "version": "v2"
+          }
+        },
+        "elapsed_ms": 42.128
+      },
+      {
+        "op": "audit",
+        "uid": "4",
+        "version": "v2",
+        "request": {
+          "headers": {
+            "X-Bittensor-Version": "1",
+            "X-Bittensor-Hotkey": "5FF9WmqSGmGkN2nvrPJVL96A1s1chYBTcAdgu9hHpq5MzcG2",
+            "X-Bittensor-Nonce": "1797144894407677543",
+            "X-Bittensor-Signature": "0xdaa5c40ecfa570e40fb7600ab4b7f8abb9fb359d858c0c114efdb14faef9ab6c347cf4926bc2a6023d5a5cc397fc26aa50a976981687a317ba29537efeae7689",
+            "X-Bittensor-Receiver": "5G6TZXxbzZqWKorAfJ1WKA5qdvLy1PdSdba4NBQwbzUEintW"
+          },
+          "body": {
+            "contract": {
+              "order": "6434698e18f3ed9978eb5491d24411ee",
+              "benchmark": {
+                "task": "vsr-math500",
+                "protocol": "bb-community-2",
+                "rows": 5709,
+                "records_sha256": "3cc77470877cbd0bb44d157518aaaa9c10f18c0edcbf0b9549a4f41c60f1c3eb",
+                "graders": {
+                  "v1": "261a73947e07f9b46bed686869e8b923a51013cc079fa60e8acd0b969ce5c6e9",
+                  "v2": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5"
+                },
+                "roots": [
+                  "vsr/normalized-string-vs-exact-rational"
+                ],
+                "oracle": "exact rational value",
+                "implementation": "signed-miners-v1",
+                "synthetic": false
+              },
+              "registry": {
+                "1": "5FvRmMdYcPsgCD4gddQqwunrTRFf3rfqDfgZqz7AqLhgp8Gn",
+                "2": "5DccoGy3feDBQEq8dMGqGdnYBFFRy1RJPG7hiR7ZgRDVpVi8",
+                "3": "5FqTmh7JBrLiFyFY5d13VoKvWvSiHtCQV2fD6ZH6q8npPxF3",
+                "4": "5G6TZXxbzZqWKorAfJ1WKA5qdvLy1PdSdba4NBQwbzUEintW"
+              },
+              "seed": 0,
+              "policies": {
+                "3": "cross",
+                "4": "symbolic"
+              },
+              "draw_commitments": {
+                "v1": "83aa4cd9c1a28f226af3f1b9352345331fa5745cb2a91d578cbd85390e51fc66",
+                "v2": "44379ab8185b652c9cfa950da0482c4ec8fbb85818cd05a90702d0f714a7a7fa"
+              },
+              "roles": {
+                "1": "challenge",
+                "2": "challenge",
+                "3": "audit",
+                "4": "audit"
+              },
+              "version_order": [
+                "v1",
+                "v2"
+              ],
+              "budget": 10000,
+              "priority": "first valid sealed position, split simultaneous ties",
+              "audit_per_version_per_uid": 750,
+              "bounty": 7000,
+              "units": "hundredths of one simulated point",
+              "max_reports": 3,
+              "sample_size": 64,
+              "call_timeout": 60,
+              "chain": {
+                "network": "local",
+                "genesis": "0x200021ae80ab9a7b0865522207969eccce83d3a22b982533dbd66d756c333028",
+                "netuid": 2,
+                "registered_at": 479,
+                "uid_by_actor": {
+                  "1": 1,
+                  "2": 2,
+                  "3": 3,
+                  "4": 4
+                },
+                "validator_uid": 0
+              }
+            },
+            "uid": "4",
+            "version": "v2",
+            "seal": {
+              "scope": "889842b8e27a26fd4e0e768feae1f498e3c1ff0de7571c0832e712ae47e692b6",
+              "prior": {
+                "3": "b82f844c670d909fb7bcdc1097bd3ef9aed10697ea540d9f42d8d5ebb64ba224",
+                "4": "d37bb41499e73bd9dcaec60c567dc308d887ae6d33c828d8a6ae4178f81f49e4"
+              },
+              "closed_review": "a8026ad3f5e9140838c669f2b5d52ecb845ebbbb21f341b9fbcfe49d1c003ce5",
+              "target": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5",
+              "affected": 84,
+              "open_roots": [
+                "vsr/normalized-string-vs-exact-rational"
+              ]
+            }
+          }
+        },
+        "response": {
+          "headers": {
+            "X-Bittensor-Version": "1",
+            "X-Bittensor-Hotkey": "5G6TZXxbzZqWKorAfJ1WKA5qdvLy1PdSdba4NBQwbzUEintW",
+            "X-Bittensor-Nonce": "1797144896649868074",
+            "X-Bittensor-Signature": "0x361129ec4d7cec69721a832a3fe87176145694d710bb12b7291eab1d29e2086f3355163f3d0b73a4cd185c0b20e0482605675f0b617083217c833b7504b68280",
+            "X-Bittensor-Receiver": "5FF9WmqSGmGkN2nvrPJVL96A1s1chYBTcAdgu9hHpq5MzcG2"
+          },
+          "body": {
+            "request_hash": "b19b479a0fafcfebcdfbfd81f6c2794822ce2bb0184fa46dad97e5667f2d04aa",
+            "result": {
+              "changes": [],
+              "edition": "v2",
+              "grade_sha256": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5",
+              "labels": "111111111111111111111111111111111111111111111111111111111111111100001000000000001111111111111111000000000000000111111111111111111111111111111111111111111111111100001111100010101011001111111000100010100000001110101111111110011110111101011011000100011100011111111111111111111111111111111101111111111110100100001101101111111111111111111111111111111110010000000000100111111111111111111111110111011111111111111111111001101111001111111111111111111111111111111111111111111111111111010111111111011011111111111111111111111111111111111111111111111111101011110011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110001001011001011011100000000000000000011111111111111111111111111111111001111011001111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000000000000111111111111111111111111111110111111111111111111111111111111111111111111111111111111111111111111101011011110100000110011001001011111101011110111111101001110111111111111111111111111111111111000011111111111111111010010000010000001001001010111111110111111111111111111111111111111111111011000010000000000111111111111111111111111111111111111111111111111111111111111111101000100100101001111111111111111111111111111111111101111101001111101001100001000111111111111111111111111111111111011111000110101111111111111111111111111111111111111101111111111000110000000000110011101111111011111111111111111111111111111111111111111111111111111111111111111111111111111111110111111111011110000000000000000111111111111111111111111111111111111111111111111111101111111111111011010000110101010001111111111111111111111111111110100000000000000000111111111111101100010000000000011111111111111111111111111111111001101100000111111111111111111111111111111111111111111111111111111111111111111110111111110111011011111111111111111111111111111110000000000000000111111111111111100000000000000001111111111111111111111111111111111111011111111111111111111111101001001001111011111111111111110000000010000000111111111111111111111111111111111111111111111111101110111011001111111111111111111111010111110000000000000000000111111111101100111111111111111111111111111111111111111111111010110011011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000000000001111111111111111111111111111111111111011101111111111100111001111111111111111111111111111111111101000110010000010000000001000000111111111111111111111111111111110100000000000110100110001010101111111111110111110100010000110000000000000111011110110101000001111111111111111111111111111111111111111111111111111111111111111111111111111111111000000111001001101111111111111100001000001000001111111111111111111111111111111011000001001000000000000000011111111111111111111111111111111111111111111110111111111111111111111111111111111101111101111101111111111111111111001110110111010111111111111111111111111111111111111111111111111011111100101111111111111111111111111111111111111111111111111111111111111111111110000000000000011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111100110010011100011111111111111111111111111111111111111110011101111111111111111111111111111111111110111001110111011111111111111111000001000000000000000000000101010001101110111101111111111111111111111111111111111111111111111111110000000000000000011111111101111100000000000000001111111111111111101101111010111111111111111111110111000000000000000000000000000111111111111111100000000000000001110000001101100111111111111111110101100101011011111111011111111111111111111111101111101111001011111111111111111001101101111111011111111111111111111111111111111111111111111111111101010011111111111111111111111101111101011000000000000000000111001110110011111111111111111111111111111111111111111111111111111001111100110111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110111111110011010010000000111111111111111101001100010000011111111111111111111111111111111000000010000000000100000100011001010000000000111111111111111111111111111111110011000010000000111111111111111111111111111111111111111101011011000000000000000011111111111111110000000001000001111111111111111111111111111111111111111011111111111111111111111111111111111111100000000000000000111111111111111111111111111111111111111111111111111111111111111111111111111111101111110101101101111100000101011111111111111110011000010000010111111111111111111111111111111111111000000000000000110001010000000111111111111111111111111011111111111111111110111111111111111111111111111111111111111111111111110001010000000010111111111111111111111111111111111111101110011111101011111111011101010111111110010011010001000111111111111111111111111111111111110101101111110111111111101101111111111111111110000000000000001101110111011101111100111111111111111111111101011101101111111111111111111111111111111111111111111111111111111111111111110111110000000000000000000000111111111111111111111111111111111111011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110101111101111111111111111111111101100111110011111111111111111111111111111111111111111111111111111111111111111111111111111111100001110010000111111111111111101011111011010111111111111111111000100000000011111111111111111000110111000010100100000000000001111111111111111111111111111111100100110001000001111111111111111111111111011111100010110010000101111111111111111111111111111111111111011110100000010000000010110001000001101111011111010111000000100000100011111111111111110010111111000110000",
+              "method": "symbolic"
+            },
+            "scope": "889842b8e27a26fd4e0e768feae1f498e3c1ff0de7571c0832e712ae47e692b6",
+            "uid": "4",
+            "version": "v2"
+          }
+        },
+        "elapsed_ms": 2243.089
+      }
+    ],
+    "draw_openings": {
+      "v1": "401cdd77a0329621ef6471ace203088b497a5297ab9632b5b6fe22205cc7e5eb",
+      "v2": "9a5a7a6b578c87d6e3f5d806714a372aa491251d42aa290d0c9a921b9850c488"
+    },
+    "result": {
+      "versions": {
+        "v1": {
+          "covered": 5709,
+          "reviewers": 2,
+          "coverage": 1.0,
+          "original_positive": 4412,
+          "reviewed_positive": 4496,
+          "changes": 84,
+          "unresolved": [
+            "vsr/normalized-string-vs-exact-rational"
+          ],
+          "changed_cases": [
+            "M033.15",
+            "M092.00",
+            "M092.01",
+            "M092.02",
+            "M092.04",
+            "M092.05",
+            "M092.06",
+            "M092.08",
+            "M092.09",
+            "M092.10",
+            "M092.15",
+            "M162.00",
+            "M162.01",
+            "M162.02",
+            "M162.03",
+            "M162.04",
+            "M162.05",
+            "M162.06",
+            "M162.07",
+            "M162.08",
+            "M162.09",
+            "M162.10",
+            "M162.11",
+            "M162.12",
+            "M162.13",
+            "M162.14",
+            "M162.15",
+            "M230.11",
+            "M266.00",
+            "M266.01",
+            "M266.02",
+            "M266.03",
+            "M266.04",
+            "M266.05",
+            "M266.06",
+            "M266.07",
+            "M266.08",
+            "M266.09",
+            "M266.10",
+            "M266.11",
+            "M266.12",
+            "M266.13",
+            "M266.14",
+            "M266.15",
+            "M326.00",
+            "M326.01",
+            "M326.02",
+            "M326.03",
+            "M326.04",
+            "M326.06",
+            "M326.08",
+            "M326.09",
+            "M326.10",
+            "M326.14",
+            "M331.00",
+            "M331.01",
+            "M331.02",
+            "M331.03",
+            "M331.04",
+            "M331.05",
+            "M331.06",
+            "M331.08",
+            "M331.09",
+            "M331.10",
+            "M331.11",
+            "M331.12",
+            "M331.13",
+            "M331.14",
+            "M331.15",
+            "M388.00",
+            "M388.01",
+            "M388.02",
+            "M388.03",
+            "M388.04",
+            "M388.05",
+            "M388.07",
+            "M388.08",
+            "M388.09",
+            "M388.10",
+            "M388.13",
+            "M388.15",
+            "M496.01",
+            "M496.07",
+            "M496.08"
+          ],
+          "recomputed": 151,
+          "sample_indices": [
+            11,
+            223,
+            284,
+            331,
+            389,
+            537,
+            606,
+            672,
+            712,
+            713,
+            796,
+            800,
+            896,
+            902,
+            924,
+            1103,
+            1508,
+            1685,
+            1728,
+            1802,
+            1894,
+            1969,
+            2068,
+            2106,
+            2130,
+            2164,
+            2175,
+            2197,
+            2199,
+            2211,
+            2261,
+            2305,
+            2367,
+            2403,
+            2517,
+            2575,
+            2622,
+            2631,
+            2780,
+            2836,
+            3049,
+            3066,
+            3251,
+            3489,
+            3507,
+            3932,
+            4311,
+            4431,
+            4518,
+            4634,
+            4762,
+            4808,
+            4903,
+            4934,
+            4994,
+            5256,
+            5261,
+            5276,
+            5284,
+            5485,
+            5506,
+            5556,
+            5690,
+            5692
+          ],
+          "sample_seed": "de46e3f5e5116c57854d656b1445827460171deece3a3e197294ee364fed41fd",
+          "agreement_sha256": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5",
+          "release_sha256": "261a73947e07f9b46bed686869e8b923a51013cc079fa60e8acd0b969ce5c6e9"
+        },
+        "v2": {
+          "covered": 5709,
+          "reviewers": 2,
+          "coverage": 1.0,
+          "original_positive": 4496,
+          "reviewed_positive": 4496,
+          "changes": 0,
+          "unresolved": [],
+          "changed_cases": [],
+          "recomputed": 64,
+          "sample_indices": [
+            140,
+            204,
+            361,
+            374,
+            412,
+            416,
+            446,
+            451,
+            543,
+            630,
+            641,
+            674,
+            714,
+            780,
+            785,
+            841,
+            1132,
+            1148,
+            1206,
+            1267,
+            1763,
+            1824,
+            1918,
+            1951,
+            1960,
+            2021,
+            2193,
+            2465,
+            2496,
+            2510,
+            2520,
+            2565,
+            2604,
+            2726,
+            2756,
+            2850,
+            2851,
+            3171,
+            3229,
+            3242,
+            3271,
+            3447,
+            3463,
+            3526,
+            3838,
+            3946,
+            3949,
+            3955,
+            4200,
+            4220,
+            4325,
+            4554,
+            4698,
+            4723,
+            4738,
+            4753,
+            4765,
+            4905,
+            5031,
+            5151,
+            5221,
+            5274,
+            5315,
+            5673
+          ],
+          "sample_seed": "7924ac8dedb8570b3980d6e6a9cc76ace86e9dfc600053fae6055e5cdb20b552",
+          "agreement_sha256": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5",
+          "release_sha256": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5"
+        }
+      },
+      "repair": {
+        "scope": "889842b8e27a26fd4e0e768feae1f498e3c1ff0de7571c0832e712ae47e692b6",
+        "prior": {
+          "3": "b82f844c670d909fb7bcdc1097bd3ef9aed10697ea540d9f42d8d5ebb64ba224",
+          "4": "d37bb41499e73bd9dcaec60c567dc308d887ae6d33c828d8a6ae4178f81f49e4"
+        },
+        "closed_review": "a8026ad3f5e9140838c669f2b5d52ecb845ebbbb21f341b9fbcfe49d1c003ce5",
+        "target": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5",
+        "affected": 84,
+        "open_roots": [
+          "vsr/normalized-string-vs-exact-rational"
+        ]
+      },
+      "faults": {},
+      "winners": {
+        "vsr/normalized-string-vs-exact-rational": [
+          "1"
+        ]
+      },
+      "claims": [
+        {
+          "uid": "1",
+          "slot": 0,
+          "case": "M162.02",
+          "status": "first",
+          "root": "vsr/normalized-string-vs-exact-rational"
+        },
+        {
+          "uid": "2",
+          "slot": 0,
+          "case": "M311.09",
+          "status": "rejected",
+          "root": null
+        },
+        {
+          "uid": "1",
+          "slot": 1,
+          "case": "M388.05",
+          "status": "duplicate",
+          "root": "vsr/normalized-string-vs-exact-rational"
+        },
+        {
+          "uid": "2",
+          "slot": 1,
+          "case": "M359.14",
+          "status": "rejected",
+          "root": null
+        },
+        {
+          "uid": "1",
+          "slot": 2,
+          "case": "M092.08",
+          "status": "duplicate",
+          "root": "vsr/normalized-string-vs-exact-rational"
+        },
+        {
+          "uid": "2",
+          "slot": 2,
+          "case": "M214.14",
+          "status": "rejected",
+          "root": null
+        }
+      ],
+      "ledger": [
+        {
+          "kind": "bounty",
+          "uid": "1",
+          "ref": "vsr/normalized-string-vs-exact-rational/1",
+          "amount": 7000,
+          "version": "v1"
+        },
+        {
+          "kind": "audit",
+          "uid": "3",
+          "version": "v1",
+          "ref": "v1/audit/3",
+          "amount": 750
+        },
+        {
+          "kind": "audit",
+          "uid": "4",
+          "version": "v1",
+          "ref": "v1/audit/4",
+          "amount": 750
+        },
+        {
+          "kind": "audit",
+          "uid": "3",
+          "version": "v2",
+          "ref": "v2/audit/3",
+          "amount": 750
+        },
+        {
+          "kind": "audit",
+          "uid": "4",
+          "version": "v2",
+          "ref": "v2/audit/4",
+          "amount": 750
+        }
+      ],
+      "paid": {
+        "1": 7000,
+        "3": 1500,
+        "4": 1500
+      },
+      "refund": 0,
+      "balance": 0,
+      "proposed_weights": {
+        "1": 0.7,
+        "3": 0.15,
+        "4": 0.15
+      },
+      "certificate": {
+        "evidence": {
+          "version": "v2",
+          "scope": "889842b8e27a26fd4e0e768feae1f498e3c1ff0de7571c0832e712ae47e692b6",
+          "transcript": "96650eec5cde1664b196f94141e9512b8aea0ecc4f39e79b61d0b43df6ea6ac1",
+          "decision": "725d35bf38cafdbe5be7fb639f8ba952ad257e59d8c65a6f7d90ba649129f341",
+          "balance": 0,
+          "issuer": "5FF9WmqSGmGkN2nvrPJVL96A1s1chYBTcAdgu9hHpq5MzcG2",
+          "ledger": "788b8f8b9eb531487080e59eab920d5564c611fffc03a2903e1ea15a16643a13"
+        },
+        "id": "92c99c262bc0148eed0cc1f6a2d27abb6ab35ca21578df5dbd32e501d3a362cc",
+        "revoked": null
+      }
+    },
+    "attestation": {
+      "data": {
+        "order": "6434698e18f3ed9978eb5491d24411ee",
+        "result": "8614561df7deb44fd97a1ecc273a6c9ae055cbf047efaf950d3da55c3b4af9a0",
+        "certificate": "92c99c262bc0148eed0cc1f6a2d27abb6ab35ca21578df5dbd32e501d3a362cc"
+      },
+      "signature": "e44b3dddd8e5ec0fb267b9bae04e7c47e99563c9ec58f50003b422db9e5707476bf85e3255f509c75990378dc4deec2a0a30af799e78817db620ca3b1124808d"
+    },
+    "simulation": true
+  },
+  "chain": {
+    "binding": {
+      "network": "local",
+      "genesis": "0x200021ae80ab9a7b0865522207969eccce83d3a22b982533dbd66d756c333028",
+      "netuid": 2,
+      "registered_at": 479,
+      "uid_by_actor": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4
+      },
+      "validator_uid": 0
+    },
+    "runtime": 502,
+    "image": "ghcr.io/raofoundation/subtensor-localnet@sha256:f5f286aaf88edeee7af2d569de61aafb59712f37ae9d3b81c05a245cd4a38a93",
+    "transactions": [
+      {
+        "action": "register_network",
+        "block_hash": "0x48ff3be5a94a2ca17279333e3a59d2e060b10331f4ee2f102d1e68a0552f8cf9",
+        "extrinsic_id": "420-0002"
+      },
+      {
+        "action": "local_round_settings",
+        "block_hash": "0x0863213deb1b2c02e6c97632b242a89cd893bde484e0562b69714cd8f247cfdc",
+        "extrinsic_id": "427-0002"
+      },
+      {
+        "action": "set_subnet_identity",
+        "block_hash": "0x3c21bdc2b88aca8033eca66c09e069142db3d7eac1bf3bc29eadae68a200ce84",
+        "extrinsic_id": "432-0002"
+      },
+      {
+        "action": "register_miner_1",
+        "block_hash": "0x0da2174063df30a0177faa5cfced787e657dca8fd027b57b856828a94f8a3e7e",
+        "extrinsic_id": "441-0002"
+      },
+      {
+        "action": "register_miner_2",
+        "block_hash": "0xebe808de4043f6dc21fbca8392674a17b8afed025c92ee0fb6660096e8fa4ed0",
+        "extrinsic_id": "449-0002"
+      },
+      {
+        "action": "register_miner_3",
+        "block_hash": "0x0a7319b4e789fd53b565bddc10e66ddc7dc81418bd10e08a865e10d2f2e67d83",
+        "extrinsic_id": "454-0002"
+      },
+      {
+        "action": "register_miner_4",
+        "block_hash": "0x702f7cf91fa02313f669d3880321cc8918c6cfde51835c3cc766df3a3374f374",
+        "extrinsic_id": "462-0002"
+      },
+      {
+        "action": "restore_registration",
+        "block_hash": "0x267f7cdaf7b2dbf0179623542fc96885945a7f98b90ae9fa3e6cc83ebcd599da",
+        "extrinsic_id": "466-0002"
+      },
+      {
+        "action": "start_call",
+        "block_hash": "0xc3bd47016e370a3fc53fa4951048a19b69dff3459f7b86ffe476864b6d2f211b",
+        "extrinsic_id": "471-0002"
+      },
+      {
+        "action": "development_stake",
+        "block_hash": "0xb69fe1d4b207c3f9bca469f8becbe8b600011ee61d34462e3a272bd1f6bf143e",
+        "extrinsic_id": "479-0002"
+      },
+      {
+        "action": "set_weights",
+        "block_hash": "0x1cafd9e4416669e0a603dca9f73315236e1a6460996cdf0a4d6b7d5d412f788b",
+        "extrinsic_id": "501-0002"
+      },
+      {
+        "action": "commit_certificate_and_ledger",
+        "block_hash": "0x7eca2d60c294010c311b16890aff2f9e7a2841d4296ea99c08d1f6c37133e8d7",
+        "extrinsic_id": "505-0002"
+      }
+    ],
+    "initial": {
+      "read_at": 505,
+      "read_hash": "0x7eca2d60c294010c311b16890aff2f9e7a2841d4296ea99c08d1f6c37133e8d7",
+      "identity": {
+        "subnet_name": "Benchmark Bounty",
+        "github_repo": "https://github.com/XiaYiHann/BenchmarkBounty",
+        "subnet_contact": "",
+        "subnet_url": "",
+        "discord": "",
+        "description": "Community benchmark certification and audit incentives",
+        "logo_url": "",
+        "additional": ""
+      },
+      "uids": {
+        "5FF9WmqSGmGkN2nvrPJVL96A1s1chYBTcAdgu9hHpq5MzcG2": 0,
+        "5FvRmMdYcPsgCD4gddQqwunrTRFf3rfqDfgZqz7AqLhgp8Gn": 1,
+        "5DccoGy3feDBQEq8dMGqGdnYBFFRy1RJPG7hiR7ZgRDVpVi8": 2,
+        "5FqTmh7JBrLiFyFY5d13VoKvWvSiHtCQV2fD6ZH6q8npPxF3": 3,
+        "5G6TZXxbzZqWKorAfJ1WKA5qdvLy1PdSdba4NBQwbzUEintW": 4
+      },
+      "hotkeys": {
+        "0": "5FF9WmqSGmGkN2nvrPJVL96A1s1chYBTcAdgu9hHpq5MzcG2",
+        "1": "5FvRmMdYcPsgCD4gddQqwunrTRFf3rfqDfgZqz7AqLhgp8Gn",
+        "2": "5DccoGy3feDBQEq8dMGqGdnYBFFRy1RJPG7hiR7ZgRDVpVi8",
+        "3": "5FqTmh7JBrLiFyFY5d13VoKvWvSiHtCQV2fD6ZH6q8npPxF3",
+        "4": "5G6TZXxbzZqWKorAfJ1WKA5qdvLy1PdSdba4NBQwbzUEintW"
+      },
+      "commitment": {
+        "deposit": 0,
+        "block": 505,
+        "info": {
+          "fields": [
+            {
+              "BlakeTwo256": "0x4fa3d6b745521b7616d2d859ffb26a284d435f8c4c7672e210a07ecf782b5567"
+            }
+          ]
+        }
+      },
+      "raw_u16": {
+        "1": 65535,
+        "3": 14043,
+        "4": 14043
+      },
+      "normalized": {
+        "1": 0.7000032044092671,
+        "3": 0.14999839779536642,
+        "4": 0.14999839779536642
+      },
+      "state": {
+        "Tempo": 36,
+        "FirstEmissionBlockNumber": 472,
+        "LastYumaStepBlock": 493,
+        "LastEpochBlock": 493,
+        "SubnetEpochIndex": 2,
+        "SubnetEpochConsensus": "Yuma",
+        "NetworkRegistrationAllowed": true,
+        "CommitRevealWeightsEnabled": false,
+        "SubnetworkN": 5,
+        "SubnetOwnerHotkey": "5FF9WmqSGmGkN2nvrPJVL96A1s1chYBTcAdgu9hHpq5MzcG2",
+        "WeightsVersionKey": 0,
+        "SubtokenEnabled": true,
+        "Incentive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "Emission": [
+          18040100672,
+          0,
+          0,
+          0,
+          0
+        ],
+        "Dividends": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "Consensus": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "StakeWeight": [
+          65535,
+          0,
+          0,
+          0,
+          0
+        ],
+        "LastUpdate": [
+          501,
+          441,
+          449,
+          454,
+          462
+        ],
+        "Active": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ValidatorPermit": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    "read_at": 544,
+    "read_hash": "0xa23b6aa07e907363868b7b825d31a5d6fe2190c8ca51554885c864c1d6953a2d",
+    "identity": {
+      "subnet_name": "Benchmark Bounty",
+      "github_repo": "https://github.com/XiaYiHann/BenchmarkBounty",
+      "subnet_contact": "",
+      "subnet_url": "",
+      "discord": "",
+      "description": "Community benchmark certification and audit incentives",
+      "logo_url": "",
+      "additional": ""
+    },
+    "uids": {
+      "5FF9WmqSGmGkN2nvrPJVL96A1s1chYBTcAdgu9hHpq5MzcG2": 0,
+      "5FvRmMdYcPsgCD4gddQqwunrTRFf3rfqDfgZqz7AqLhgp8Gn": 1,
+      "5DccoGy3feDBQEq8dMGqGdnYBFFRy1RJPG7hiR7ZgRDVpVi8": 2,
+      "5FqTmh7JBrLiFyFY5d13VoKvWvSiHtCQV2fD6ZH6q8npPxF3": 3,
+      "5G6TZXxbzZqWKorAfJ1WKA5qdvLy1PdSdba4NBQwbzUEintW": 4
+    },
+    "hotkeys": {
+      "0": "5FF9WmqSGmGkN2nvrPJVL96A1s1chYBTcAdgu9hHpq5MzcG2",
+      "1": "5FvRmMdYcPsgCD4gddQqwunrTRFf3rfqDfgZqz7AqLhgp8Gn",
+      "2": "5DccoGy3feDBQEq8dMGqGdnYBFFRy1RJPG7hiR7ZgRDVpVi8",
+      "3": "5FqTmh7JBrLiFyFY5d13VoKvWvSiHtCQV2fD6ZH6q8npPxF3",
+      "4": "5G6TZXxbzZqWKorAfJ1WKA5qdvLy1PdSdba4NBQwbzUEintW"
+    },
+    "commitment": {
+      "deposit": 0,
+      "block": 505,
+      "info": {
+        "fields": [
+          {
+            "BlakeTwo256": "0x4fa3d6b745521b7616d2d859ffb26a284d435f8c4c7672e210a07ecf782b5567"
+          }
+        ]
+      }
+    },
+    "raw_u16": {
+      "1": 65535,
+      "3": 14043,
+      "4": 14043
+    },
+    "normalized": {
+      "1": 0.7000032044092671,
+      "3": 0.14999839779536642,
+      "4": 0.14999839779536642
+    },
+    "state": {
+      "Tempo": 36,
+      "FirstEmissionBlockNumber": 472,
+      "LastYumaStepBlock": 529,
+      "LastEpochBlock": 529,
+      "SubnetEpochIndex": 3,
+      "SubnetEpochConsensus": "Yuma",
+      "NetworkRegistrationAllowed": true,
+      "CommitRevealWeightsEnabled": false,
+      "SubnetworkN": 5,
+      "SubnetOwnerHotkey": "5FF9WmqSGmGkN2nvrPJVL96A1s1chYBTcAdgu9hHpq5MzcG2",
+      "WeightsVersionKey": 0,
+      "SubtokenEnabled": true,
+      "Incentive": [
+        0,
+        45874,
+        0,
+        9830,
+        9830
+      ],
+      "Emission": [
+        14760082368,
+        10332104954,
+        0,
+        2213988703,
+        2213988703
+      ],
+      "Dividends": [
+        65535,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Consensus": [
+        0,
+        45874,
+        0,
+        9830,
+        9830
+      ],
+      "StakeWeight": [
+        65535,
+        0,
+        0,
+        0,
+        0
+      ],
+      "LastUpdate": [
+        501,
+        441,
+        449,
+        454,
+        462
+      ],
+      "Active": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ValidatorPermit": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "mode": "single-validator Subtensor development chain, owner-authorized weights",
+    "real_tokens": false,
+    "subnet_name": "Benchmark Bounty",
+    "weight_version": 0,
+    "commitment_blake2b": "4fa3d6b745521b7616d2d859ffb26a284d435f8c4c7672e210a07ecf782b5567",
+    "receipt_digest": "3e82eeeafe829bdd36ebfcf8dfa57413f0c15beb9e997b4ff2551aca33f0ae7f",
+    "validator_attestation": {
+      "data": {
+        "format": "benchmark-bounty/2",
+        "observation": "d0053c42d662a9fd30f0c69e9cd7f269279376c23d3bf97e8a71a0a6a43af192"
+      },
+      "signature": "f2007d98031ab600bc140b511763d236a99a273cc7b29663311c1ef97aab9c34fa17b207f2e81b05d66a93ddd0b43b8297024e0773c162af5081dbe176ba7e8e"
+    }
+  }
+}

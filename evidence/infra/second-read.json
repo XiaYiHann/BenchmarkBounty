@@ -1,0 +1,243 @@
+{
+  "decoded_extrinsics": [
+    {
+      "action": "register_network",
+      "extrinsic_id": "4128-0002",
+      "hash": "0x1d04bb1cbfb5ecb1a20a8b19c472d63e56ac9fd84fd30904b5e3d53cfda3fcb8",
+      "signer": "5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY",
+      "module": "SubtensorModule",
+      "function": "register_network"
+    },
+    {
+      "action": "local_round_settings",
+      "extrinsic_id": "4136-0002",
+      "hash": "0x7f5f46d05e696f2a81abde3bc42c52acb9b1e3d05ba45f30a7748e63eca9fe8d",
+      "signer": "5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY",
+      "module": "Utility",
+      "function": "batch_all"
+    },
+    {
+      "action": "set_subnet_identity",
+      "extrinsic_id": "4141-0002",
+      "hash": "0xfe808403ec304652965791e8707e6b38ba4be4001434c7a98243b975330266a1",
+      "signer": "5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY",
+      "module": "SubtensorModule",
+      "function": "set_subnet_identity"
+    },
+    {
+      "action": "register_miner_1",
+      "extrinsic_id": "4150-0002",
+      "hash": "0xa1b1e035871bfdc7733a3f4038a67491060663ac6cb803dff63e39450e8573d9",
+      "signer": "5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty",
+      "module": "SubtensorModule",
+      "function": "pow_register"
+    },
+    {
+      "action": "register_miner_2",
+      "extrinsic_id": "4158-0002",
+      "hash": "0xc3f10f5fe17991e828837c8ff95ea3afd5621d56cbec7bb4500f09f7a5cc5ed3",
+      "signer": "5FLSigC9HGRKVhB9FiEo4Y3koPsNmBmLJbpXg2mp1hXcS59Y",
+      "module": "SubtensorModule",
+      "function": "pow_register"
+    },
+    {
+      "action": "register_miner_3",
+      "extrinsic_id": "4167-0002",
+      "hash": "0xf439e243dee9e6730e9cd357b2e6f242076e88ce4817387aaf13916f71c8779f",
+      "signer": "5DAAnrj7VHTznn2AWBemMuyBwZWs6FNFjdyVXUeYum3PTXFy",
+      "module": "SubtensorModule",
+      "function": "pow_register"
+    },
+    {
+      "action": "register_miner_4",
+      "extrinsic_id": "4176-0002",
+      "hash": "0x65f2162791ce911de8945b4e3e24bad5eaa821e3b0c2d7f9a7ea1c39221dd7c5",
+      "signer": "5HGjWAeFDfFCWPsjFQdVV2Msvz2XtMktvgocEZcCj68kUMaw",
+      "module": "SubtensorModule",
+      "function": "pow_register"
+    },
+    {
+      "action": "restore_registration",
+      "extrinsic_id": "4184-0002",
+      "hash": "0xe52df85ec984f831b5fd06311061afd161c92a8094a3ec7931caea88377fe6b5",
+      "signer": "5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY",
+      "module": "Utility",
+      "function": "batch_all"
+    },
+    {
+      "action": "start_call",
+      "extrinsic_id": "4188-0002",
+      "hash": "0x7225a1d603be69e272275f17bbb0da84520fc7488faea23c01580ff07016c4f1",
+      "signer": "5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY",
+      "module": "SubtensorModule",
+      "function": "start_call"
+    },
+    {
+      "action": "development_stake",
+      "extrinsic_id": "4193-0002",
+      "hash": "0x6cccf97c7e308d2e18a79aa78ee2f356ba0f2b93c1974d15af4e95571890037e",
+      "signer": "5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY",
+      "module": "SubtensorModule",
+      "function": "add_stake"
+    },
+    {
+      "action": "set_weights",
+      "extrinsic_id": "4202-0002",
+      "hash": "0x7c2f2aa683873ac6c3985691230e3f94151f8a894636acd4c21959c38cbb23f0",
+      "signer": "5DHhZuaPosYeJX6PsHNvVEc3fcpCHVJtrrJptcgrSHjn2dFL",
+      "module": "SubtensorModule",
+      "function": "set_mechanism_weights"
+    },
+    {
+      "action": "commit_certificate_and_ledger",
+      "extrinsic_id": "4210-0002",
+      "hash": "0x2ac10b15504b07ed02779c26afa27e8b192633425f26ee1517252fb1f0024e62",
+      "signer": "5DHhZuaPosYeJX6PsHNvVEc3fcpCHVJtrrJptcgrSHjn2dFL",
+      "module": "Commitments",
+      "function": "set_commitment"
+    }
+  ],
+  "finalized": 4470,
+  "netuid": 4,
+  "read_hash": "0xdc034956c9509eb345ec3a44ae5305c769d3c6bf69071ff2badb03128f50cb6a",
+  "historical_hashes_checked": 13,
+  "historical_states_checked": 2,
+  "current_epoch": {
+    "block": 4459,
+    "miner_incentive": {
+      "1": 0.3500015259254738,
+      "2": 0.3500015259254738,
+      "3": 0.1499984740745262,
+      "4": 0.1499984740745262
+    },
+    "miner_emission_split": {
+      "1": 0.3500016022810331,
+      "2": 0.3500016022810331,
+      "3": 0.14999839771896686,
+      "4": 0.14999839771896686
+    },
+    "validator_fraction_of_total_emission": 0.5000000002710012
+  },
+  "current_observation": {
+    "read_at": 4470,
+    "read_hash": "0xdc034956c9509eb345ec3a44ae5305c769d3c6bf69071ff2badb03128f50cb6a",
+    "identity": {
+      "subnet_name": "Benchmark Bounty",
+      "github_repo": "https://github.com/XiaYiHann/BenchmarkBounty",
+      "subnet_contact": "",
+      "subnet_url": "",
+      "discord": "",
+      "description": "Community benchmark certification and audit incentives",
+      "logo_url": "",
+      "additional": ""
+    },
+    "uids": {
+      "5DHhZuaPosYeJX6PsHNvVEc3fcpCHVJtrrJptcgrSHjn2dFL": 0,
+      "5FpVCnqA922FggtS5xxZHoRzkVdcjoYrUv4hr8X9E58ewh9L": 1,
+      "5HKZTTJ3zRpJxCvSyw4EbEvPjpWrgVmVJX1vfhQK1NRjyFiY": 2,
+      "5DNokPjWk2fFxteQD7UKyFmRxeuRtnucSLASopbybdXQp6Rg": 3,
+      "5HYg6Zni258J7Hk8WQc95VsvZLSUusjJuDMfqdQ8uED9EyWF": 4
+    },
+    "hotkeys": {
+      "0": "5DHhZuaPosYeJX6PsHNvVEc3fcpCHVJtrrJptcgrSHjn2dFL",
+      "1": "5FpVCnqA922FggtS5xxZHoRzkVdcjoYrUv4hr8X9E58ewh9L",
+      "2": "5HKZTTJ3zRpJxCvSyw4EbEvPjpWrgVmVJX1vfhQK1NRjyFiY",
+      "3": "5DNokPjWk2fFxteQD7UKyFmRxeuRtnucSLASopbybdXQp6Rg",
+      "4": "5HYg6Zni258J7Hk8WQc95VsvZLSUusjJuDMfqdQ8uED9EyWF"
+    },
+    "commitment": {
+      "deposit": 0,
+      "block": 4210,
+      "info": {
+        "fields": [
+          {
+            "BlakeTwo256": "0xc8fa4713261189d2aa23d0928a7a4d5ab6d1e79151eae05a9ea4ee2d8686d3b9"
+          }
+        ]
+      }
+    },
+    "raw_u16": {
+      "1": 65535,
+      "2": 65535,
+      "3": 28086,
+      "4": 28086
+    },
+    "normalized": {
+      "1": 0.35000160220463356,
+      "2": 0.35000160220463356,
+      "3": 0.14999839779536642,
+      "4": 0.14999839779536642
+    },
+    "state": {
+      "Tempo": 36,
+      "FirstEmissionBlockNumber": 4189,
+      "LastYumaStepBlock": 4459,
+      "LastEpochBlock": 4459,
+      "SubnetEpochIndex": 10,
+      "SubnetEpochConsensus": "Yuma",
+      "NetworkRegistrationAllowed": true,
+      "CommitRevealWeightsEnabled": false,
+      "SubnetworkN": 5,
+      "SubnetOwnerHotkey": "5DHhZuaPosYeJX6PsHNvVEc3fcpCHVJtrrJptcgrSHjn2dFL",
+      "WeightsVersionKey": 0,
+      "SubtokenEnabled": true,
+      "Incentive": [
+        0,
+        22937,
+        22937,
+        9830,
+        9830
+      ],
+      "Emission": [
+        14760082368,
+        5166052473,
+        5166052473,
+        2213988703,
+        2213988703
+      ],
+      "Dividends": [
+        65535,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Consensus": [
+        0,
+        22937,
+        22937,
+        9830,
+        9830
+      ],
+      "StakeWeight": [
+        44531,
+        7351,
+        7351,
+        3150,
+        3150
+      ],
+      "LastUpdate": [
+        4202,
+        4150,
+        4158,
+        4167,
+        4176
+      ],
+      "Active": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ValidatorPermit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "mode": "live loopback read only"
+}

@@ -1,0 +1,252 @@
+{
+  "model": "Qwen3-8B",
+  "device": "NVIDIA A100-PCIE-40GB",
+  "workload": "controlled, fixed-length greedy decoding",
+  "paired_requests": 64,
+  "identical_token_streams": 64,
+  "prefixes_containing_eos": 0,
+  "prefix_tokens": 32,
+  "calibration_median_us": 2100772.0,
+  "primary": {
+    "deadline_us": 8403088.0,
+    "schedules": {
+      "round_robin": {
+        "n": 64,
+        "started": 64,
+        "completed": 0,
+        "changed": 64,
+        "started_by_release": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "completed_by_release": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "serial": {
+        "n": 64,
+        "started": 32,
+        "completed": 31,
+        "changed": 1,
+        "started_by_release": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "completed_by_release": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3
+        ]
+      }
+    },
+    "reversal": true,
+    "reversed_releases": 8,
+    "differences": 65
+  },
+  "sensitivity": {
+    "3x": {
+      "deadline_us": 6302316.0,
+      "schedules": {
+        "round_robin": {
+          "n": 64,
+          "started": 64,
+          "completed": 0,
+          "changed": 64,
+          "started_by_release": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "completed_by_release": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "serial": {
+          "n": 64,
+          "started": 24,
+          "completed": 21,
+          "changed": 3,
+          "started_by_release": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "completed_by_release": [
+            3,
+            3,
+            3,
+            2,
+            2,
+            3,
+            3,
+            2
+          ]
+        }
+      },
+      "reversal": true,
+      "reversed_releases": 8,
+      "differences": 67
+    },
+    "5x": {
+      "deadline_us": 10503860.0,
+      "schedules": {
+        "round_robin": {
+          "n": 64,
+          "started": 64,
+          "completed": 0,
+          "changed": 64,
+          "started_by_release": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "completed_by_release": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "serial": {
+          "n": 64,
+          "started": 40,
+          "completed": 38,
+          "changed": 2,
+          "started_by_release": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "completed_by_release": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            4,
+            5,
+            4
+          ]
+        }
+      },
+      "reversal": true,
+      "reversed_releases": 8,
+      "differences": 66
+    }
+  },
+  "all_complete": {
+    "deadline_us": 17091216,
+    "schedules": {
+      "round_robin": {
+        "n": 64,
+        "started": 64,
+        "completed": 64,
+        "changed": 0,
+        "started_by_release": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "completed_by_release": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ]
+      },
+      "serial": {
+        "n": 64,
+        "started": 64,
+        "completed": 64,
+        "changed": 0,
+        "started_by_release": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "completed_by_release": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    "reversal": false,
+    "reversed_releases": 0,
+    "differences": 0
+  }
+}

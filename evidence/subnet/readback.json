@@ -1,0 +1,127 @@
+{
+  "finalized": 4717,
+  "netuid": 6,
+  "read_hash": "0xfe79be9ed9d8fe9efcf742c4e5b07be3e3c2e7a8d025499ef39d76b6ec7bd0f1",
+  "historical_hashes_checked": 13,
+  "historical_states_checked": 2,
+  "current_observation": {
+    "read_at": 4717,
+    "read_hash": "0xfe79be9ed9d8fe9efcf742c4e5b07be3e3c2e7a8d025499ef39d76b6ec7bd0f1",
+    "identity": {
+      "subnet_name": "Benchmark Bounty",
+      "github_repo": "https://github.com/XiaYiHann/BenchmarkBounty",
+      "subnet_contact": "",
+      "subnet_url": "",
+      "discord": "",
+      "description": "Community benchmark certification and audit incentives",
+      "logo_url": "",
+      "additional": ""
+    },
+    "uids": {
+      "5G8kvwd77CsJywFAA9TVvRLN6n2kXDdsFJRps8HdoX3XTrqY": 0,
+      "5DJQGCEXierT1L7fEd1erHEcgh2LPZDR8WvHnaee4juxfU8Q": 1,
+      "5DbvMTZaW1wxESABnTUrGZ3LR9sHTZ4CLFuwpdgm6UmDTKqF": 2,
+      "5ELYTYauLRExpc3LKVeRkusxE49yxsEqJ8BTEXvt6M4YXyyH": 3,
+      "5DDBFiN2H7PgRchrL9Q78QHt8QQoT8oSPxM86vdfTc45n2eG": 4
+    },
+    "hotkeys": {
+      "0": "5G8kvwd77CsJywFAA9TVvRLN6n2kXDdsFJRps8HdoX3XTrqY",
+      "1": "5DJQGCEXierT1L7fEd1erHEcgh2LPZDR8WvHnaee4juxfU8Q",
+      "2": "5DbvMTZaW1wxESABnTUrGZ3LR9sHTZ4CLFuwpdgm6UmDTKqF",
+      "3": "5ELYTYauLRExpc3LKVeRkusxE49yxsEqJ8BTEXvt6M4YXyyH",
+      "4": "5DDBFiN2H7PgRchrL9Q78QHt8QQoT8oSPxM86vdfTc45n2eG"
+    },
+    "commitment": {
+      "deposit": 0,
+      "block": 4674,
+      "info": {
+        "fields": [
+          {
+            "BlakeTwo256": "0x9407b21d3956ab30b375dd5ee5c4d11faa685517ccdfb5681886dee00e8941e4"
+          }
+        ]
+      }
+    },
+    "raw_u16": {
+      "1": 65535,
+      "3": 14043,
+      "4": 14043
+    },
+    "normalized": {
+      "1": 0.7000032044092671,
+      "3": 0.14999839779536642,
+      "4": 0.14999839779536642
+    },
+    "state": {
+      "Tempo": 36,
+      "FirstEmissionBlockNumber": 4641,
+      "LastYumaStepBlock": 4704,
+      "LastEpochBlock": 4704,
+      "SubnetEpochIndex": 4,
+      "SubnetEpochConsensus": "Yuma",
+      "NetworkRegistrationAllowed": true,
+      "CommitRevealWeightsEnabled": false,
+      "SubnetworkN": 5,
+      "SubnetOwnerHotkey": "5G8kvwd77CsJywFAA9TVvRLN6n2kXDdsFJRps8HdoX3XTrqY",
+      "WeightsVersionKey": 0,
+      "SubtokenEnabled": true,
+      "Incentive": [
+        0,
+        45874,
+        0,
+        9830,
+        9830
+      ],
+      "Emission": [
+        14760082368,
+        10332104954,
+        0,
+        2213988703,
+        2213988703
+      ],
+      "Dividends": [
+        65535,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Consensus": [
+        0,
+        45874,
+        0,
+        9830,
+        9830
+      ],
+      "StakeWeight": [
+        65535,
+        0,
+        0,
+        0,
+        0
+      ],
+      "LastUpdate": [
+        4670,
+        4610,
+        4618,
+        4623,
+        4631
+      ],
+      "Active": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ValidatorPermit": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    }
+  },
+  "mode": "live loopback read only"
+}

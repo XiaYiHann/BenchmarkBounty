@@ -1,0 +1,951 @@
+{
+  "schema": "benchmark-bounty/summary/v1",
+  "title": "Benchmark Bounty",
+  "context": "local development, single validator per order",
+  "cases": {
+    "infra": {
+      "name": "infra",
+      "receipt": "evidence/infra/localnet.json",
+      "receipt_sha256": "1091a402e67a6f7dd478459c871644ac21df50b3456133616badf37dae2f6e5f",
+      "offer": {
+        "task": "inference-deadline",
+        "need": {
+          "domain": "inference",
+          "test": "complete-prefix",
+          "version": "v2",
+          "prefix_tokens": 32,
+          "deadline_us": 8403088
+        },
+        "certificate": "a6afdb5422700c796595fb179c6d33ed5f699a02d4faf30f5142a1cee2a319a3",
+        "issuer": "5DHhZuaPosYeJX6PsHNvVEc3fcpCHVJtrrJptcgrSHjn2dFL",
+        "active_at_snapshot": true,
+        "rows": 128,
+        "source": "measured decode timing on controlled prompts",
+        "data_digest": "93f09574a87175699294228db424c9e9a24fa6f721d696a9a384afbe4a7664d2",
+        "grade_digest": "c306dd073b08b8edccffbcb2f994619bc3722a93de7af60be101627a2663eba6",
+        "unresolved": [],
+        "audit_count": 2,
+        "local_netuid": 4,
+        "business_outcomes": null
+      },
+      "versions": {
+        "v1": {
+          "covered": 128,
+          "reviewers": 2,
+          "coverage": 1.0,
+          "original_positive": 96,
+          "reviewed_positive": 31,
+          "changes": 65,
+          "unresolved": [
+            "serving/first-token-versus-complete-prefix"
+          ],
+          "recomputed": 99,
+          "agreement_sha256": "c306dd073b08b8edccffbcb2f994619bc3722a93de7af60be101627a2663eba6",
+          "release_sha256": "2ef1b0faa9352d272dc800bc3193a3952048bd34ccc17a1d230084e14b347496"
+        },
+        "v2": {
+          "covered": 128,
+          "reviewers": 2,
+          "coverage": 1.0,
+          "original_positive": 31,
+          "reviewed_positive": 31,
+          "changes": 0,
+          "unresolved": [],
+          "recomputed": 64,
+          "agreement_sha256": "c306dd073b08b8edccffbcb2f994619bc3722a93de7af60be101627a2663eba6",
+          "release_sha256": "c306dd073b08b8edccffbcb2f994619bc3722a93de7af60be101627a2663eba6"
+        }
+      },
+      "nodes": [
+        {
+          "actor": "Nova",
+          "role": "challenge",
+          "slot": "1",
+          "uid": 1,
+          "hotkey": "5FpVCnqA922FggtS5xxZHoRzkVdcjoYrUv4hr8X9E58ewh9L",
+          "points": 35.0,
+          "proposed_weight": 0.35,
+          "incentive_share": 0.3500015259254738,
+          "miner_emission_share": 0.3500016022810331
+        },
+        {
+          "actor": "Atlas",
+          "role": "challenge",
+          "slot": "2",
+          "uid": 2,
+          "hotkey": "5HKZTTJ3zRpJxCvSyw4EbEvPjpWrgVmVJX1vfhQK1NRjyFiY",
+          "points": 35.0,
+          "proposed_weight": 0.35,
+          "incentive_share": 0.3500015259254738,
+          "miner_emission_share": 0.3500016022810331
+        },
+        {
+          "actor": "Iris",
+          "role": "audit",
+          "slot": "3",
+          "uid": 3,
+          "hotkey": "5DNokPjWk2fFxteQD7UKyFmRxeuRtnucSLASopbybdXQp6Rg",
+          "points": 15.0,
+          "proposed_weight": 0.15,
+          "incentive_share": 0.1499984740745262,
+          "miner_emission_share": 0.14999839771896686
+        },
+        {
+          "actor": "Orion",
+          "role": "audit",
+          "slot": "4",
+          "uid": 4,
+          "hotkey": "5HYg6Zni258J7Hk8WQc95VsvZLSUusjJuDMfqdQ8uED9EyWF",
+          "points": 15.0,
+          "proposed_weight": 0.15,
+          "incentive_share": 0.1499984740745262,
+          "miner_emission_share": 0.14999839771896686
+        }
+      ],
+      "claims": [
+        {
+          "uid": "1",
+          "slot": 0,
+          "case": "round_robin-56",
+          "status": "shared",
+          "root": "serving/first-token-versus-complete-prefix",
+          "points": 35.0
+        },
+        {
+          "uid": "2",
+          "slot": 0,
+          "case": "serial-59",
+          "status": "shared",
+          "root": "serving/first-token-versus-complete-prefix",
+          "points": 35.0
+        },
+        {
+          "uid": "1",
+          "slot": 1,
+          "case": "round_robin-57",
+          "status": "duplicate",
+          "root": "serving/first-token-versus-complete-prefix",
+          "points": 0.0
+        },
+        {
+          "uid": "2",
+          "slot": 1,
+          "case": "serial-27",
+          "status": "rejected",
+          "root": null,
+          "points": 0.0
+        },
+        {
+          "uid": "1",
+          "slot": 2,
+          "case": "round_robin-58",
+          "status": "duplicate",
+          "root": "serving/first-token-versus-complete-prefix",
+          "points": 0.0
+        },
+        {
+          "uid": "2",
+          "slot": 2,
+          "case": "serial-35",
+          "status": "rejected",
+          "root": null,
+          "points": 0.0
+        }
+      ],
+      "ledger": [
+        {
+          "kind": "bounty",
+          "uid": "1",
+          "ref": "serving/first-token-versus-complete-prefix/1",
+          "version": "v1",
+          "points": 35.0
+        },
+        {
+          "kind": "bounty",
+          "uid": "2",
+          "ref": "serving/first-token-versus-complete-prefix/2",
+          "version": "v1",
+          "points": 35.0
+        },
+        {
+          "kind": "audit",
+          "uid": "3",
+          "version": "v1",
+          "ref": "v1/audit/3",
+          "points": 7.5
+        },
+        {
+          "kind": "audit",
+          "uid": "4",
+          "version": "v1",
+          "ref": "v1/audit/4",
+          "points": 7.5
+        },
+        {
+          "kind": "audit",
+          "uid": "3",
+          "version": "v2",
+          "ref": "v2/audit/3",
+          "points": 7.5
+        },
+        {
+          "kind": "audit",
+          "uid": "4",
+          "version": "v2",
+          "ref": "v2/audit/4",
+          "points": 7.5
+        }
+      ],
+      "order": "b60220fe64a4794ff17e8d1ffede21de",
+      "status": "verified_snapshot",
+      "budget_points": 100.0,
+      "paid_points": 100.0,
+      "refund_points": 0.0,
+      "balance_points": 0.0,
+      "signed_exchanges": 8,
+      "root_count": 1,
+      "simulation": true,
+      "chain": {
+        "network": "local",
+        "instance": "B",
+        "runtime": 502,
+        "netuid": 4,
+        "validator_uid": 0,
+        "validator_emission_share": 0.5000000002710012,
+        "weights_block": 4202,
+        "commitment_block": 4210,
+        "yuma_block": 4243,
+        "finalized_block": 4249,
+        "block_hash": "0xb1f9ac03034372f4fe028173e82cd685668ac0f285e608e27902bad7000914ac",
+        "incentive": [
+          0,
+          22937,
+          22937,
+          9830,
+          9830
+        ],
+        "emission_raw": [
+          14760082368,
+          5166052473,
+          5166052473,
+          2213988703,
+          2213988703
+        ],
+        "commitment_blake2b": "c8fa4713261189d2aa23d0928a7a4d5ab6d1e79151eae05a9ea4ee2d8686d3b9",
+        "real_tokens": false
+      }
+    },
+    "math": {
+      "name": "math",
+      "receipt": "evidence/subnet/localnet.json",
+      "receipt_sha256": "7d9b7fb161643e7e2892591bb3e1eb9768962f9c6faa0e9b157f3d2cf3c1e471",
+      "offer": {
+        "task": "vsr-math500",
+        "need": {
+          "domain": "mathematics",
+          "test": "exact-rational-final-answer",
+          "version": "v2",
+          "prefix_tokens": null,
+          "deadline_us": null
+        },
+        "certificate": "4e79016d655bba7b26d6acd29d4958bc70c3898aa3b1d09bdc094976adad2e1d",
+        "issuer": "5G8kvwd77CsJywFAA9TVvRLN6n2kXDdsFJRps8HdoX3XTrqY",
+        "active_at_snapshot": true,
+        "rows": 5709,
+        "source": "public VSR numeric archive",
+        "data_digest": "3cc77470877cbd0bb44d157518aaaa9c10f18c0edcbf0b9549a4f41c60f1c3eb",
+        "grade_digest": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5",
+        "unresolved": [],
+        "audit_count": 2,
+        "local_netuid": 6,
+        "business_outcomes": null
+      },
+      "versions": {
+        "v1": {
+          "covered": 5709,
+          "reviewers": 2,
+          "coverage": 1.0,
+          "original_positive": 4412,
+          "reviewed_positive": 4496,
+          "changes": 84,
+          "unresolved": [
+            "vsr/normalized-string-vs-exact-rational"
+          ],
+          "recomputed": 151,
+          "agreement_sha256": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5",
+          "release_sha256": "261a73947e07f9b46bed686869e8b923a51013cc079fa60e8acd0b969ce5c6e9"
+        },
+        "v2": {
+          "covered": 5709,
+          "reviewers": 2,
+          "coverage": 1.0,
+          "original_positive": 4496,
+          "reviewed_positive": 4496,
+          "changes": 0,
+          "unresolved": [],
+          "recomputed": 64,
+          "agreement_sha256": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5",
+          "release_sha256": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5"
+        }
+      },
+      "nodes": [
+        {
+          "actor": "Nova",
+          "role": "challenge",
+          "slot": "1",
+          "uid": 1,
+          "hotkey": "5DJQGCEXierT1L7fEd1erHEcgh2LPZDR8WvHnaee4juxfU8Q",
+          "points": 70.0,
+          "proposed_weight": 0.7,
+          "incentive_share": 0.7000030518509476,
+          "miner_emission_share": 0.7000032047246653
+        },
+        {
+          "actor": "Atlas",
+          "role": "challenge",
+          "slot": "2",
+          "uid": 2,
+          "hotkey": "5DbvMTZaW1wxESABnTUrGZ3LR9sHTZ4CLFuwpdgm6UmDTKqF",
+          "points": 0.0,
+          "proposed_weight": 0,
+          "incentive_share": 0,
+          "miner_emission_share": 0
+        },
+        {
+          "actor": "Iris",
+          "role": "audit",
+          "slot": "3",
+          "uid": 3,
+          "hotkey": "5ELYTYauLRExpc3LKVeRkusxE49yxsEqJ8BTEXvt6M4YXyyH",
+          "points": 15.0,
+          "proposed_weight": 0.15,
+          "incentive_share": 0.1499984740745262,
+          "miner_emission_share": 0.14999839763766737
+        },
+        {
+          "actor": "Orion",
+          "role": "audit",
+          "slot": "4",
+          "uid": 4,
+          "hotkey": "5DDBFiN2H7PgRchrL9Q78QHt8QQoT8oSPxM86vdfTc45n2eG",
+          "points": 15.0,
+          "proposed_weight": 0.15,
+          "incentive_share": 0.1499984740745262,
+          "miner_emission_share": 0.14999839763766737
+        }
+      ],
+      "claims": [
+        {
+          "uid": "1",
+          "slot": 0,
+          "case": "M162.02",
+          "status": "first",
+          "root": "vsr/normalized-string-vs-exact-rational",
+          "points": 70.0
+        },
+        {
+          "uid": "2",
+          "slot": 0,
+          "case": "M311.09",
+          "status": "rejected",
+          "root": null,
+          "points": 0.0
+        },
+        {
+          "uid": "1",
+          "slot": 1,
+          "case": "M388.05",
+          "status": "duplicate",
+          "root": "vsr/normalized-string-vs-exact-rational",
+          "points": 0.0
+        },
+        {
+          "uid": "2",
+          "slot": 1,
+          "case": "M359.14",
+          "status": "rejected",
+          "root": null,
+          "points": 0.0
+        },
+        {
+          "uid": "1",
+          "slot": 2,
+          "case": "M092.08",
+          "status": "duplicate",
+          "root": "vsr/normalized-string-vs-exact-rational",
+          "points": 0.0
+        },
+        {
+          "uid": "2",
+          "slot": 2,
+          "case": "M214.14",
+          "status": "rejected",
+          "root": null,
+          "points": 0.0
+        }
+      ],
+      "ledger": [
+        {
+          "kind": "bounty",
+          "uid": "1",
+          "ref": "vsr/normalized-string-vs-exact-rational/1",
+          "version": "v1",
+          "points": 70.0
+        },
+        {
+          "kind": "audit",
+          "uid": "3",
+          "version": "v1",
+          "ref": "v1/audit/3",
+          "points": 7.5
+        },
+        {
+          "kind": "audit",
+          "uid": "4",
+          "version": "v1",
+          "ref": "v1/audit/4",
+          "points": 7.5
+        },
+        {
+          "kind": "audit",
+          "uid": "3",
+          "version": "v2",
+          "ref": "v2/audit/3",
+          "points": 7.5
+        },
+        {
+          "kind": "audit",
+          "uid": "4",
+          "version": "v2",
+          "ref": "v2/audit/4",
+          "points": 7.5
+        }
+      ],
+      "order": "7dbaa5d92c33754061b672998650c94e",
+      "status": "verified_snapshot",
+      "budget_points": 100.0,
+      "paid_points": 100.0,
+      "refund_points": 0.0,
+      "balance_points": 0.0,
+      "signed_exchanges": 8,
+      "root_count": 1,
+      "simulation": true,
+      "chain": {
+        "network": "local",
+        "instance": "A",
+        "runtime": 502,
+        "netuid": 6,
+        "validator_uid": 0,
+        "validator_emission_share": 0.5000000001355006,
+        "weights_block": 4670,
+        "commitment_block": 4674,
+        "yuma_block": 4704,
+        "finalized_block": 4713,
+        "block_hash": "0x0e9640832d616ae7db2eaeb16d8dcc5ba5ff9efad925af71f7fc325a1d225bb5",
+        "incentive": [
+          0,
+          45874,
+          0,
+          9830,
+          9830
+        ],
+        "emission_raw": [
+          14760082368,
+          10332104954,
+          0,
+          2213988703,
+          2213988703
+        ],
+        "commitment_blake2b": "9407b21d3956ab30b375dd5ee5c4d11faa685517ccdfb5681886dee00e8941e4",
+        "real_tokens": false
+      }
+    },
+    "retrieval": {
+      "name": "retrieval",
+      "receipt": "evidence/subnet/archive/retrieval.json",
+      "receipt_sha256": "12926853ab02f63dca3c37c8fe6475f91a40550618907e9807eab3072116c195",
+      "offer": {
+        "task": "retrieval-at-2",
+        "need": {
+          "domain": "retrieval",
+          "test": "two-distinct-hits-at-two",
+          "version": "v2",
+          "prefix_tokens": null,
+          "deadline_us": null
+        },
+        "certificate": "48938e72d4368c874af22888944d316fa2fffdbfa567641ca77ebb07bb3747ad",
+        "issuer": "5GEZidTfmVvt9Ajio4SMB96hxpbVYABoiw5vfgA7Tiro774T",
+        "active_at_snapshot": true,
+        "rows": 8,
+        "source": "synthetic retrieval fixture",
+        "data_digest": "c2a54e5789b1758bebe14482bb795ecf3bdc6bb16135e923ad57483aceb6e926",
+        "grade_digest": "9fd53f421b6f7870a3492c4eb714ac24ffacb9f860ea3fd2372d3c544f1e8eef",
+        "unresolved": [],
+        "audit_count": 2,
+        "local_netuid": 3,
+        "business_outcomes": null
+      },
+      "versions": {
+        "v1": {
+          "covered": 8,
+          "reviewers": 2,
+          "coverage": 1.0,
+          "original_positive": 6,
+          "reviewed_positive": 2,
+          "changes": 4,
+          "unresolved": [
+            "recall/duplicate-hit",
+            "recall/off-cutoff"
+          ],
+          "recomputed": 8,
+          "agreement_sha256": "9fd53f421b6f7870a3492c4eb714ac24ffacb9f860ea3fd2372d3c544f1e8eef",
+          "release_sha256": "0d919464373b56923247d6ec23edc5d46d65e2cbfea5e142e76876d032bc4dd5"
+        },
+        "v2": {
+          "covered": 8,
+          "reviewers": 2,
+          "coverage": 1.0,
+          "original_positive": 2,
+          "reviewed_positive": 2,
+          "changes": 0,
+          "unresolved": [],
+          "recomputed": 8,
+          "agreement_sha256": "9fd53f421b6f7870a3492c4eb714ac24ffacb9f860ea3fd2372d3c544f1e8eef",
+          "release_sha256": "9fd53f421b6f7870a3492c4eb714ac24ffacb9f860ea3fd2372d3c544f1e8eef"
+        }
+      },
+      "nodes": [
+        {
+          "actor": "Nova",
+          "role": "challenge",
+          "slot": "1",
+          "uid": 1,
+          "hotkey": "5EcaMgLnyoS1T9BbriebRGRUK1uWsAmPMpXqLmZjNm7qTuWL",
+          "points": 35.0,
+          "proposed_weight": 0.35,
+          "incentive_share": 0.3500015259254738,
+          "miner_emission_share": 0.3500016022810331
+        },
+        {
+          "actor": "Atlas",
+          "role": "challenge",
+          "slot": "2",
+          "uid": 2,
+          "hotkey": "5GnbAgf9q7cQZMWxudsxCXUfqbGTnh81fZYwF4gNMmG29eUB",
+          "points": 35.0,
+          "proposed_weight": 0.35,
+          "incentive_share": 0.3500015259254738,
+          "miner_emission_share": 0.3500016022810331
+        },
+        {
+          "actor": "Iris",
+          "role": "audit",
+          "slot": "3",
+          "uid": 3,
+          "hotkey": "5CesY3nGQUQ6Xif6hrYLpw9P13N5MXCjzQ6hvwhXEAYNRzYq",
+          "points": 15.0,
+          "proposed_weight": 0.15,
+          "incentive_share": 0.1499984740745262,
+          "miner_emission_share": 0.14999839771896686
+        },
+        {
+          "actor": "Orion",
+          "role": "audit",
+          "slot": "4",
+          "uid": 4,
+          "hotkey": "5CtSE36nLsdaZpZUU4XZCaqTirt3jyp7nv5ANNAPGyBvjqmB",
+          "points": 15.0,
+          "proposed_weight": 0.15,
+          "incentive_share": 0.1499984740745262,
+          "miner_emission_share": 0.14999839771896686
+        }
+      ],
+      "claims": [
+        {
+          "uid": "1",
+          "slot": 0,
+          "case": "R2",
+          "status": "first",
+          "root": "recall/duplicate-hit",
+          "points": 35.0
+        },
+        {
+          "uid": "2",
+          "slot": 0,
+          "case": "R5",
+          "status": "first",
+          "root": "recall/off-cutoff",
+          "points": 35.0
+        },
+        {
+          "uid": "1",
+          "slot": 1,
+          "case": "R1",
+          "status": "duplicate",
+          "root": "recall/off-cutoff",
+          "points": 0.0
+        },
+        {
+          "uid": "2",
+          "slot": 1,
+          "case": "R4",
+          "status": "duplicate",
+          "root": "recall/off-cutoff",
+          "points": 0.0
+        },
+        {
+          "uid": "1",
+          "slot": 2,
+          "case": "R7",
+          "status": "rejected",
+          "root": null,
+          "points": 0.0
+        },
+        {
+          "uid": "2",
+          "slot": 2,
+          "case": "R2",
+          "status": "duplicate",
+          "root": "recall/duplicate-hit",
+          "points": 0.0
+        }
+      ],
+      "ledger": [
+        {
+          "kind": "bounty",
+          "uid": "1",
+          "ref": "recall/duplicate-hit/1",
+          "version": "v1",
+          "points": 35.0
+        },
+        {
+          "kind": "bounty",
+          "uid": "2",
+          "ref": "recall/off-cutoff/2",
+          "version": "v1",
+          "points": 35.0
+        },
+        {
+          "kind": "audit",
+          "uid": "3",
+          "version": "v1",
+          "ref": "v1/audit/3",
+          "points": 7.5
+        },
+        {
+          "kind": "audit",
+          "uid": "4",
+          "version": "v1",
+          "ref": "v1/audit/4",
+          "points": 7.5
+        },
+        {
+          "kind": "audit",
+          "uid": "3",
+          "version": "v2",
+          "ref": "v2/audit/3",
+          "points": 7.5
+        },
+        {
+          "kind": "audit",
+          "uid": "4",
+          "version": "v2",
+          "ref": "v2/audit/4",
+          "points": 7.5
+        }
+      ],
+      "order": "c7f5d19baa7933793f8c7f0f9c320094",
+      "status": "verified_snapshot",
+      "budget_points": 100.0,
+      "paid_points": 100.0,
+      "refund_points": 0.0,
+      "balance_points": 0.0,
+      "signed_exchanges": 8,
+      "root_count": 2,
+      "simulation": true,
+      "chain": {
+        "network": "local",
+        "instance": "B",
+        "runtime": 502,
+        "netuid": 3,
+        "validator_uid": 0,
+        "validator_emission_share": 0.5000000002710012,
+        "weights_block": 710,
+        "commitment_block": 718,
+        "yuma_block": 752,
+        "finalized_block": 757,
+        "block_hash": "0xdea904048c78c7c59f74bfc34a2887c5768643fcd5e331c04ca53ab89ccfdcd9",
+        "incentive": [
+          0,
+          22937,
+          22937,
+          9830,
+          9830
+        ],
+        "emission_raw": [
+          14760082368,
+          5166052473,
+          5166052473,
+          2213988703,
+          2213988703
+        ],
+        "commitment_blake2b": "75496544e6b76e1bd225d64e82a63d649c544de39992197aae1f058e7d362da9",
+        "real_tokens": false
+      }
+    }
+  },
+  "infra": {
+    "model": "Qwen3-8B",
+    "device": "NVIDIA A100-PCIE-40GB",
+    "workload": "controlled, fixed-length greedy decoding",
+    "paired_requests": 64,
+    "identical_token_streams": 64,
+    "prefixes_containing_eos": 0,
+    "prefix_tokens": 32,
+    "calibration_median_us": 2100772.0,
+    "primary": {
+      "deadline_us": 8403088.0,
+      "schedules": {
+        "round_robin": {
+          "n": 64,
+          "started": 64,
+          "completed": 0,
+          "changed": 64,
+          "started_by_release": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "completed_by_release": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "serial": {
+          "n": 64,
+          "started": 32,
+          "completed": 31,
+          "changed": 1,
+          "started_by_release": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "completed_by_release": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3
+          ]
+        }
+      },
+      "reversal": true,
+      "reversed_releases": 8,
+      "differences": 65
+    },
+    "sensitivity": {
+      "3x": {
+        "deadline_us": 6302316.0,
+        "schedules": {
+          "round_robin": {
+            "n": 64,
+            "started": 64,
+            "completed": 0,
+            "changed": 64,
+            "started_by_release": [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "completed_by_release": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "serial": {
+            "n": 64,
+            "started": 24,
+            "completed": 21,
+            "changed": 3,
+            "started_by_release": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ],
+            "completed_by_release": [
+              3,
+              3,
+              3,
+              2,
+              2,
+              3,
+              3,
+              2
+            ]
+          }
+        },
+        "reversal": true,
+        "reversed_releases": 8,
+        "differences": 67
+      },
+      "5x": {
+        "deadline_us": 10503860.0,
+        "schedules": {
+          "round_robin": {
+            "n": 64,
+            "started": 64,
+            "completed": 0,
+            "changed": 64,
+            "started_by_release": [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "completed_by_release": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "serial": {
+            "n": 64,
+            "started": 40,
+            "completed": 38,
+            "changed": 2,
+            "started_by_release": [
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5
+            ],
+            "completed_by_release": [
+              5,
+              5,
+              5,
+              5,
+              5,
+              4,
+              5,
+              4
+            ]
+          }
+        },
+        "reversal": true,
+        "reversed_releases": 8,
+        "differences": 66
+      }
+    },
+    "all_complete": {
+      "deadline_us": 17091216,
+      "schedules": {
+        "round_robin": {
+          "n": 64,
+          "started": 64,
+          "completed": 64,
+          "changed": 0,
+          "started_by_release": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "completed_by_release": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        "serial": {
+          "n": 64,
+          "started": 64,
+          "completed": 64,
+          "changed": 0,
+          "started_by_release": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "completed_by_release": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ]
+        }
+      },
+      "reversal": false,
+      "reversed_releases": 0,
+      "differences": 0
+    }
+  },
+  "field_utility": null,
+  "real_tokens": false
+}
