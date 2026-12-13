@@ -1,11 +1,15 @@
 # Benchmark Bounty · Build a Subnet
 
-**Trusted Benchmarks for Every AI Need.**
+**Trusted Evaluation for Everyone.**
 **EthanXIA** · Track 1 · 数据与模型评估
 
 A buyer specifies what the score should mean. Two challenge miners compete to find a case where the score disagrees with that contract. Two different miners audit the complete version. The validator checks their work, publishes a contribution row and binds the signed evidence to a Subtensor development chain. The buyer receives a versioned report and a revocable certificate with an explicit scope.
 
+**The integrity subnet for the benchmark economy.** Anyone can build. Anyone can challenge. Anyone can prove. Anyone can evaluate. This vision guides the prototype, which currently supports three fixed task adapters, a local operator and simulated payments.
+
 [Measured results and original receipts](../evidence/subnet/README.md) · [Scheduling study](../evidence/infra/README.md) · [Local chain adapter](localchain.py) · [Read-only verifier](proof.py)
+
+**Live demo.** Run `python -m subnet.demo` for a new four-process competition or `python -m subnet.demo --replay` to verify the saved window. The [35-second guide](../evidence/demo/README.md) separates newly signed work from the earlier GPU and Subtensor runs. See the [new-request study](../evidence/utility/README.md) for buyer outcomes and the [two-team check](../evidence/community/README.md) for evidence across orders.
 
 **Who funds the next review?** [A signed market window](../evidence/economy/README.md) connects a sponsor, five simulated consumers and three evaluation products. Eleven metered runs fund a fresh MATH review. A single weight row on local NetUID 8 pools 101.5 points of accepted work. [Separate orders](../evidence/settlement/README.md) demonstrate a failed release, a clean release and a detached withdrawal.
 
@@ -17,12 +21,16 @@ Use Python 3.12 in the root of the repository. The GPU measurement is saved. Ver
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -r requirements-dev.txt
 . .venv/bin/activate
+python -m subnet.demo
+python -m subnet.demo --replay
 python -m subnet.audit
 python -m subnet.economy --check
+python -m subnet.community --check
+python -m subnet.utility.analysis --check
 python -m subnet --verify evidence/subnet/localnet.json
 python -m subnet --verify evidence/infra/localnet.json
 python -m subnet.infra.analysis --check evidence/infra/report.json
-python -m pytest -q tests/test_subnet.py tests/test_infra.py tests/test_economy.py tests/test_epoch_boundary.py
+python -m pytest -q tests/test_subnet.py tests/test_infra.py tests/test_economy.py tests/test_epoch_boundary.py tests/test_community.py tests/test_utility.py tests/test_demo.py
 ```
 
 The offline checker replays the signed exchanges, the sealed draw, the version-specific spot checks and the payment rule. It compares the issuer's signed snapshots to the included reader logs. A live comparison with the original chain offers stronger evidence. A different node started from the same genesis produces a different history.
@@ -51,6 +59,8 @@ python -m subnet.api --economy
 Python callers can import `snapshot()`, `case_detail("infra")` and `infra_rows()` from [subnet.api](api.py). An optional `python -m subnet.api --serve 8521` serves immutable, read-only JSON on loopback. Stop it with Ctrl+C. Available routes include `/v1/summary`, `/v1/cases/infra`, `/v1/cases/math`, `/v1/cases/retrieval`, `/v1/infra/rows` and `/v1/discover/infra?field=1`. Omitting the field flag requests an audit-only match. The endpoint cannot write transactions.
 
 The additional `GET /v1/economy` route and `economic_summary()` expose the [settlement view](../evidence/economy/summary.json). It keeps the separate orders, the funded window and two offline controls distinct. The original `/v1/summary` schema is unchanged.
+
+The optional read-only buyer views are `/v1/community`, `/v1/community?withdrawal=1` and `/v1/utility`. They return the [issuance view](../evidence/community/at-issuance.json), [withdrawal example](../evidence/community/after-notice.json) and [held-out timing study](../evidence/utility/report.json), respectively. The extra checks have no effect on the historical payments.
 
 ## Run four real miner processes with no chain
 

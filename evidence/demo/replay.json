@@ -1,0 +1,156 @@
+{
+  "schema": "benchmark-bounty/demo/v1",
+  "project": "Benchmark Bounty",
+  "title": "Trusted Evaluation for Everyone.",
+  "track": "Track 1 · Build a Subnet",
+  "author": "EthanXIA",
+  "mode": "archived",
+  "phases": [
+    "Publish",
+    "Challenge",
+    "Verify",
+    "Improve",
+    "Certify",
+    "Use & Trade"
+  ],
+  "simulated_points": true,
+  "real_tokens": false,
+  "field_utility": null,
+  "worker_keys": 4,
+  "validators": 1,
+  "receipt_digest": "8941dda03dcd15527d253d3ad0f004f259a4081b6967cac641dd43efe728b3c1",
+  "window_id": "d764768ad9dc8672fc7d84153aefe4a7",
+  "infra": {
+    "timing": "archived A100 trace",
+    "prefix": 32,
+    "deadline_us": 8403088.0,
+    "rows": 128,
+    "scores": {
+      "round_robin": {
+        "n": 64,
+        "started": 64,
+        "completed": 0,
+        "changed": 64,
+        "started_by_release": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "completed_by_release": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "serial": {
+        "n": 64,
+        "started": 32,
+        "completed": 31,
+        "changed": 1,
+        "started_by_release": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "completed_by_release": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3
+        ]
+      }
+    },
+    "changes": [
+      65,
+      0
+    ],
+    "payable_roots": 1,
+    "budget": 100.0,
+    "paid": {
+      "bounty": 70.0,
+      "audit": 30.0
+    },
+    "miner_points": [
+      35.0,
+      35.0,
+      15.0,
+      15.0
+    ],
+    "reviewers": 2,
+    "certificate": "d5fb93d16b749fafcb7285c550652e6e37f509578cfdd32703797b3137ddf90d"
+  },
+  "math": {
+    "source": "published MATH-500 numeric archive",
+    "rows": 5709,
+    "changes": [
+      84,
+      0
+    ],
+    "certificate": "4e79016d655bba7b26d6acd29d4958bc70c3898aa3b1d09bdc094976adad2e1d"
+  },
+  "market": {
+    "metered_runs": 11,
+    "retry": 1,
+    "sales": 110.0,
+    "publisher": 88.0,
+    "review_cost": 1.5,
+    "reserve": 20.5,
+    "miner_points": 101.5,
+    "jobs": [
+      "vsr-math500"
+    ]
+  },
+  "lab_choice": {
+    "8": {
+      "requests": 32,
+      "completed_delta": 16,
+      "first_token_delta": -12
+    },
+    "2": {
+      "requests": 8,
+      "completed_delta": 0,
+      "first_token_delta": 0
+    }
+  },
+  "community": {
+    "inference-deadline": 3,
+    "vsr-math500": 3,
+    "retrieval-at-2": 1
+  },
+  "historical_localnet": {
+    "netuid": 8,
+    "yuma_block": 9457,
+    "anchor": "0eea91b93d134b01b6e50640526e22c5f718e55ee86fef54dbfd4586458243c7",
+    "verified_calls": 12,
+    "readers": [
+      9481,
+      9603
+    ],
+    "miner_incentive": {
+      "1": 0.3448286385692923,
+      "2": 0.3448286385692923,
+      "3": 0.15517136143070773,
+      "4": 0.15517136143070773
+    },
+    "scope": "saved local chain observation, separate from a fresh loopback run"
+  }
+}

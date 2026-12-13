@@ -12,11 +12,13 @@ from pathlib import Path
 
 from protocol import ACTORS, ROOT, canonical, digest
 from subnet.audit import audit_examples
+from subnet.community import community_snapshot
 from subnet.discovery import SOURCES, examples, inspect_offer, match
 from subnet.economy import economic_summary
 from subnet.infra.analysis import measurements, recorded, summarize
 from subnet.proof import check_epoch
 from subnet.tasks import INFRA, MATH, RETRIEVAL, require
+from subnet.utility.analysis import checked_report
 
 CASES = {"infra": INFRA, "math": MATH, "retrieval": RETRIEVAL}
 SCHEMA = "benchmark-bounty/summary/v1"
@@ -171,6 +173,9 @@ def endpoints(doc):
     routes = {
         "/v1/summary": doc,
         "/v1/economy": economic_summary(),
+        "/v1/community": community_snapshot(),
+        "/v1/community?withdrawal=1": community_snapshot(example_withdrawal=True),
+        "/v1/utility": checked_report(),
         **{"/v1/cases/" + k: v for k, v in doc["cases"].items()},
         "/v1/infra/rows": infra_rows(),
     }

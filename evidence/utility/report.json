@@ -1,0 +1,183 @@
+{
+  "schema": "benchmark-bounty/choice/v1",
+  "selection": {
+    "first_token": "round_robin",
+    "complete_prefix": "serial"
+  },
+  "deadline_us": 8403088,
+  "paired_inputs": 40,
+  "prefix": 32,
+  "eos_prefixes": 0,
+  "model": "Qwen3-8B",
+  "device": "NVIDIA A100-PCIE-40GB",
+  "primary_load": 8,
+  "control_load": 2,
+  "measurements": 80,
+  "trace_digest": "ac257ccad0876f0c5c856a42e70bab67921b0b4396c119981c71915092058cc3",
+  "base_sha256": "0d319badd1b9db18547a995de099623c557f0a944e7a077556ab8d7f70293589",
+  "by_load": {
+    "8": {
+      "requests": 32,
+      "policies": {
+        "round_robin": {
+          "first": 32,
+          "complete": 0
+        },
+        "serial": {
+          "first": 20,
+          "complete": 16
+        }
+      },
+      "completed_delta": 16,
+      "first_token_delta": -12,
+      "paired_completion_deltas": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "strict_improvement": true,
+      "bursts": [
+        {
+          "pair": 0,
+          "first_run": "round_robin",
+          "scores": {
+            "round_robin": {
+              "first": 8,
+              "complete": 0
+            },
+            "serial": {
+              "first": 5,
+              "complete": 4
+            }
+          }
+        },
+        {
+          "pair": 1,
+          "first_run": "serial",
+          "scores": {
+            "serial": {
+              "first": 5,
+              "complete": 4
+            },
+            "round_robin": {
+              "first": 8,
+              "complete": 0
+            }
+          }
+        },
+        {
+          "pair": 2,
+          "first_run": "serial",
+          "scores": {
+            "serial": {
+              "first": 5,
+              "complete": 4
+            },
+            "round_robin": {
+              "first": 8,
+              "complete": 0
+            }
+          }
+        },
+        {
+          "pair": 3,
+          "first_run": "round_robin",
+          "scores": {
+            "round_robin": {
+              "first": 8,
+              "complete": 0
+            },
+            "serial": {
+              "first": 5,
+              "complete": 4
+            }
+          }
+        }
+      ]
+    },
+    "2": {
+      "requests": 8,
+      "policies": {
+        "round_robin": {
+          "first": 8,
+          "complete": 8
+        },
+        "serial": {
+          "first": 8,
+          "complete": 8
+        }
+      },
+      "completed_delta": 0,
+      "first_token_delta": 0,
+      "paired_completion_deltas": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "strict_improvement": false,
+      "bursts": [
+        {
+          "pair": 0,
+          "first_run": "round_robin",
+          "scores": {
+            "round_robin": {
+              "first": 2,
+              "complete": 2
+            },
+            "serial": {
+              "first": 2,
+              "complete": 2
+            }
+          }
+        },
+        {
+          "pair": 1,
+          "first_run": "serial",
+          "scores": {
+            "serial": {
+              "first": 2,
+              "complete": 2
+            },
+            "round_robin": {
+              "first": 2,
+              "complete": 2
+            }
+          }
+        },
+        {
+          "pair": 2,
+          "first_run": "serial",
+          "scores": {
+            "serial": {
+              "first": 2,
+              "complete": 2
+            },
+            "round_robin": {
+              "first": 2,
+              "complete": 2
+            }
+          }
+        },
+        {
+          "pair": 3,
+          "first_run": "round_robin",
+          "scores": {
+            "round_robin": {
+              "first": 2,
+              "complete": 2
+            },
+            "serial": {
+              "first": 2,
+              "complete": 2
+            }
+          }
+        }
+      ]
+    }
+  },
+  "lab_only": true,
+  "field_utility": null,
+  "affects_payout": false
+}

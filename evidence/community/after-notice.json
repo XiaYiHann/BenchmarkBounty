@@ -1,0 +1,451 @@
+{
+  "schema": "benchmark-bounty/community/v1",
+  "method": "buyer policy over signed local audit snapshots",
+  "registry_digest": "6f3be483452b39499787331d6c89871810fca6e150ec74c563c8092f1ebf6618",
+  "required_teams": 2,
+  "distinct_operators_proven": false,
+  "single_validator_per_subnet": true,
+  "field_utility": null,
+  "example_withdrawal": true,
+  "releases": {
+    "vsr-math500": {
+      "v1": {
+        "task": "vsr-math500",
+        "version": "v1",
+        "scope": "e3971a87dde79611d604f96b84079b4d5efc3b26f08fa1f3c14edee616897db1",
+        "required_teams": 2,
+        "status": "blocked_by_finding",
+        "selected": [],
+        "teams": 0,
+        "orders": 2,
+        "open_causes": [
+          "vsr/normalized-string-vs-exact-rational"
+        ],
+        "withdrawn": [],
+        "decision_digest": "1c832abeeaff51cf02d7881eaa51045e05dc4a689522da7256d944e770382b27",
+        "evidence": [
+          {
+            "task": "vsr-math500",
+            "version": "v1",
+            "scope": "e3971a87dde79611d604f96b84079b4d5efc3b26f08fa1f3c14edee616897db1",
+            "instance": "A",
+            "netuid": 6,
+            "receipt": "evidence/subnet/localnet.json",
+            "anchor": "9407b21d3956ab30b375dd5ee5c4d11faa685517ccdfb5681886dee00e8941e4",
+            "order": "7dbaa5d92c33754061b672998650c94e",
+            "certificate": null,
+            "issuer": "5G8kvwd77CsJywFAA9TVvRLN6n2kXDdsFJRps8HdoX3XTrqY",
+            "workers": [
+              "5DDBFiN2H7PgRchrL9Q78QHt8QQoT8oSPxM86vdfTc45n2eG",
+              "5DJQGCEXierT1L7fEd1erHEcgh2LPZDR8WvHnaee4juxfU8Q",
+              "5DbvMTZaW1wxESABnTUrGZ3LR9sHTZ4CLFuwpdgm6UmDTKqF",
+              "5ELYTYauLRExpc3LKVeRkusxE49yxsEqJ8BTEXvt6M4YXyyH"
+            ],
+            "outcome": "finding",
+            "covered": 5709,
+            "changes": 84,
+            "findings": [
+              "vsr/normalized-string-vs-exact-rational"
+            ],
+            "reviewed_digest": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5",
+            "release_digest": "261a73947e07f9b46bed686869e8b923a51013cc079fa60e8acd0b969ce5c6e9"
+          },
+          {
+            "task": "vsr-math500",
+            "version": "v1",
+            "scope": "e3971a87dde79611d604f96b84079b4d5efc3b26f08fa1f3c14edee616897db1",
+            "instance": "B",
+            "netuid": 2,
+            "receipt": "evidence/subnet/archive/math.json",
+            "anchor": "4fa3d6b745521b7616d2d859ffb26a284d435f8c4c7672e210a07ecf782b5567",
+            "order": "6434698e18f3ed9978eb5491d24411ee",
+            "certificate": null,
+            "issuer": "5FF9WmqSGmGkN2nvrPJVL96A1s1chYBTcAdgu9hHpq5MzcG2",
+            "workers": [
+              "5DccoGy3feDBQEq8dMGqGdnYBFFRy1RJPG7hiR7ZgRDVpVi8",
+              "5FqTmh7JBrLiFyFY5d13VoKvWvSiHtCQV2fD6ZH6q8npPxF3",
+              "5FvRmMdYcPsgCD4gddQqwunrTRFf3rfqDfgZqz7AqLhgp8Gn",
+              "5G6TZXxbzZqWKorAfJ1WKA5qdvLy1PdSdba4NBQwbzUEintW"
+            ],
+            "outcome": "finding",
+            "covered": 5709,
+            "changes": 84,
+            "findings": [
+              "vsr/normalized-string-vs-exact-rational"
+            ],
+            "reviewed_digest": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5",
+            "release_digest": "261a73947e07f9b46bed686869e8b923a51013cc079fa60e8acd0b969ce5c6e9"
+          }
+        ]
+      },
+      "v2": {
+        "task": "vsr-math500",
+        "version": "v2",
+        "scope": "e022d68f33900f366978c54de236ad1980d8ef8337b3d8e9be158701bc192803",
+        "required_teams": 2,
+        "status": "meets_two_team_policy",
+        "selected": [
+          "4e79016d655bba7b26d6acd29d4958bc70c3898aa3b1d09bdc094976adad2e1d",
+          "92c99c262bc0148eed0cc1f6a2d27abb6ab35ca21578df5dbd32e501d3a362cc",
+          "95c663ac26e726286072a527841799f1de1ac8b90c1679090b635364e6900e74"
+        ],
+        "teams": 3,
+        "orders": 3,
+        "open_causes": [],
+        "withdrawn": [],
+        "decision_digest": "9d64d45cd770045935d15fa8346f95c56d89ac2c76c534901eb1c62d930f9597",
+        "evidence": [
+          {
+            "task": "vsr-math500",
+            "version": "v2",
+            "scope": "e022d68f33900f366978c54de236ad1980d8ef8337b3d8e9be158701bc192803",
+            "instance": "A",
+            "netuid": 6,
+            "receipt": "evidence/subnet/localnet.json",
+            "anchor": "9407b21d3956ab30b375dd5ee5c4d11faa685517ccdfb5681886dee00e8941e4",
+            "order": "7dbaa5d92c33754061b672998650c94e",
+            "certificate": "4e79016d655bba7b26d6acd29d4958bc70c3898aa3b1d09bdc094976adad2e1d",
+            "issuer": "5G8kvwd77CsJywFAA9TVvRLN6n2kXDdsFJRps8HdoX3XTrqY",
+            "workers": [
+              "5DDBFiN2H7PgRchrL9Q78QHt8QQoT8oSPxM86vdfTc45n2eG",
+              "5DJQGCEXierT1L7fEd1erHEcgh2LPZDR8WvHnaee4juxfU8Q",
+              "5DbvMTZaW1wxESABnTUrGZ3LR9sHTZ4CLFuwpdgm6UmDTKqF",
+              "5ELYTYauLRExpc3LKVeRkusxE49yxsEqJ8BTEXvt6M4YXyyH"
+            ],
+            "outcome": "endorsed",
+            "covered": 5709,
+            "changes": 0,
+            "findings": [],
+            "reviewed_digest": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5",
+            "release_digest": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5"
+          },
+          {
+            "task": "vsr-math500",
+            "version": "v2",
+            "scope": "e022d68f33900f366978c54de236ad1980d8ef8337b3d8e9be158701bc192803",
+            "instance": "B",
+            "netuid": 2,
+            "receipt": "evidence/subnet/archive/math.json",
+            "anchor": "4fa3d6b745521b7616d2d859ffb26a284d435f8c4c7672e210a07ecf782b5567",
+            "order": "6434698e18f3ed9978eb5491d24411ee",
+            "certificate": "92c99c262bc0148eed0cc1f6a2d27abb6ab35ca21578df5dbd32e501d3a362cc",
+            "issuer": "5FF9WmqSGmGkN2nvrPJVL96A1s1chYBTcAdgu9hHpq5MzcG2",
+            "workers": [
+              "5DccoGy3feDBQEq8dMGqGdnYBFFRy1RJPG7hiR7ZgRDVpVi8",
+              "5FqTmh7JBrLiFyFY5d13VoKvWvSiHtCQV2fD6ZH6q8npPxF3",
+              "5FvRmMdYcPsgCD4gddQqwunrTRFf3rfqDfgZqz7AqLhgp8Gn",
+              "5G6TZXxbzZqWKorAfJ1WKA5qdvLy1PdSdba4NBQwbzUEintW"
+            ],
+            "outcome": "endorsed",
+            "covered": 5709,
+            "changes": 0,
+            "findings": [],
+            "reviewed_digest": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5",
+            "release_digest": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5"
+          },
+          {
+            "task": "vsr-math500",
+            "version": "v2",
+            "scope": "e022d68f33900f366978c54de236ad1980d8ef8337b3d8e9be158701bc192803",
+            "instance": "B",
+            "netuid": 8,
+            "receipt": "evidence/economy/window.json",
+            "anchor": "0eea91b93d134b01b6e50640526e22c5f718e55ee86fef54dbfd4586458243c7",
+            "order": "1cbdb272b249897deefaf0938b6d6414",
+            "certificate": "95c663ac26e726286072a527841799f1de1ac8b90c1679090b635364e6900e74",
+            "issuer": "5Dhxv6ysFmxbr2TQLvCwsPybKr7adU9utSoqsm6kFkzwkuNn",
+            "workers": [
+              "5CUvApYDBTfkvCwNZB95fnAcVyDJxPpTJX5qvfRGo5G18yPa",
+              "5FRqbJwHGkLc4hmAZUdbthpVV6mXVo6s2ey5nn6AjnoLCY9V",
+              "5Gzd9WA2SJiNs23U1GRrCUswFd1eUkQWkiDRE5ycVJ8Zmzze",
+              "5HMgrjyFUWZzCnzUYACQyU78T9sBrX8JSC6AFb2oa56pRJ6A"
+            ],
+            "outcome": "endorsed",
+            "covered": 5709,
+            "changes": 0,
+            "findings": [],
+            "reviewed_digest": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5",
+            "release_digest": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5"
+          }
+        ]
+      }
+    },
+    "retrieval-at-2": {
+      "v1": {
+        "task": "retrieval-at-2",
+        "version": "v1",
+        "scope": "948c54f9b13f5b4ed45653855d48760e53bafef70f7ccee9b964884d5cd96bca",
+        "required_teams": 2,
+        "status": "blocked_by_finding",
+        "selected": [],
+        "teams": 0,
+        "orders": 1,
+        "open_causes": [
+          "recall/duplicate-hit",
+          "recall/off-cutoff"
+        ],
+        "withdrawn": [],
+        "decision_digest": "1153989d467b3a625459cb5b56347c3c705c1f43feb6bc3a1512e7853ffd03d4",
+        "evidence": [
+          {
+            "task": "retrieval-at-2",
+            "version": "v1",
+            "scope": "948c54f9b13f5b4ed45653855d48760e53bafef70f7ccee9b964884d5cd96bca",
+            "instance": "B",
+            "netuid": 3,
+            "receipt": "evidence/subnet/archive/retrieval.json",
+            "anchor": "75496544e6b76e1bd225d64e82a63d649c544de39992197aae1f058e7d362da9",
+            "order": "c7f5d19baa7933793f8c7f0f9c320094",
+            "certificate": null,
+            "issuer": "5GEZidTfmVvt9Ajio4SMB96hxpbVYABoiw5vfgA7Tiro774T",
+            "workers": [
+              "5CesY3nGQUQ6Xif6hrYLpw9P13N5MXCjzQ6hvwhXEAYNRzYq",
+              "5CtSE36nLsdaZpZUU4XZCaqTirt3jyp7nv5ANNAPGyBvjqmB",
+              "5EcaMgLnyoS1T9BbriebRGRUK1uWsAmPMpXqLmZjNm7qTuWL",
+              "5GnbAgf9q7cQZMWxudsxCXUfqbGTnh81fZYwF4gNMmG29eUB"
+            ],
+            "outcome": "finding",
+            "covered": 8,
+            "changes": 4,
+            "findings": [
+              "recall/duplicate-hit",
+              "recall/off-cutoff"
+            ],
+            "reviewed_digest": "9fd53f421b6f7870a3492c4eb714ac24ffacb9f860ea3fd2372d3c544f1e8eef",
+            "release_digest": "0d919464373b56923247d6ec23edc5d46d65e2cbfea5e142e76876d032bc4dd5"
+          }
+        ]
+      },
+      "v2": {
+        "task": "retrieval-at-2",
+        "version": "v2",
+        "scope": "c467f8b4bffef7dbb0ad3072f3cf360baaa484d54ec193cd774b93d18d5673d1",
+        "required_teams": 2,
+        "status": "single_team_only",
+        "selected": [
+          "48938e72d4368c874af22888944d316fa2fffdbfa567641ca77ebb07bb3747ad"
+        ],
+        "teams": 1,
+        "orders": 1,
+        "open_causes": [],
+        "withdrawn": [],
+        "decision_digest": "bae6cf814778928c421b91c7db9a2309e2730dc87be544a83ba1bc8fd53e6cc3",
+        "evidence": [
+          {
+            "task": "retrieval-at-2",
+            "version": "v2",
+            "scope": "c467f8b4bffef7dbb0ad3072f3cf360baaa484d54ec193cd774b93d18d5673d1",
+            "instance": "B",
+            "netuid": 3,
+            "receipt": "evidence/subnet/archive/retrieval.json",
+            "anchor": "75496544e6b76e1bd225d64e82a63d649c544de39992197aae1f058e7d362da9",
+            "order": "c7f5d19baa7933793f8c7f0f9c320094",
+            "certificate": "48938e72d4368c874af22888944d316fa2fffdbfa567641ca77ebb07bb3747ad",
+            "issuer": "5GEZidTfmVvt9Ajio4SMB96hxpbVYABoiw5vfgA7Tiro774T",
+            "workers": [
+              "5CesY3nGQUQ6Xif6hrYLpw9P13N5MXCjzQ6hvwhXEAYNRzYq",
+              "5CtSE36nLsdaZpZUU4XZCaqTirt3jyp7nv5ANNAPGyBvjqmB",
+              "5EcaMgLnyoS1T9BbriebRGRUK1uWsAmPMpXqLmZjNm7qTuWL",
+              "5GnbAgf9q7cQZMWxudsxCXUfqbGTnh81fZYwF4gNMmG29eUB"
+            ],
+            "outcome": "endorsed",
+            "covered": 8,
+            "changes": 0,
+            "findings": [],
+            "reviewed_digest": "9fd53f421b6f7870a3492c4eb714ac24ffacb9f860ea3fd2372d3c544f1e8eef",
+            "release_digest": "9fd53f421b6f7870a3492c4eb714ac24ffacb9f860ea3fd2372d3c544f1e8eef"
+          }
+        ]
+      }
+    },
+    "inference-deadline": {
+      "v1": {
+        "task": "inference-deadline",
+        "version": "v1",
+        "scope": "ce76a67997bd65a78e601da59915a8e5ff4763deebbf2c09edf82460c3f17752",
+        "required_teams": 2,
+        "status": "blocked_by_finding",
+        "selected": [],
+        "teams": 0,
+        "orders": 3,
+        "open_causes": [
+          "serving/first-token-versus-complete-prefix"
+        ],
+        "withdrawn": [],
+        "decision_digest": "86b711f93ab9ca214da9903ed58dd977d37bea46e4e9ec46608cf205ad310147",
+        "evidence": [
+          {
+            "task": "inference-deadline",
+            "version": "v1",
+            "scope": "ce76a67997bd65a78e601da59915a8e5ff4763deebbf2c09edf82460c3f17752",
+            "instance": "B",
+            "netuid": 4,
+            "receipt": "evidence/infra/localnet.json",
+            "anchor": "c8fa4713261189d2aa23d0928a7a4d5ab6d1e79151eae05a9ea4ee2d8686d3b9",
+            "order": "b60220fe64a4794ff17e8d1ffede21de",
+            "certificate": null,
+            "issuer": "5DHhZuaPosYeJX6PsHNvVEc3fcpCHVJtrrJptcgrSHjn2dFL",
+            "workers": [
+              "5DNokPjWk2fFxteQD7UKyFmRxeuRtnucSLASopbybdXQp6Rg",
+              "5FpVCnqA922FggtS5xxZHoRzkVdcjoYrUv4hr8X9E58ewh9L",
+              "5HKZTTJ3zRpJxCvSyw4EbEvPjpWrgVmVJX1vfhQK1NRjyFiY",
+              "5HYg6Zni258J7Hk8WQc95VsvZLSUusjJuDMfqdQ8uED9EyWF"
+            ],
+            "outcome": "finding",
+            "covered": 128,
+            "changes": 65,
+            "findings": [
+              "serving/first-token-versus-complete-prefix"
+            ],
+            "reviewed_digest": "c306dd073b08b8edccffbcb2f994619bc3722a93de7af60be101627a2663eba6",
+            "release_digest": "2ef1b0faa9352d272dc800bc3193a3952048bd34ccc17a1d230084e14b347496"
+          },
+          {
+            "task": "inference-deadline",
+            "version": "v1",
+            "scope": "ce76a67997bd65a78e601da59915a8e5ff4763deebbf2c09edf82460c3f17752",
+            "instance": "B",
+            "netuid": 5,
+            "receipt": "evidence/settlement/v1.json",
+            "anchor": "923080acaae7ac12bcd08c1223f37166a987602f72ac6efca7c09cf0c1cca7b6",
+            "order": "cc68521cab2f2bfb453058e592aa1dcc",
+            "certificate": null,
+            "issuer": "5ER52VHyGUZzV8PE6qMaoFJetm4u97kAFVdbvyqjPG8XzfXE",
+            "workers": [
+              "5D4cNfRfuFtojv9ESYHviRHqmRujV2qz26kKx8bnmEkwXVAw",
+              "5EAbnhxX3wKihD7yHYKDz8YXirisY9wiV2eu8Mej2aviwdbH",
+              "5Et5JGmh5ykMajSKxQy2BTdXQhX6h9SsRDpwwoTNbYSpXLrv",
+              "5HY5QCTYiND8zUyL6JgDv9ABQH2XyQzt6946gHaJbYDVYB2S"
+            ],
+            "outcome": "finding",
+            "covered": 128,
+            "changes": 65,
+            "findings": [
+              "serving/first-token-versus-complete-prefix"
+            ],
+            "reviewed_digest": "c306dd073b08b8edccffbcb2f994619bc3722a93de7af60be101627a2663eba6",
+            "release_digest": "2ef1b0faa9352d272dc800bc3193a3952048bd34ccc17a1d230084e14b347496"
+          },
+          {
+            "task": "inference-deadline",
+            "version": "v1",
+            "scope": "ce76a67997bd65a78e601da59915a8e5ff4763deebbf2c09edf82460c3f17752",
+            "instance": "B",
+            "netuid": 8,
+            "receipt": "evidence/economy/window.json",
+            "anchor": "0eea91b93d134b01b6e50640526e22c5f718e55ee86fef54dbfd4586458243c7",
+            "order": "3404b8507f7c153a401825f550f2e0ca",
+            "certificate": null,
+            "issuer": "5Dhxv6ysFmxbr2TQLvCwsPybKr7adU9utSoqsm6kFkzwkuNn",
+            "workers": [
+              "5CUvApYDBTfkvCwNZB95fnAcVyDJxPpTJX5qvfRGo5G18yPa",
+              "5FRqbJwHGkLc4hmAZUdbthpVV6mXVo6s2ey5nn6AjnoLCY9V",
+              "5Gzd9WA2SJiNs23U1GRrCUswFd1eUkQWkiDRE5ycVJ8Zmzze",
+              "5HMgrjyFUWZzCnzUYACQyU78T9sBrX8JSC6AFb2oa56pRJ6A"
+            ],
+            "outcome": "finding",
+            "covered": 128,
+            "changes": 65,
+            "findings": [
+              "serving/first-token-versus-complete-prefix"
+            ],
+            "reviewed_digest": "c306dd073b08b8edccffbcb2f994619bc3722a93de7af60be101627a2663eba6",
+            "release_digest": "2ef1b0faa9352d272dc800bc3193a3952048bd34ccc17a1d230084e14b347496"
+          }
+        ]
+      },
+      "v2": {
+        "task": "inference-deadline",
+        "version": "v2",
+        "scope": "58a4f38803374f787827b450151ba09aac38b7205589bcc1f695e4d14ed65466",
+        "required_teams": 2,
+        "status": "meets_two_team_policy",
+        "selected": [
+          "a6afdb5422700c796595fb179c6d33ed5f699a02d4faf30f5142a1cee2a319a3",
+          "d5fb93d16b749fafcb7285c550652e6e37f509578cfdd32703797b3137ddf90d"
+        ],
+        "teams": 2,
+        "orders": 3,
+        "open_causes": [],
+        "withdrawn": [
+          "a5d60a1a9e97fe99a1d7951b59af10aa3ee633b7cb47958bb2d77e4385227cf0"
+        ],
+        "decision_digest": "09b03d3f19f7fadb1846c3e0adc6463318674ffdc210107243298ac3ef44cc07",
+        "evidence": [
+          {
+            "task": "inference-deadline",
+            "version": "v2",
+            "scope": "58a4f38803374f787827b450151ba09aac38b7205589bcc1f695e4d14ed65466",
+            "instance": "B",
+            "netuid": 4,
+            "receipt": "evidence/infra/localnet.json",
+            "anchor": "c8fa4713261189d2aa23d0928a7a4d5ab6d1e79151eae05a9ea4ee2d8686d3b9",
+            "order": "b60220fe64a4794ff17e8d1ffede21de",
+            "certificate": "a6afdb5422700c796595fb179c6d33ed5f699a02d4faf30f5142a1cee2a319a3",
+            "issuer": "5DHhZuaPosYeJX6PsHNvVEc3fcpCHVJtrrJptcgrSHjn2dFL",
+            "workers": [
+              "5DNokPjWk2fFxteQD7UKyFmRxeuRtnucSLASopbybdXQp6Rg",
+              "5FpVCnqA922FggtS5xxZHoRzkVdcjoYrUv4hr8X9E58ewh9L",
+              "5HKZTTJ3zRpJxCvSyw4EbEvPjpWrgVmVJX1vfhQK1NRjyFiY",
+              "5HYg6Zni258J7Hk8WQc95VsvZLSUusjJuDMfqdQ8uED9EyWF"
+            ],
+            "outcome": "endorsed",
+            "covered": 128,
+            "changes": 0,
+            "findings": [],
+            "reviewed_digest": "c306dd073b08b8edccffbcb2f994619bc3722a93de7af60be101627a2663eba6",
+            "release_digest": "c306dd073b08b8edccffbcb2f994619bc3722a93de7af60be101627a2663eba6"
+          },
+          {
+            "task": "inference-deadline",
+            "version": "v2",
+            "scope": "58a4f38803374f787827b450151ba09aac38b7205589bcc1f695e4d14ed65466",
+            "instance": "B",
+            "netuid": 10,
+            "receipt": "evidence/settlement/v2.json",
+            "anchor": "f90a30848a6739627c400d5b08f4fa34aa0725dff039a1b1430f095e5c6d8f29",
+            "order": "20e67f397c7e698f94868b0a3fbccf59",
+            "certificate": "a5d60a1a9e97fe99a1d7951b59af10aa3ee633b7cb47958bb2d77e4385227cf0",
+            "issuer": "5Dyjai8uo6A7oVgbN36P1acwy7hBYTX89LG95XmWGo3ewjbF",
+            "workers": [
+              "5DAspppJSYNv7Tf92joXsDTjL1JykHPnNTQxDRAEjurnmafV",
+              "5DUn53YR7ApgqyBnEBinoYudJYHqKsXjciFLa1KUEqAhzAaD",
+              "5DoN4X6SR6jACG1MUdWfoMKXmnTGJA2pjYnEcrkG8pBmHaJq",
+              "5DvgCG4PdZovLfAighgZNGMPcEKu2zChVUPTvn24i2WQKVZj"
+            ],
+            "outcome": "withdrawn",
+            "covered": 128,
+            "changes": 0,
+            "findings": [],
+            "reviewed_digest": "c306dd073b08b8edccffbcb2f994619bc3722a93de7af60be101627a2663eba6",
+            "release_digest": "c306dd073b08b8edccffbcb2f994619bc3722a93de7af60be101627a2663eba6"
+          },
+          {
+            "task": "inference-deadline",
+            "version": "v2",
+            "scope": "58a4f38803374f787827b450151ba09aac38b7205589bcc1f695e4d14ed65466",
+            "instance": "B",
+            "netuid": 8,
+            "receipt": "evidence/economy/window.json",
+            "anchor": "0eea91b93d134b01b6e50640526e22c5f718e55ee86fef54dbfd4586458243c7",
+            "order": "3404b8507f7c153a401825f550f2e0ca",
+            "certificate": "d5fb93d16b749fafcb7285c550652e6e37f509578cfdd32703797b3137ddf90d",
+            "issuer": "5Dhxv6ysFmxbr2TQLvCwsPybKr7adU9utSoqsm6kFkzwkuNn",
+            "workers": [
+              "5CUvApYDBTfkvCwNZB95fnAcVyDJxPpTJX5qvfRGo5G18yPa",
+              "5FRqbJwHGkLc4hmAZUdbthpVV6mXVo6s2ey5nn6AjnoLCY9V",
+              "5Gzd9WA2SJiNs23U1GRrCUswFd1eUkQWkiDRE5ycVJ8Zmzze",
+              "5HMgrjyFUWZzCnzUYACQyU78T9sBrX8JSC6AFb2oa56pRJ6A"
+            ],
+            "outcome": "endorsed",
+            "covered": 128,
+            "changes": 0,
+            "findings": [],
+            "reviewed_digest": "c306dd073b08b8edccffbcb2f994619bc3722a93de7af60be101627a2663eba6",
+            "release_digest": "c306dd073b08b8edccffbcb2f994619bc3722a93de7af60be101627a2663eba6"
+          }
+        ]
+      }
+    }
+  }
+}

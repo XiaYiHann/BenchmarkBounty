@@ -1,0 +1,51 @@
+[
+  {
+    "instance": "A",
+    "netuid": 6,
+    "receipt": "evidence/subnet/localnet.json",
+    "commitment_blake2b": "9407b21d3956ab30b375dd5ee5c4d11faa685517ccdfb5681886dee00e8941e4",
+    "issuer": "5G8kvwd77CsJywFAA9TVvRLN6n2kXDdsFJRps8HdoX3XTrqY"
+  },
+  {
+    "instance": "B",
+    "netuid": 2,
+    "receipt": "evidence/subnet/archive/math.json",
+    "commitment_blake2b": "4fa3d6b745521b7616d2d859ffb26a284d435f8c4c7672e210a07ecf782b5567",
+    "issuer": "5FF9WmqSGmGkN2nvrPJVL96A1s1chYBTcAdgu9hHpq5MzcG2"
+  },
+  {
+    "instance": "B",
+    "netuid": 3,
+    "receipt": "evidence/subnet/archive/retrieval.json",
+    "commitment_blake2b": "75496544e6b76e1bd225d64e82a63d649c544de39992197aae1f058e7d362da9",
+    "issuer": "5GEZidTfmVvt9Ajio4SMB96hxpbVYABoiw5vfgA7Tiro774T"
+  },
+  {
+    "instance": "B",
+    "netuid": 4,
+    "receipt": "evidence/infra/localnet.json",
+    "commitment_blake2b": "c8fa4713261189d2aa23d0928a7a4d5ab6d1e79151eae05a9ea4ee2d8686d3b9",
+    "issuer": "5DHhZuaPosYeJX6PsHNvVEc3fcpCHVJtrrJptcgrSHjn2dFL"
+  },
+  {
+    "instance": "B",
+    "netuid": 5,
+    "receipt": "evidence/settlement/v1.json",
+    "commitment_blake2b": "923080acaae7ac12bcd08c1223f37166a987602f72ac6efca7c09cf0c1cca7b6",
+    "issuer": "5ER52VHyGUZzV8PE6qMaoFJetm4u97kAFVdbvyqjPG8XzfXE"
+  },
+  {
+    "instance": "B",
+    "netuid": 10,
+    "receipt": "evidence/settlement/v2.json",
+    "commitment_blake2b": "f90a30848a6739627c400d5b08f4fa34aa0725dff039a1b1430f095e5c6d8f29",
+    "issuer": "5Dyjai8uo6A7oVgbN36P1acwy7hBYTX89LG95XmWGo3ewjbF"
+  },
+  {
+    "instance": "B",
+    "netuid": 8,
+    "receipt": "evidence/economy/window.json",
+    "commitment_blake2b": "0eea91b93d134b01b6e50640526e22c5f718e55ee86fef54dbfd4586458243c7",
+    "issuer": "5Dhxv6ysFmxbr2TQLvCwsPybKr7adU9utSoqsm6kFkzwkuNn"
+  }
+]
