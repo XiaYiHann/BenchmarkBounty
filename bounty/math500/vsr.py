@@ -105,15 +105,19 @@ def cross_check(rows):
     return decision
 
 
-def inspect(spec, version):
+def inspect(spec, version, *, fresh=False):
     if version not in ("v1", "v2"):
         raise ValueError("Unknown audit version")
     scope(spec)
-    return _inspect(version)
+    return _compute(version) if fresh else _inspect(version)
 
 
 @lru_cache(maxsize=2)
 def _inspect(version):
+    return _compute(version)
+
+
+def _compute(version):
     evidence = {}
     for item in archive()["rows"]:
         value, ref = item["answer"], item["reference"]

@@ -11,6 +11,7 @@ from pathlib import Path
 
 from bittensor import CRYPTO_SR25519, http_auth, sp_core
 
+from bounty.ledger import commerce
 from bounty.math500 import vsr
 from bounty.protocol import ACTORS, canonical, digest
 
@@ -143,14 +144,14 @@ def check(data):
                     (event["uid"], event["version"], event["action"]) == (uid, v, kind),
                     "Event mismatch",
                 )
-                payload = dict(
-                    role=kind,
-                    order=data["id"],
-                    commitment=data["commitment"],
-                    version=v,
-                    revision=rev,
-                    uid=uid,
-                )
+                payload = {
+                    "role": kind,
+                    "order": data["id"],
+                    "commitment": data["commitment"],
+                    "version": v,
+                    "revision": rev,
+                    "uid": uid,
+                }
                 if kind == "challenge":
                     reporters.add(uid)
                     counts[uid] += 1
@@ -207,7 +208,32 @@ def check(data):
             "Expected both checkers",
         )
     # Accept any number of preliminary recomputations before a further claim.
-    actions = [(e["version"], e["action"]) for e in data["events"]]
+    events = data["events"]
+    start = next(
+        (i for i, e in enumerate(events) if e["action"] in commerce.ACTIONS),
+        len(events),
+    )
+    # Local keys rotate when the process restarts. Keep roles disjoint
+    # across sessions and pin one signer per role within a session.
+    sessions = {}
+    roles = {key: uid for uid, key in signers.items()}
+    receivers = validators.copy()
+    for i in range(start, len(events)):
+        event = events[i]
+        require(event["action"] in commerce.ACTIONS, "Unexpected post-sale action")
+        commerce.process(data, event, events[:i], event.get("buyer"), verify=signature)
+        require(len({p["validator"] for p in event["proofs"]}) == 1, "Mixed session")
+        for proof in event["proofs"]:
+            uid, key, receiver = proof["uid"], proof["hotkey"], proof["validator"]
+            receivers.add(receiver)
+            require(
+                proof["sdk_verified"] is True
+                and roles.setdefault(key, uid) == uid
+                and sessions.setdefault((receiver, uid), key) == key,
+                "Signer role changed",
+            )
+    require(not receivers.intersection(roles), "Self verification")
+    actions = [(e["version"], e["action"]) for e in events[:start]]
     effective = [
         action
         for i, action in enumerate(actions)
@@ -264,7 +290,7 @@ def check(data):
         and e["decisions"] == len(rows)
         and e["grader"] == spec["v2"]["grader"]
         and e["decisions_sha256"] == digest(rows)
-        and e["metrics"] == dict(coverage=1.0, auditors=2, unresolved=0),
+        and e["metrics"] == {"coverage": 1.0, "auditors": 2, "unresolved": 0},
         "Certificate mismatch",
     )
     base = {
@@ -282,6 +308,7 @@ def check(data):
     }
     require(digest(base) == data["snapshot_sha256"], "Snapshot hash mismatch")
     return {
+        **({"market": commerce.summary(events)} if start < len(events) else {}),
         "verified_local_snapshot": True,
         "order": data["id"],
         "signed_submissions": signed,

@@ -20,7 +20,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 from bounty.audit import validator
-from bounty.ledger import certificate, rewards
+from bounty.ledger import certificate, commerce, rewards
 from bounty.ledger.service import Store, report
 from bounty.math500 import vsr, vsr_data
 from bounty.orders import competition, vsr_trial
@@ -230,6 +230,7 @@ def _enrich_order(order: dict) -> dict:
         ],
         "proposed_weights": rewards.weights(order),
         "events": order["events"],
+        "market": commerce.summary(order["events"]),
         "versions": versions_out,
         "analysis": analysis,
     }
@@ -853,6 +854,8 @@ def make_handler(db: Store):
                     revision = int(body["revision"])
                     action = str(body["action"])
                     kwargs = {}
+                    if "buyer" in body:
+                        kwargs["buyer"] = body["buyer"]
                     if body.get("uid") is not None:
                         kwargs["uid"] = int(body["uid"])
                     if body.get("case") is not None:

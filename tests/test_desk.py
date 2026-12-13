@@ -117,3 +117,61 @@ def test_live_multiprocess_subnet_dual_root(desk_server):
     assert len(res["transcript"]) == 8
     assert res["paid"]["1"] == 3500 and res["paid"]["2"] == 3500
     assert res["paid"]["3"] == 1500 and res["paid"]["4"] == 1500
+
+
+def test_certificate_funded_review(desk_server, monkeypatch):
+    from bounty.audit import miner, verify_receipt
+    from bounty.protocol import digest
+
+    _, _, raw = _req(desk_server, "POST", "/api/orders/replay", {})
+    order = json.loads(raw)
+    path = "/api/orders/" + order["id"]
+
+    def act(action, status=200, **extra):
+        code, _, raw = _req(
+            desk_server,
+            "POST",
+            path + "/action",
+            dict({"revision": order["revision"], "action": action}, **extra),
+        )
+        assert code == status, raw[:120]
+        if code == 200:
+            order.update(json.loads(raw))
+
+    act("purchase", 400, buyer="Publisher")
+    act("purchase", buyer="Buyer-1")
+    act("purchase", 400, buyer="Buyer-1")
+    act("purchase", 400, buyer="Buyer-2", revision=0)
+    for i in range(2, 6):
+        act("reaudit", 400)
+        act("purchase", buyer=f"Buyer-{i}")
+    assert order["market"]["reserve"] == 1000
+    with monkeypatch.context() as mp:
+        mp.setattr(miner, "audit_labels", lambda *_: {})
+        act("reaudit", 400)
+    act("reaudit")
+    act("reaudit", 400)
+    raw = json.loads(_req(desk_server, "GET", path + "/export")[2])
+    assert verify_receipt.check(raw)["market"] == order["market"]
+    assert raw["events"][-1]["payments"] == {"5": 75, "6": 75}
+    raw["events"][-1]["returned"] += 1
+    raw["snapshot_sha256"] = digest(
+        {
+            k: v
+            for k, v in raw.items()
+            if k
+            not in (
+                "actors",
+                "snapshot_sha256",
+                "simulated",
+                "units",
+                "balance",
+                "proposed_weights",
+            )
+        }
+    )
+    with pytest.raises(ValueError, match="commerce receipt"):
+        verify_receipt.check(raw)
+    act("revoke", reason="withdraw")
+    act("purchase", 400, buyer="Buyer-1")
+    assert order["market"]["reserve"] == 850

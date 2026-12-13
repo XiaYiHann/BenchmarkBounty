@@ -1083,6 +1083,27 @@ function renderTaskWorkspace(root) {
           <a class="btn btn-sm" href="/api/orders/${esc(order.id)}/export">导出完整回执 JSON ↓</a>
         </div>
       </div>`;
+    const m = order.market;
+    if (m) {
+      const buyer = m.buyers[0];
+      mainStepHtml += `
+        <div class="card" id="market" style="margin-top:14px">
+          <span class="eyebrow emerald">同单评测服务 · 模拟积分</span>
+          <h2 class="sec-title">${m.review ? "收入已资助双人复审" : "按认证版本重评固定答案"} · ${m.sales}/5 位买家</h2>
+          <p class="muted">每单 10 分，作者得 8 分，复审池存入 2 分。五位买家各购买一次后，可发起本轮复审。</p>
+          <div class="row-wrap" style="margin:12px 0">
+            <span class="sig-chip">收入 ${pts(m.revenue)}</span>
+            <span class="sig-chip">作者 ${pts(m.creator)}</span>
+            <span class="sig-chip">复审支出 ${pts(m.paid)}</span>
+            <span class="sig-chip">池内余额 ${pts(m.reserve)}</span>
+          </div>
+          ${m.result ? `<p>最近交付 · ${m.result.accepted} / ${m.result.total} 条判为正确 · ${esc(m.result.decisions_sha256.slice(0,12))}…</p>` : ""}
+          ${m.review ? `<p>复审 ${esc(m.review.slice(0,12))}… · 交叉相乘与 Math-Verify 全量一致，两位复审员各获 0.75 分。签名见完整回执。</p>` : ""}
+          ${rev ? "凭证已撤销，停止销售和复审。" : m.review ? "" : buyer
+            ? `<button type="button" class="btn btn-primary" id="btn-buy" ${state.busy ? "disabled" : ""}>${esc(buyer)} · 支付 10 分并评测</button>`
+            : `<button type="button" class="btn btn-primary" id="btn-reaudit" ${state.busy ? "disabled" : ""}>使用评测收入发起双人复审</button>`}
+        </div>`;
+    }
   } else if (vs.settled) {
     mainStepHtml = `
       <div class="card card-warn">
@@ -1273,6 +1294,10 @@ function renderTaskWorkspace(root) {
   if (setBtn) setBtn.onclick = () => doOrderAction("settle");
   const repBtn = document.getElementById("btn-repair");
   if (repBtn) repBtn.onclick = () => doOrderAction("repair");
+  const buyBtn = document.getElementById("btn-buy");
+  if (buyBtn) buyBtn.onclick = () => doOrderAction("purchase", { buyer: state.activeOrder.market.buyers[0] });
+  const reviewBtn = document.getElementById("btn-reaudit");
+  if (reviewBtn) reviewBtn.onclick = () => doOrderAction("reaudit");
   const revBtn = document.getElementById("btn-revoke");
   if (revBtn) revBtn.onclick = () => doOrderAction("revoke", { reason: "演练：一份审计失去独立性，触发限定凭证撤销。" });
 }

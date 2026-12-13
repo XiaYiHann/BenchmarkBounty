@@ -7,16 +7,18 @@ from contextlib import closing
 from pathlib import Path
 
 from bounty.audit import miner, validator
-from bounty.ledger import certificate, rewards
+from bounty.ledger import certificate, commerce, rewards
 from bounty.math500 import vsr
 from bounty.protocol import ACTORS, ROOT, active, canonical, digest, fresh, now, publish
 
 
-def transition(order, action, *, uid=None, case=None, labels=None, reason=""):
+def transition(
+    order, action, *, buyer=None, uid=None, case=None, labels=None, reason=""
+):
     if digest(order["spec"]) != order["commitment"]:
         raise ValueError("任务快照不一致。")
     version, state = order["version"], active(order)
-    if order["closed"] and action != "revoke":
+    if order["closed"] and action != "revoke" and action not in commerce.ACTIONS:
         raise ValueError("订单已关闭。")
     rows = validator.evaluate(order["spec"], version)
     real = vsr.real(order["spec"])
@@ -36,7 +38,9 @@ def transition(order, action, *, uid=None, case=None, labels=None, reason=""):
             revision=event["revision"],
             uid=uid,
         )
-    if action == "challenge":
+    if action in commerce.ACTIONS:
+        commerce.process(order, event, order["events"], buyer)
+    elif action == "challenge":
         if uid not in (1, 2) or state["settled"] or state["audits"] or case not in rows:
             raise ValueError("该轮挑战已结束或证据无效。")
         if sum(c["uid"] == uid for c in state["claims"]) >= 3:

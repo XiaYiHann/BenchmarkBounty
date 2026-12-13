@@ -8,6 +8,18 @@
 
 [观看 60 秒成片](../../promo/Benchmark-Bounty.mp4) · [七页 PDF](../../pitch/Benchmark-Bounty-Track1.pdf) · [中文提案](../../PROPOSAL.md) · [源码和安装](../../README.md)
 
+## 网页原型 · 一笔订单如何资助下一次复审
+
+[查看签名回执](web-order.json) · [浏览器验收脚本](../../scripts/web_story.py) · [分账规则](../../bounty/ledger/commerce.py)
+
+订单 `ac633440cb97431288a36b3e10156dda` 从网页发布。挑战者指出 v1 评分偏差，两名审计者复核后结算首轮。发布方修复到 v2，双人重新审计并签发限定认证。初始 100 积分中，挑战者获 70，两名审计者各获 15。
+
+五位模拟买家随后各付 10 分，按同一份 v2 证书重评 MATH-500 档案。每次有 4,496 / 5,709 条回答判为正确。作者获得 40 分，另外 10 分资助两名新复审员用交叉相乘和 Math-Verify 全量复核。两人各得 0.75 分，池内剩余 8.50 分。回执金额以 0.01 积分为单位。
+
+![同单评测收入和复审结算](web-market.png)
+
+本地原型每份证书演示一轮销售，使用模拟身份和积分，重评固定答案。下方命令行演示的 11 次购买属于另一组独立实验。
+
 ## 从源码启动
 
 这是本地可运行原型。首次安装需要 Python 3.12、uv 和网络。安装后可以离线运行。
@@ -21,6 +33,12 @@ uv pip install --python .venv/bin/python -r requirements-dev.txt
 ```
 
 运行 `./start.sh` 可以在本机浏览器打开 `http://127.0.0.1:8519`。也可以直接运行下方命令，不必启动网页。
+
+### 复现网页订单
+
+进入悬赏页，发布默认数学任务，提交示例挑战并复验。依次选择 Iris 和 Orion 审计，结算后发布 v2。重复复验、双审和结算，在证书下方完成五次购买，再点击使用评测收入发起双人复审。
+
+只验证上方已归档的回执，运行 `python -m bounty.audit.verify_receipt evidence/demo/web-order.json`。看到 `verified_local_snapshot` 为 `true` 即通过。已安装 Chrome 和 Python Playwright 时，可用 `python scripts/web_story.py` 生成新订单并测试刷新与撤证。脚本在撤证前保存回执和截图。
 
 ## Working MVP · 第 6 页的 35 秒
 

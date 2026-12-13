@@ -8,7 +8,7 @@ from bittensor import CRYPTO_SR25519, http_auth, sp_core
 from bounty.protocol import canonical, digest
 
 
-@lru_cache(maxsize=5)
+@lru_cache(maxsize=8)
 def key(uid):
     return sp_core.Keypair.create_from_seed(os.urandom(32))
 

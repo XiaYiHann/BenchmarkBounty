@@ -29,6 +29,10 @@ uv pip install --python .venv/bin/python -r requirements-dev.txt
 | Check all captured orders and chain observations | `.venv/bin/python -m subnet.audit` |
 | Run the test suite | `.venv/bin/python -m pytest -q` |
 
+**Run the same-order web demo.** In the bounty board, publish the default MATH-500 task, challenge the suggested example, verify it, select Iris and Orion in turn, then settle. Publish v2 and repeat verification, both audits and settlement. On the certificate, click through five simulated buyers and start the funded review. Each purchase regrades the same 5,709 archived responses. The 50 points fund 40 for the creator, 0.75 for each new reviewer and 8.50 retained in the order. One sales window is supported per certificate. Revocation stops further sales and preserves prior payments.
+
+Export the active receipt and run `.venv/bin/python -m bounty.audit.verify_receipt FILE.json`. To repeat the browser test with Chrome installed and Playwright available to Python, run `python3 scripts/web_story.py`. It saves the pre-withdrawal database, screenshot and receipt under `.scratch/` and tests withdrawal on a temporary copy.
+
 The default demo starts **four miner processes and one validator**. It signs a new infrastructure audit, meters evaluations and rechecks a previously certified math release. The terminal labels historical GPU measurements and local chain observations separately. [Inspect a replay without installing anything](evidence/demo/replay.json).
 
 If you use Make, run `make setup` once, then `make demo`, `make web` or `make check`. The last command checks the submission paths, local documentation links, saved evidence and tests.

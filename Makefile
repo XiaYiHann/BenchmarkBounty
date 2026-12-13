@@ -24,6 +24,7 @@ web:
 	./start.sh
 
 verify:
+	$(PYTHON) -m bounty.audit.verify_receipt evidence/demo/web-order.json
 	$(PYTHON) scripts/check_repository.py
 	$(PYTHON) -m subnet.audit
 	$(PYTHON) -m subnet.api --check
