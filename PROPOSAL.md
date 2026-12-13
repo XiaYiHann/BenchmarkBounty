@@ -2,9 +2,13 @@
 
 **Who benchmarks the benchmarks?**
 
-Bittensor Track 1 · Build a Subnet
+**Benchmark 社区认证与激励子网** · EthanXIA
+
+[Bittensor 赛道一 · Build a Subnet](https://glory-kangaroo-33f.notion.site/Proof-of-Intelligence-AI-Ideathon-435128052f9380f29708f704374ce675#93bbbd7fb9de443397f9c22a3e7dec67) · 数据与模型评估
 
 ## 1. 客户买到什么
+
+**悬赏买审计，认证靠证据。** 社区矿工竞争发现可重现的判分差异，独立复核者也能因一份通过的审计获得报酬。
 
 模型团队用分数决定上线哪一版。评分器若把等价表达式判错，模型再跑一次也解释不了这笔扣分。Benchmark Bounty 让评测发布方悬赏寻找可复现的判分偏差。采购方拿到逐条证据、修复前后的分差、审计范围和可撤销的版本凭证。
 

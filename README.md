@@ -1,8 +1,10 @@
 # Benchmark Bounty
 
-**Who benchmarks the benchmarks?** A local Bittensor subnet prototype that rewards reproducible challenges to AI evaluation scores. A publisher funds an audit. Miners submit evidence. A validator replays the decisions, pays each confirmed cause once and issues a revocable certificate for the repaired version.
+**Benchmark 社区认证与激励子网** · Bittensor Track 1 · Build a Subnet · 数据与模型评估 · **EthanXIA**
 
-[中文提案](PROPOSAL.md) · [Audit evidence](evidence/vsr/README.md) · [84 changed decisions](evidence/vsr/differences.csv) · [Example receipt](evidence/vsr/receipt.json) · [Provenance](NOTICE.md)
+**Who benchmarks the benchmarks?** A community certification and incentive subnet for AI benchmarks. A publisher funds an audit. Miners submit evidence. A validator replays the decisions, pays each confirmed cause once and issues a revocable certificate for the repaired version.
+
+[Watch the 48-second film](https://github.com/XiaYiHann/BenchmarkBounty/raw/refs/heads/main/promo/Benchmark-Bounty.mp4) · [Film source](promo/README.md) · [7-slide deck](pitch/Benchmark-Bounty-Track1.pdf) · [中文讲稿](pitch/README.md) · [中文提案](PROPOSAL.md) · [Audit evidence](evidence/vsr/README.md) · [84 changed decisions](evidence/vsr/differences.csv) · [Example receipt](evidence/vsr/receipt.json) · [Provenance](NOTICE.md)
 
 ## One letter, sixteen decisions
 
@@ -37,6 +39,8 @@ Open [the local workbench](http://127.0.0.1:8519). The interface is in Chinese. 
 2. **现场对战** lets two local miners pick three records each from 1,297 text negatives using different strategies. Choose a seed to change the shared candidate order and the first mover. The same settlement rules apply.
 3. **锁定预算并发布** opens the manual workflow. Submit the three preselected records, verify, audit twice and settle. Publish the local repair and repeat both audits. Refreshing an order resumes it. Revocation preserves the payment history.
 4. **MiniMath** is a separate synthetic example where the model ranking flips. The public archive contains one model, so its audit concerns scores only.
+
+![A completed local audit with a corrected score, the version certificate and a zero-balance reward ledger](docs/audit-receipt.png)
 
 ## Reproduce without a browser
 
