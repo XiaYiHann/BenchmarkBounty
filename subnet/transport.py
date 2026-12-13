@@ -12,7 +12,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import bittensor as bt
 
-from protocol import canonical, digest
+from bounty.protocol import canonical, digest
 from subnet.tasks import audit, check_contract, investigate, require
 
 BASE = "/benchmark-bounty/v1/"

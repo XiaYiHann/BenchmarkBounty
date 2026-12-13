@@ -7,17 +7,17 @@ import json
 
 import pytest
 
-import vsr
-from competition import compete, proposals
+from bounty.audit.verify_receipt import check
+from bounty.ledger.service import Store
+from bounty.math500 import vsr
+from bounty.math500.vsr_data import covered
+from bounty.math500.worked_examples import check_examples
+from bounty.orders.competition import compete, proposals
+from bounty.orders.vsr_trial import execute
+from bounty.protocol import ROOT, active, digest
 from experiment.evaluate import judge
 from experiment.sample import last_box
 from experiment.selection import METHODS, compare, propose, signals
-from protocol import ROOT, active, digest
-from service import Store
-from verify_receipt import check
-from vsr_data import covered
-from vsr_trial import execute
-from worked_examples import check_examples
 
 EVIDENCE = ROOT / "evidence/vsr"
 

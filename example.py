@@ -1,24 +1,9 @@
-"""Generate one local, synthetic receipt without starting the frontend."""
+"""Compatibility entry point for bounty.orders.example."""
 
-import json
+from bounty.orders.example import main, run
 
-from protocol import publish
-from service import report, transition
-
-
-def run():
-    order = publish("MiniMath", 100)
-    transition(order, "challenge", uid=1, case="Q1A")
-    transition(order, "challenge", uid=2, case="Q2A")
-    for version in ("v1", "v2"):
-        if version == "v2":
-            transition(order, "repair")
-        transition(order, "verify")
-        for uid in (3, 4):
-            transition(order, "audit", uid=uid)
-        transition(order, "settle")
-    return report(order)
+__all__ = ["main", "run"]
 
 
 if __name__ == "__main__":
-    print(json.dumps(run(), indent=2, ensure_ascii=False))
+    main()

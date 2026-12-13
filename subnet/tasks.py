@@ -9,9 +9,9 @@ The scheduling workload tests a deadline contract with measured GPU timings.
 import random
 from functools import lru_cache
 
-import vsr
+from bounty.math500 import vsr
+from bounty.protocol import digest
 from experiment.selection import propose
-from protocol import digest
 
 MATH = "vsr-math500"
 RETRIEVAL = "retrieval-at-2"

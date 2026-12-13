@@ -4,7 +4,7 @@ from copy import deepcopy
 
 import pytest
 
-from protocol import ROOT, canonical
+from bounty.protocol import ROOT, canonical
 from subnet import community
 from subnet.audit import load
 from subnet.tasks import INFRA, MATH, RETRIEVAL

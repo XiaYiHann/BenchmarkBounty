@@ -5,7 +5,7 @@ from copy import deepcopy
 
 import pytest
 
-from protocol import ROOT, canonical, digest
+from bounty.protocol import ROOT, canonical, digest
 from subnet import api, discovery, economy, exchange, market, tasks, transport
 from subnet.audit import load
 from subnet.proof import verify_bundle

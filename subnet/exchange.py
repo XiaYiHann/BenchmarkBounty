@@ -14,7 +14,7 @@ from dataclasses import asdict
 from fractions import Fraction
 from pathlib import Path
 
-from protocol import ROOT, digest
+from bounty.protocol import ROOT, digest
 from subnet.discovery import SOURCES, capability, inspect_offer
 from subnet.localchain import LocalChain
 from subnet.market import (

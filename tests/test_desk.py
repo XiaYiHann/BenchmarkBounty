@@ -7,8 +7,8 @@ from http.server import ThreadingHTTPServer
 
 import pytest
 
-import desk
-from service import Store
+from bounty import desk
+from bounty.ledger.service import Store
 
 
 @pytest.fixture()

@@ -8,7 +8,7 @@ import argparse
 import json
 from dataclasses import asdict, dataclass
 
-from protocol import ROOT, digest
+from bounty.protocol import ROOT, digest
 from subnet.market import certificate_active
 from subnet.proof import verify_bundle
 from subnet.tasks import INFRA, MATH, RETRIEVAL, require

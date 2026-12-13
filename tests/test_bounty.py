@@ -2,11 +2,10 @@ from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
-import certificate
-import rewards
-from protocol import active, digest, publish
-from service import Store, report, transition
-from validator import evaluate, number
+from bounty.audit.validator import evaluate, number
+from bounty.ledger import certificate, rewards
+from bounty.ledger.service import Store, report, transition
+from bounty.protocol import active, digest, publish
 
 
 def act(o, op, **kw):

@@ -5,7 +5,7 @@ from functools import lru_cache
 
 from bittensor import CRYPTO_SR25519, http_auth, sp_core
 
-from protocol import canonical, digest
+from bounty.protocol import canonical, digest
 
 
 @lru_cache(maxsize=5)
@@ -43,7 +43,7 @@ def receipt(uid, payload):
 
 def audit_labels(spec, method):
     """Check the frozen answers, independently of the version under review."""
-    import vsr
+    from bounty.math500 import vsr
 
     if vsr.real(spec):
         rows = vsr.scope(spec)
@@ -52,7 +52,7 @@ def audit_labels(spec, method):
         return vsr.cross_check(rows)
     items = spec["items"]
     if method == "Math-Verify":
-        from validator import math_verify
+        from bounty.audit.validator import math_verify
 
         result = math_verify()["synthetic"]
         return {

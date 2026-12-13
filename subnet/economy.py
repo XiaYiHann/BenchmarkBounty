@@ -9,7 +9,7 @@ import argparse
 import json
 from pathlib import Path
 
-from protocol import ROOT, canonical, digest
+from bounty.protocol import ROOT, canonical, digest
 from subnet.audit import load, validate_reader
 from subnet.exchange import ORDER, WINDOW, window_summary
 from subnet.market import certificate_active, certificate_id

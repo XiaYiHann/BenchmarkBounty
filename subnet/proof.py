@@ -12,7 +12,7 @@ from hashlib import blake2b
 
 import bittensor as bt
 
-from protocol import canonical, digest
+from bounty.protocol import canonical, digest
 from subnet.localchain import (
     GENESIS,
     LOCAL_IMAGE,

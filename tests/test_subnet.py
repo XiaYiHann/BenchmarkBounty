@@ -8,7 +8,7 @@ from pathlib import Path
 import bittensor as bt
 import pytest
 
-from protocol import canonical, digest
+from bounty.protocol import canonical, digest
 from subnet import localchain, market, tasks, transport
 from subnet.proof import FORMAT, anchor, check_observation, verify_bundle
 

@@ -5,7 +5,7 @@ from copy import deepcopy
 
 import pytest
 
-from protocol import ROOT
+from bounty.protocol import ROOT
 from subnet import localchain, proof
 from subnet.audit import load
 

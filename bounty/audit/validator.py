@@ -7,8 +7,8 @@ import sys
 from fractions import Fraction
 from functools import lru_cache
 
-import vsr
-from protocol import ROOT, digest
+from bounty.math500 import vsr
+from bounty.protocol import ROOT, digest
 
 ROOT_CAUSE = "literal-string-1/equivalent-rational"
 

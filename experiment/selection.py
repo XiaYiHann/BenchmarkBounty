@@ -5,7 +5,7 @@ from collections import Counter
 from itertools import chain, islice, zip_longest
 from math import gcd
 
-import vsr
+from bounty.math500 import vsr
 
 FORMS = ("latex_style", "decimal_fraction", "unreduced_fraction")
 METHODS = ("random", *FORMS, "round_robin", "exact_scan")

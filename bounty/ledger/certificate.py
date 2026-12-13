@@ -1,5 +1,5 @@
-from protocol import digest, now
-from validator import evaluate
+from bounty.audit.validator import evaluate
+from bounty.protocol import digest, now
 
 
 def metrics(state):

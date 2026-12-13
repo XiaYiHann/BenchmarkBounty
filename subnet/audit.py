@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from protocol import ROOT
+from bounty.protocol import ROOT
 from subnet.calls import CALLS
 from subnet.infra.analysis import recorded, summarize
 from subnet.proof import (

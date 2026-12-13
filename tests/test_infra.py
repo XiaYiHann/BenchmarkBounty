@@ -9,7 +9,7 @@ from http.client import HTTPConnection
 
 import pytest
 
-from protocol import ROOT, canonical
+from bounty.protocol import ROOT, canonical
 from subnet import api, discovery, market, tasks, transport
 from subnet.infra import analysis
 

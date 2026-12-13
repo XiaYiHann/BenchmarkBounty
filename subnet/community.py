@@ -10,7 +10,7 @@ import json
 from itertools import combinations
 from pathlib import Path
 
-from protocol import ROOT, canonical, digest
+from bounty.protocol import ROOT, canonical, digest
 from subnet.audit import load
 from subnet.exchange import WINDOW
 from subnet.market import certificate_active

@@ -10,7 +10,7 @@ from hashlib import sha256
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from protocol import ACTORS, ROOT, canonical, digest
+from bounty.protocol import ACTORS, ROOT, canonical, digest
 from subnet.audit import audit_examples
 from subnet.community import community_snapshot
 from subnet.discovery import SOURCES, examples, inspect_offer, match

@@ -10,7 +10,7 @@ import json
 import sys
 from pathlib import Path
 
-from protocol import ROOT, canonical, digest
+from bounty.protocol import ROOT, canonical, digest
 from subnet.api import case_detail
 from subnet.audit import load
 from subnet.community import community_snapshot

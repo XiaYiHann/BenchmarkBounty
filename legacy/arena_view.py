@@ -5,8 +5,8 @@ import subprocess
 
 import streamlit as st
 
-import competition
-from protocol import ROOT
+from bounty.orders import competition
+from bounty.protocol import ROOT
 
 ART = ROOT / "evidence/vsr"
 NAMES = {

@@ -6,7 +6,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from protocol import canonical, digest
+from bounty.protocol import canonical, digest
 from subnet.infra.analysis import TRACE_SHA256, recorded, summarize
 from subnet.infra.common import PREFIX, ROOT, SCHEDULES, fingerprint
 from subnet.tasks import require

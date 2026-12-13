@@ -1,6 +1,6 @@
 """Money is simulated. All transfers use integer hundredths of one point."""
 
-from protocol import now
+from bounty.protocol import now
 
 
 def balance(order):

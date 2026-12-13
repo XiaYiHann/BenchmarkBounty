@@ -4,7 +4,7 @@ Start in the repository root with the Python environment installed as described 
 
 ## 1 · Reconstruct the archive
 
-[Source revisions and SHA-256 checks](../../vsr_data.py) bind each record to its original files. The script verifies all 500 question IDs, prompt text, raw references and the 8,000 preliminary text labels. Each of the 16 samples per question is unique by index. Retained records have a completed generation, an extracted boxed answer and the expected normalization.
+[Source revisions and SHA-256 checks](../../bounty/math500/vsr_data.py) bind each record to its original files. The script verifies all 500 question IDs, prompt text, raw references and the 8,000 preliminary text labels. Each of the 16 samples per question is unique by index. Retained records have a completed generation, an extracted boxed answer and the expected normalization.
 
 ```sh
 .venv/bin/python vsr_data.py --fetch

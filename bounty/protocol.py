@@ -6,7 +6,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from uuid import uuid4
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 ACTORS = {1: "Nova", 2: "Atlas", 3: "Iris", 4: "Orion"}
 
 
@@ -29,7 +29,7 @@ def load(name):
 
 
 def publish(name, budget, version="v1", dataset="mini"):
-    import vsr
+    from bounty.math500 import vsr
 
     if (
         version not in ("v1", "v2")

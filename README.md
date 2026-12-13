@@ -58,8 +58,9 @@ All operators belong to one demo team. Keys and processes alone cannot establish
 | Area | Start here |
 |---|---|
 | Audit results | [Evidence index and reproduction commands](evidence/README.md) |
+| Local orders and scoring | [Python package guide](bounty/README.md) · [Ledger](bounty/ledger/) · [Audits](bounty/audit/) · [Math](bounty/math500/) |
 | Signed HTTP, auditing and settlement | [Transport](subnet/transport.py) · [Market](subnet/market.py) · [Usage](subnet/exchange.py) · [Chain verifier](subnet/proof.py) |
-| Interactive workbench | [Server](desk.py) · [Web client](web/) · [Read-only evidence API](subnet/api.py) |
+| Interactive workbench | [Server](bounty/desk.py) · [Web client](web/) · [Read-only evidence API](subnet/api.py) |
 | Original Streamlit demo | [Entry point](app.py) · [Legacy views](legacy/) · `./start.sh --legacy` |
 | Reproducibility | [Tests](tests/) · [Experiment methods](experiment/METHODS.md) · [External studies](evidence/README.md) |
 | Presentation | [Slide build](pitch/remotion/README.md) · [Video notes](promo/README.md) |

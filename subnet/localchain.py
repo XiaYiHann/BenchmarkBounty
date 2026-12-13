@@ -14,7 +14,7 @@ from types import SimpleNamespace
 
 import bittensor as bt
 
-from protocol import canonical
+from bounty.protocol import canonical
 from subnet.tasks import require
 
 GENESIS = "0x200021ae80ab9a7b0865522207969eccce83d3a22b982533dbd66d756c333028"

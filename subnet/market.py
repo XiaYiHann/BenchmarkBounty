@@ -7,7 +7,7 @@ from itertools import groupby
 
 import bittensor as bt
 
-from protocol import canonical, digest
+from bounty.protocol import canonical, digest
 from subnet.tasks import (
     bits,
     check_contract,

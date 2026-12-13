@@ -4,10 +4,10 @@ from html import escape
 
 import streamlit as st
 
-import vsr
-from certificate import metrics
-from protocol import ACTORS, active
-from vsr_data import SOURCES
+from bounty.ledger.certificate import metrics
+from bounty.math500 import vsr
+from bounty.math500.vsr_data import SOURCES
+from bounty.protocol import ACTORS, active
 
 
 def html(content):

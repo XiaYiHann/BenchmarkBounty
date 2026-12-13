@@ -10,11 +10,11 @@ from pathlib import Path
 
 from math_verify import parse, verify
 
-import vsr
+from bounty.math500 import vsr
+from bounty.math500.vsr_data import covered
+from bounty.protocol import digest
 from experiment.sample import last_box, sha
 from experiment.selection import compare, form, styled
-from protocol import digest
-from vsr_data import covered
 
 GOLD = "de429c73e3e86c7c373c1e27d468c88fc3a42490e0cba145901321ea55495a53"
 PROMPTS = "7e30df1c78f658589028318392a907aefe9afc78a29cc2087dd87211c5daaf41"
