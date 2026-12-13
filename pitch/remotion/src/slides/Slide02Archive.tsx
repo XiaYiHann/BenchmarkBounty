@@ -1,535 +1,291 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
-import {
-  COLORS,
-  FONTS,
-  Reveal,
-  SlideFrame,
-  easeOutCubic,
-  springProgress,
-} from "../theme";
-import { VSR_ARCHIVE } from "../data";
+import { COLORS, FONTS, Reveal, SlideFrame, springProgress } from "../theme";
+import { INFRA_CASE, VSR_CASE } from "../data";
 
-export const SLIDE_02_DURATION = 74;
+export const SLIDE_02_DURATION = 68;
 
 export const Slide02Archive: React.FC = () => {
   const frame = useCurrentFrame();
-
   const pTitle = springProgress(frame, 1);
-  const pFunnel1 = easeOutCubic(frame, 8, 26);
-  const pFunnel2 = easeOutCubic(frame, 14, 34);
-  const pFunnel3 = easeOutCubic(frame, 20, 42);
-  const pScore = springProgress(frame, 18);
-  const pGauge = easeOutCubic(frame, 24, 52);
-  const pSeg = easeOutCubic(frame, 34, 58);
-  const pBottom = springProgress(frame, 46);
-
-  const animatedPct = (
-    VSR_ARCHIVE.lexicalPct +
-    (VSR_ARCHIVE.exactPct - VSR_ARCHIVE.lexicalPct) * pGauge
-  ).toFixed(2);
-
-  const segColors = [COLORS.forestBrand, COLORS.emeraldMid, COLORS.limeDark];
+  const pLeft = springProgress(frame, 8);
+  const pRight = springProgress(frame, 16);
 
   return (
     <SlideFrame
       dark={false}
-      sectionCode="02 / REAL ARCHIVE AUDIT"
-      sectionLabel="VSR PUBLIC ARCHIVE · QWEN2.5-7B-INSTRUCT ON MATH-500"
-      rightLabel="evidence/vsr/archive.json"
-      footerLeft="VSR 原档案定位为字符串初筛，本次仅复核限定语法内的最终答案，不改官方榜单，不做作弊指控。"
-      footerRight="derivations.json · 5,709 / 5,709 一致"
+      sectionCode="02 / EMPIRICAL CASES"
+      sectionLabel="TWO REAL AUDITS · AI INFRA SCHEDULER REVERSAL & MATH-500 EQUIVALENCE"
+      rightLabel="evidence/infra/ · evidence/vsr/"
+      footerLeft="AI Infra 为受控 A100 调度压测，VSR 原档标注字符串为初筛；两例均验证评分口径缺陷，不指控模型蓄意作弊。"
+      footerRight="8/8 负载组反转 · 84 条等值改判"
     >
       <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
-        {/* Headline */}
-        <Reveal progress={pTitle} offsetY={20}>
-          <div style={{ marginBottom: 30 }}>
+        <Reveal progress={pTitle} offsetY={14}>
+          <div style={{ marginBottom: 28 }}>
             <h2
               style={{
                 margin: 0,
-                fontSize: 58,
+                fontSize: 52,
                 fontWeight: 800,
                 letterSpacing: "-0.035em",
                 lineHeight: 1.12,
                 color: COLORS.paperInk,
               }}
             >
-              5,709 份数值回答，
-              <span style={{ color: COLORS.emerald }}>84 条判定改变</span>
+              同一模型与输出，评分规则一错，
+              <span style={{ color: COLORS.cobalt }}>胜负与分数全反</span>
             </h2>
           </div>
         </Reveal>
 
-        {/* Main 2-Zone Editorial Grid */}
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "0.92fr 1.08fr",
-            gap: 64,
+            gridTemplateColumns: "1fr 1fr",
+            gap: 44,
             flex: 1,
             alignItems: "stretch",
           }}
         >
-          {/* Left Zone: Scope Narrowing Funnel */}
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-              borderRight: `1px solid ${COLORS.paperBorder}`,
-              paddingRight: 52,
-            }}
-          >
-            <div>
-              <div
-                style={{
-                  fontFamily: FONTS.mono,
-                  fontSize: 18,
-                  fontWeight: 700,
-                  color: COLORS.paperMuted,
-                  letterSpacing: "0.08em",
-                  marginBottom: 22,
-                }}
-              >
-                AUDIT SCOPE FUNNEL · 复核范围收敛
-              </div>
-
-              {/* Tier 1 */}
-              <div style={{ marginBottom: 26 }}>
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "baseline",
-                    marginBottom: 8,
-                  }}
-                >
-                  <span style={{ fontSize: 24, fontWeight: 700, color: COLORS.paperInk }}>
-                    公开归档总回答
-                  </span>
-                  <span
-                    style={{
-                      fontFamily: FONTS.mono,
-                      fontSize: 48,
-                      fontWeight: 800,
-                      color: COLORS.paperInk,
-                      fontVariantNumeric: "tabular-nums",
-                    }}
-                  >
-                    8,000
-                  </span>
-                </div>
-                <div
-                  style={{
-                    height: 16,
-                    background: COLORS.paperLine,
-                    borderRadius: 4,
-                    overflow: "hidden",
-                  }}
-                >
-                  <div
-                    style={{
-                      width: `${100 * pFunnel1}%`,
-                      height: "100%",
-                      background: COLORS.forestMuted,
-                    }}
-                  />
-                </div>
-                <div style={{ fontSize: 19, color: COLORS.paperSub, marginTop: 8 }}>
-                  MATH-500 共 500 题 × 每题 16 次采样全部对齐
-                </div>
-              </div>
-
-              {/* Tier 2 */}
-              <div style={{ marginBottom: 26 }}>
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "baseline",
-                    marginBottom: 8,
-                  }}
-                >
-                  <span style={{ fontSize: 24, fontWeight: 700, color: COLORS.emerald }}>
-                    精确数值可复核范围
-                  </span>
-                  <span
-                    style={{
-                      fontFamily: FONTS.mono,
-                      fontSize: 48,
-                      fontWeight: 800,
-                      color: COLORS.emerald,
-                      fontVariantNumeric: "tabular-nums",
-                    }}
-                  >
-                    5,709
-                  </span>
-                </div>
-                <div
-                  style={{
-                    height: 16,
-                    background: COLORS.paperLine,
-                    borderRadius: 4,
-                    overflow: "hidden",
-                  }}
-                >
-                  <div
-                    style={{
-                      width: `${(5709 / 8000) * 100 * pFunnel2}%`,
-                      height: "100%",
-                      background: COLORS.forestBrand,
-                    }}
-                  />
-                </div>
-                <div style={{ fontSize: 19, color: COLORS.paperSub, marginTop: 8 }}>
-                  覆盖 <b>367 道题</b>（另 2,128 参考值 + 163 模型输出超语法排除）
-                </div>
-              </div>
-
-              {/* Tier 3 */}
+          {/* Left: Case A — AI Infra */}
+          <Reveal progress={pLeft} offsetY={16}>
+            <div
+              style={{
+                height: "100%",
+                background: COLORS.paperCard,
+                border: `1px solid ${COLORS.paperBorderStrong}`,
+                borderTop: `3px solid ${COLORS.paperInk}`,
+                borderRadius: 3,
+                padding: "28px 32px",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+              }}
+            >
               <div>
                 <div
                   style={{
                     display: "flex",
                     justifyContent: "space-between",
-                    alignItems: "baseline",
-                    marginBottom: 8,
-                  }}
-                >
-                  <span style={{ fontSize: 24, fontWeight: 700, color: COLORS.terracottaDeep }}>
-                    确认等值误拒差异
-                  </span>
-                  <span
-                    style={{
-                      fontFamily: FONTS.mono,
-                      fontSize: 48,
-                      fontWeight: 800,
-                      color: COLORS.terracotta,
-                      fontVariantNumeric: "tabular-nums",
-                    }}
-                  >
-                    84
-                  </span>
-                </div>
-                <div
-                  style={{
-                    height: 16,
-                    background: COLORS.paperLine,
-                    borderRadius: 4,
-                    overflow: "hidden",
-                  }}
-                >
-                  <div
-                    style={{
-                      width: `${Math.max(5.5, (84 / 8000) * 100 * 6) * pFunnel3}%`,
-                      height: "100%",
-                      background: COLORS.terracotta,
-                    }}
-                  />
-                </div>
-                <div style={{ fontSize: 19, color: COLORS.paperSub, marginTop: 8 }}>
-                  涉及 <b>9 道题</b> · 归并 <b>1 个可付费根因</b> · 误放为 <b>0</b>
-                </div>
-              </div>
-            </div>
-
-            {/* Independent Formula Cross-check Callout */}
-            <Reveal progress={pBottom} offsetY={16}>
-              <div
-                style={{
-                  borderLeft: `4px solid ${COLORS.emerald}`,
-                  background: COLORS.paperTagBg,
-                  padding: "16px 20px",
-                  borderRadius: "0 10px 10px 0",
-                }}
-              >
-                <div
-                  style={{
-                    fontSize: 20,
-                    fontWeight: 700,
-                    color: COLORS.paperTagInk,
-                    marginBottom: 4,
-                  }}
-                >
-                  两路复核一致，9 道题公式重算吻合
-                </div>
-                <div style={{ fontSize: 19, color: COLORS.paperInk, lineHeight: 1.48 }}>
-                  整数交叉相乘与{" "}
-                  <span style={{ fontFamily: FONTS.mono }}>Math-Verify 0.9.0</span>{" "}
-                  在 5,709 条上完全一致。9 道受影响题已另按数学公式手工重算吻合（
-                  <span style={{ fontFamily: FONTS.mono }}>derivations.json</span>
-                  ）。
-                </div>
-              </div>
-            </Reveal>
-          </div>
-
-          {/* Right Zone: Score Shift + 84-Row Form Breakdown */}
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-            }}
-          >
-            {/* Score Shift Hero Metric */}
-            <Reveal progress={pScore} offsetY={20}>
-              <div
-                style={{
-                  borderBottom: `1px solid ${COLORS.paperBorder}`,
-                  paddingBottom: 26,
-                }}
-              >
-                <div
-                  style={{
                     fontFamily: FONTS.mono,
-                    fontSize: 18,
+                    fontSize: 15,
                     fontWeight: 700,
                     color: COLORS.paperMuted,
-                    letterSpacing: "0.08em",
-                    marginBottom: 14,
+                    marginBottom: 10,
                   }}
                 >
-                  IN-SCOPE PASS RATE SHIFT · 同批回答给分率
+                  <span>CASE A · AI INFRA (A100 QWEN3-8B)</span>
+                  <span style={{ color: COLORS.cobalt }}>128 SIGNED ROWS</span>
                 </div>
-
                 <div
                   style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    gap: 20,
+                    fontSize: 34,
+                    fontWeight: 800,
+                    color: COLORS.paperInk,
+                    marginBottom: 10,
                   }}
                 >
-                  <div>
-                    <div style={{ fontSize: 19, color: COLORS.paperSub, fontWeight: 600 }}>
-                      字符串初筛
-                    </div>
-                    <div
-                      style={{
-                        fontFamily: FONTS.mono,
-                        fontSize: 58,
-                        fontWeight: 800,
-                        color: COLORS.paperMuted,
-                        fontVariantNumeric: "tabular-nums",
-                        lineHeight: 1.05,
-                      }}
-                    >
-                      77.28%
-                    </div>
-                    <div
-                      style={{
-                        fontFamily: FONTS.mono,
-                        fontSize: 19,
-                        color: COLORS.paperMuted,
-                        marginTop: 4,
-                      }}
-                    >
-                      4,412 / 5,709
-                    </div>
-                  </div>
-
-                  <div
-                    style={{
-                      fontFamily: FONTS.mono,
-                      fontSize: 36,
-                      fontWeight: 700,
-                      color: COLORS.emerald,
-                    }}
-                  >
-                    →
-                  </div>
-
-                  <div>
-                    <div style={{ fontSize: 19, color: COLORS.emerald, fontWeight: 700 }}>
-                      精确数值复核
-                    </div>
-                    <div
-                      style={{
-                        fontFamily: FONTS.mono,
-                        fontSize: 66,
-                        fontWeight: 800,
-                        color: COLORS.forestBrand,
-                        fontVariantNumeric: "tabular-nums",
-                        lineHeight: 1.05,
-                      }}
-                    >
-                      {animatedPct}%
-                    </div>
-                    <div
-                      style={{
-                        fontFamily: FONTS.mono,
-                        fontSize: 19,
-                        color: COLORS.emerald,
-                        fontWeight: 700,
-                        marginTop: 4,
-                      }}
-                    >
-                      4,496 / 5,709（+1.47 pp）
-                    </div>
-                  </div>
+                  先开口，还是按时交付？
                 </div>
-
-                {/* Precision Bar */}
-                <div style={{ marginTop: 18 }}>
-                  <div
-                    style={{
-                      position: "relative",
-                      height: 18,
-                      background: COLORS.paperLine,
-                      borderRadius: 6,
-                      overflow: "hidden",
-                    }}
-                  >
-                    <div
-                      style={{
-                        position: "absolute",
-                        left: 0,
-                        top: 0,
-                        bottom: 0,
-                        width: "77.28%",
-                        background: "#9eb8ab",
-                      }}
-                    />
-                    <div
-                      style={{
-                        position: "absolute",
-                        left: "77.28%",
-                        top: 0,
-                        bottom: 0,
-                        width: `${1.47 * 4.5 * pGauge}%`,
-                        background: COLORS.emerald,
-                      }}
-                    />
-                  </div>
+                <div style={{ fontSize: 20, color: COLORS.paperSub, lineHeight: 1.5 }}>
+                  同一批 {INFRA_CASE.pairedInputs} 输入、32-token 哈希 100% 一致；合同要求在{" "}
+                  <b style={{ fontFamily: FONTS.mono, color: COLORS.paperInk }}>
+                    {INFRA_CASE.deadlineSec}
+                  </b>{" "}
+                  内交付完整 32 token（4× 中位数）。
                 </div>
               </div>
-            </Reveal>
 
-            {/* 84-Diff Breakdown */}
-            <div style={{ paddingTop: 22 }}>
+              <table
+                style={{
+                  width: "100%",
+                  borderCollapse: "collapse",
+                  margin: "18px 0",
+                  fontSize: 20,
+                }}
+              >
+                <thead>
+                  <tr
+                    style={{
+                      borderBottom: `2px solid ${COLORS.paperInk}`,
+                      fontFamily: FONTS.mono,
+                      fontSize: 15,
+                      color: COLORS.paperMuted,
+                      textAlign: "left",
+                    }}
+                  >
+                    <th style={{ padding: "10px 0" }}>评分口径</th>
+                    <th style={{ padding: "10px 8px", textAlign: "right" }}>轮转调度</th>
+                    <th style={{ padding: "10px 8px", textAlign: "right" }}>串行调度</th>
+                    <th style={{ padding: "10px 0", textAlign: "right" }}>判胜</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style={{ borderBottom: `1px solid ${COLORS.paperBorder}` }}>
+                    <td style={{ padding: "16px 0", fontWeight: 700 }}>v1 · 只看首 Token</td>
+                    <td style={{ padding: "16px 8px", textAlign: "right", fontFamily: FONTS.mono, fontWeight: 700 }}>
+                      64 / 64
+                    </td>
+                    <td style={{ padding: "16px 8px", textAlign: "right", fontFamily: FONTS.mono }}>
+                      32 / 64
+                    </td>
+                    <td style={{ padding: "16px 0", textAlign: "right", fontWeight: 800, color: COLORS.fail }}>
+                      轮转胜
+                    </td>
+                  </tr>
+                  <tr style={{ borderBottom: `1px solid ${COLORS.paperBorder}`, background: COLORS.passSoft }}>
+                    <td style={{ padding: "16px 0", fontWeight: 800, color: COLORS.pass }}>
+                      v2 · 交满 32 Token
+                    </td>
+                    <td style={{ padding: "16px 8px", textAlign: "right", fontFamily: FONTS.mono, color: COLORS.fail, fontWeight: 700 }}>
+                      0 / 64
+                    </td>
+                    <td style={{ padding: "16px 8px", textAlign: "right", fontFamily: FONTS.mono, color: COLORS.pass, fontWeight: 800 }}>
+                      31 / 64
+                    </td>
+                    <td style={{ padding: "16px 0", textAlign: "right", fontWeight: 800, color: COLORS.pass }}>
+                      串行胜
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
               <div
                 style={{
+                  borderTop: `1px solid ${COLORS.paperBorder}`,
+                  paddingTop: 14,
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "baseline",
-                  marginBottom: 14,
                 }}
               >
-                <span
-                  style={{
-                    fontFamily: FONTS.mono,
-                    fontSize: 18,
-                    fontWeight: 700,
-                    color: COLORS.paperMuted,
-                    letterSpacing: "0.08em",
-                  }}
-                >
-                  84 条差异的三类写法（同属 1 个数值等价根因）
+                <span style={{ fontSize: 19, color: COLORS.paperSub }}>
+                  共 <b style={{ color: COLORS.paperInk }}>65 条改判</b>，归并 1 个根因（{INFRA_CASE.netuid}）
                 </span>
-                <span
-                  style={{
-                    fontFamily: FONTS.mono,
-                    fontSize: 18,
-                    fontWeight: 700,
-                    color: COLORS.paperInk,
-                  }}
-                >
-                  50 + 23 + 11 = 84
+                <span style={{ fontFamily: FONTS.mono, fontSize: 28, fontWeight: 800, color: COLORS.fail }}>
+                  {INFRA_CASE.reversedGroups} 组反转
                 </span>
-              </div>
-
-              {/* Segmented Stacked Bar */}
-              <div
-                style={{
-                  display: "flex",
-                  height: 28,
-                  borderRadius: 7,
-                  overflow: "hidden",
-                  gap: 3,
-                  marginBottom: 20,
-                }}
-              >
-                {VSR_ARCHIVE.forms.map((f, idx) => (
-                  <div
-                    key={f.key}
-                    style={{
-                      width: `${(f.count / 84) * 100 * pSeg}%`,
-                      background: segColors[idx],
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      color: COLORS.white,
-                      fontFamily: FONTS.mono,
-                      fontSize: 16,
-                      fontWeight: 700,
-                    }}
-                  >
-                    {pSeg > 0.65 ? `${f.count}` : ""}
-                  </div>
-                ))}
-              </div>
-
-              {/* Crisp Hairline Rows */}
-              <div style={{ display: "flex", flexDirection: "column" }}>
-                {VSR_ARCHIVE.forms.map((f, idx) => (
-                  <div
-                    key={f.key}
-                    style={{
-                      display: "grid",
-                      gridTemplateColumns: "90px 210px 1fr",
-                      alignItems: "center",
-                      padding: "15px 0",
-                      borderTop: `1px solid ${COLORS.paperBorder}`,
-                      opacity: easeOutCubic(frame, 34 + idx * 5, 50 + idx * 5),
-                    }}
-                  >
-                    <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                      <span
-                        style={{
-                          width: 12,
-                          height: 12,
-                          borderRadius: 3,
-                          background: segColors[idx],
-                          flexShrink: 0,
-                        }}
-                      />
-                      <span
-                        style={{
-                          fontFamily: FONTS.mono,
-                          fontSize: 32,
-                          fontWeight: 800,
-                          color: COLORS.paperInk,
-                          fontVariantNumeric: "tabular-nums",
-                        }}
-                      >
-                        {f.count}
-                      </span>
-                    </div>
-                    <div style={{ fontSize: 22, fontWeight: 700, color: COLORS.paperInk }}>
-                      {f.label}
-                    </div>
-                    <div
-                      style={{
-                        textAlign: "right",
-                        fontFamily: FONTS.mono,
-                        fontSize: 19,
-                        color: COLORS.paperSub,
-                      }}
-                    >
-                      <span style={{ color: COLORS.paperInk, fontWeight: 700 }}>
-                        {f.exampleLeft}
-                      </span>{" "}
-                      ≠{" "}
-                      <span style={{ color: COLORS.emerald, fontWeight: 700 }}>
-                        {f.exampleRight}
-                      </span>
-                    </div>
-                  </div>
-                ))}
               </div>
             </div>
-          </div>
+          </Reveal>
+
+          {/* Right: Case B — MATH-500 */}
+          <Reveal progress={pRight} offsetY={16}>
+            <div
+              style={{
+                height: "100%",
+                background: COLORS.paperCard,
+                border: `1px solid ${COLORS.paperBorderStrong}`,
+                borderTop: `3px solid ${COLORS.paperInk}`,
+                borderRadius: 3,
+                padding: "28px 32px",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+              }}
+            >
+              <div>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    fontFamily: FONTS.mono,
+                    fontSize: 15,
+                    fontWeight: 700,
+                    color: COLORS.paperMuted,
+                    marginBottom: 10,
+                  }}
+                >
+                  <span>CASE B · MATH-500 (QWEN2.5-7B)</span>
+                  <span style={{ color: COLORS.cobalt }}>5,709 IN-SCOPE ROWS</span>
+                </div>
+                <div
+                  style={{
+                    fontSize: 34,
+                    fontWeight: 800,
+                    color: COLORS.paperInk,
+                    marginBottom: 10,
+                  }}
+                >
+                  一字之差，16 次答对全判零分
+                </div>
+                <div style={{ fontSize: 20, color: COLORS.paperSub, lineHeight: 1.5 }}>
+                  题 M266「1–100 选 3 的倍数概率」：模型 16 次全答 33/100，仅因参考答案多一个排版字母{" "}
+                  <b style={{ fontFamily: FONTS.mono, color: COLORS.fail }}>d</b> 被判 0/16。
+                </div>
+              </div>
+
+              {/* Clean Diff Strip */}
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "1fr 1fr",
+                  gap: 16,
+                  margin: "16px 0",
+                }}
+              >
+                <div
+                  style={{
+                    background: COLORS.paperBg,
+                    border: `1px solid ${COLORS.paperBorder}`,
+                    borderRadius: 3,
+                    padding: "16px 18px",
+                  }}
+                >
+                  <div style={{ fontFamily: FONTS.mono, fontSize: 14, color: COLORS.paperMuted, marginBottom: 6 }}>
+                    MODEL · 16/16 IDENTICAL
+                  </div>
+                  <div style={{ fontFamily: FONTS.mono, fontSize: 28, fontWeight: 800, color: COLORS.paperInk }}>
+                    \frac{"{33}{100}"}
+                  </div>
+                </div>
+                <div
+                  style={{
+                    background: COLORS.failSoft,
+                    border: `1px solid ${COLORS.fail}`,
+                    borderRadius: 3,
+                    padding: "16px 18px",
+                  }}
+                >
+                  <div style={{ fontFamily: FONTS.mono, fontSize: 14, color: COLORS.fail, fontWeight: 700, marginBottom: 6 }}>
+                    GOLD · 字符串初筛 0/16 → 复核 16/16
+                  </div>
+                  <div style={{ fontFamily: FONTS.mono, fontSize: 28, fontWeight: 800, color: COLORS.paperInk }}>
+                    \<span style={{ background: COLORS.fail, color: COLORS.paperCard, padding: "0 4px" }}>d</span>frac{"{33}{100}"}
+                  </div>
+                </div>
+              </div>
+
+              {/* Funnel Metrics */}
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "1fr 1fr",
+                  gap: 16,
+                  borderTop: `1px solid ${COLORS.paperBorder}`,
+                  paddingTop: 14,
+                }}
+              >
+                <div>
+                  <div style={{ fontFamily: FONTS.mono, fontSize: 14, color: COLORS.paperMuted }}>
+                    5,709 条可复核给分率
+                  </div>
+                  <div style={{ fontFamily: FONTS.mono, fontSize: 30, fontWeight: 800, color: COLORS.pass }}>
+                    {VSR_CASE.lexicalPct} → {VSR_CASE.exactPct}
+                  </div>
+                </div>
+                <div style={{ textAlign: "right" }}>
+                  <div style={{ fontFamily: FONTS.mono, fontSize: 14, color: COLORS.paperMuted }}>
+                    改判明细（9 题 · 1 根因）
+                  </div>
+                  <div style={{ fontSize: 19, fontWeight: 700, color: COLORS.paperInk, marginTop: 6 }}>
+                    84 条（{VSR_CASE.forms}）
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </div>
     </SlideFrame>

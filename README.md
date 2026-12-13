@@ -1,31 +1,47 @@
 # Benchmark Bounty
 
-**Benchmark 社区认证与激励子网** · Bittensor Track 1 · Build a Subnet · 数据与模型评估 · **EthanXIA**
+**Trusted Evaluation for Everyone.** · **Who benchmarks the benchmarks?**
 
-**Who benchmarks the benchmarks?** A community certification and incentive subnet for AI benchmarks. A publisher funds an audit. Miners submit evidence. A validator replays the decisions, pays each confirmed cause once and issues a revocable certificate for the repaired version.
+Anyone can build a benchmark. Anyone can challenge a benchmark. Anyone can prove their AI's capabilities. Anyone can find the right AI for their needs.
 
-[Watch the 48-second film](https://github.com/XiaYiHann/BenchmarkBounty/raw/refs/heads/main/promo/Benchmark-Bounty.mp4) · [Film source](promo/README.md) · [7-slide deck](pitch/Benchmark-Bounty-Track1.pdf) · [中文讲稿](pitch/README.md) · [中文提案](PROPOSAL.md) · [Audit evidence](evidence/vsr/README.md) · [84 changed decisions](evidence/vsr/differences.csv) · [Example receipt](evidence/vsr/receipt.json) · [Provenance](NOTICE.md)
+**Bittensor Track 1 · Build a Subnet · 数据与模型评估** · **EthanXIA**
 
-## One letter, sixteen decisions
+[Watch the 60-second demo film](https://github.com/XiaYiHann/BenchmarkBounty/raw/refs/heads/main/promo/Benchmark-Bounty.mp4) · [Film source](promo/README.md) · [7-slide deck](pitch/Benchmark-Bounty-Track1.pdf) · [中文讲稿](pitch/README.md) · [中文提案](PROPOSAL.md) · [AI Infra evidence](evidence/infra/README.md) · [MATH-500 evidence](evidence/vsr/README.md) · [Provenance](NOTICE.md)
 
-An integer is drawn uniformly from 1 to 100. What is the probability it is divisible by three?
+## Positioning in the Bittensor ecosystem
 
-| Recorded answer | Reference | VSR string match | Local exact value |
-|---|---|---:|---:|
-| `\frac{33}{100}` | `\dfrac{33}{100}` | 0 / 16 | 16 / 16 |
+Lium (`SN51`) commoditized **Compute**. Chutes (`SN64`) commoditized **Inference**. Affine (`SN120`) commoditized **Model Improvement**. **Benchmark Bounty commoditizes Benchmark Integrity** — sitting at the **Evaluation Integrity** layer of the AI stack so other subnets, AI developers, and buyers can rely on verifiable, revocable benchmark standards.
 
-These are sixteen archived Qwen2.5-7B-Instruct responses to one MATH-500 question. The [VSR archive](https://huggingface.co/datasets/YYYYYYibo/VSR-MATH500-Qwen2.5-7B-Rollouts) explicitly describes its text-match result as preliminary. Our audit asks what changes when the buyer accepts equivalent rational values. It evaluates final numbers only. It makes no claim about intentional model behavior, official rankings or the quality of a reasoning trace.
+- **Inherited pillars**: Open marketplace commercialization (**Lium / Chutes**), cumulative verifiable improvement (`Benchmark v1 → Challenge → Verify → Fix → Benchmark v2`, **Affine**), and rule-bound proof of capability (**Vanta**).
+- **Economic value framework**: $\text{Economic Value} \propto D\text{ (Demand)} \times I\text{ (Integrity)} \times U\text{ (Utility)}$ (analytical framework, not an implemented emission formula). Today's MVP validates **Integrity** end-to-end; real demand, willingness to pay, and field **Utility** remain explicit next-stage pilot goals.
 
-| Evidence | Available | In scope | Text match | Exact match | Changed |
-|---|---:|---:|---:|---:|---:|
-| Qwen2.5 · public archive | 8,000 | 5,709 | 4,412 | 4,496 | 84 on 9 questions |
-| Qwen3-8B · newly generated | 256 | 176 | 149 | 165 | 16 on 16 questions |
+## Verified cross-domain audits & local Subtensor Yuma readbacks
 
-The first row covers 367 questions and one payable cause. The second uses a separate, fraction-enriched MATH sample with no exact question overlap after removing whitespace. 77 generations reached the token cap and three final answers were outside the supported syntax. We exclude these 80 cases. The rows use different samples and are unsuitable for comparing model performance.
+All three task adapters run across **1 validator + 4 independent OS HTTP miner processes** (Bittensor v11 SR25519 bidirectional signed HTTP + challenge-layer commit-reveal + $O(k)$ spot-check recomputation) and settle weights & BLAKE2b commitments on isolated local Subtensor devnets (Bittensor 11.3.11, zero real TAO).
 
-## Run locally
+| Task & verified artifact | Audit scope & key finding | Local devnet blocks | Normalized miner split |
+|---|---|---|---|
+| **AI Infra** (`inference-deadline`) · [evidence/infra/localnet.json](evidence/infra/localnet.json) | Same A100 + Qwen3-8B + 64 identical 32-token pairs (128 signed rows); TTFT-only v1 (`64 vs 32`) flips under full 32-token deadline v2 (`0 vs 31`, **8/8 groups reversed**, 65 diffs, 1 tied cause) | Archive Devnet B · `NetUID 4` · `#4202` weights · `#4210` commit · `#4243` Yuma | `35% / 35% / 15% / 15%` |
+| **Mathematics** (`vsr-math500`) · [evidence/subnet/localnet.json](evidence/subnet/localnet.json) | Public VSR Qwen2.5-7B archive (`5,709` in-scope / `8,000` rows, `367` questions); `M266` `\frac` vs `\dfrac` flips `0/16 → 16/16`; `84` diffs across `9` questions (`77.28% → 78.75%`), 1 cause | Devnet A · `NetUID 6` (plus Archive B `NetUID 2`) · `#4670` weights · `#4704` Yuma | `70% / 0% / 15% / 15%` |
+| **Retrieval** (`retrieval-at-2`) · [evidence/subnet/archive/retrieval.json](evidence/subnet/archive/retrieval.json) | Synthetic 8-row Top-2 distinct-hit adapter (`4→0` diffs across **2 distinct root causes**: duplicate hit & off-cutoff) | Archive Devnet B · `NetUID 3` · `#710` weights · `#718` commit · `#752` Yuma | `35% / 35% / 15% / 15%` |
 
-Python 3.12 and [uv](https://docs.astral.sh/uv/) are sufficient. The first run installs dependencies. Subsequent replays work offline. No wallet, GPU, network registration or model API is needed.
+Plus an independent **A100 Qwen3-8B holdout** ([answers.json](evidence/vsr/answers.json), [holdout.json](evidence/vsr/holdout.json)) on 256 deduplicated fraction-enriched MATH questions (`176` in-scope after excluding 77 length-cap and 3 unsupported-syntax rows): string `149` → unified LaTeX `163` (+14) → exact rational `165` (+2), `+16` changed decisions with 0 auditor disagreements.
+
+### One-command offline verification
+
+```sh
+.venv/bin/python -m subnet --verify evidence/infra/localnet.json
+.venv/bin/python -m subnet --verify evidence/subnet/localnet.json
+.venv/bin/python -m subnet --verify evidence/subnet/archive/math.json
+.venv/bin/python -m subnet --verify evidence/subnet/archive/retrieval.json
+.venv/bin/python -m subnet.api --check
+.venv/bin/python -m subnet.discovery --need infra
+.venv/bin/python -m subnet.discovery --need infra --field-evidence
+```
+
+## Run the interactive Benchmark Marketplace & Bounty Board
+
+Python 3.12 and [uv](https://docs.astral.sh/uv/) are sufficient. No wallet, GPU, external API, or mainnet registration is required.
 
 ```sh
 git clone https://github.com/XiaYiHann/BenchmarkBounty.git
@@ -33,40 +49,29 @@ cd BenchmarkBounty
 ./start.sh
 ```
 
-Open [the local workbench](http://127.0.0.1:8519). The interface is in Chinese. To use pip instead, create a Python 3.12 virtual environment, install `requirements.txt` and run `python -m streamlit run app.py` from the project root.
+Open [http://127.0.0.1:8519](http://127.0.0.1:8519) (Chinese UI, Chutes-inspired archival paper aesthetic):
+1. **评测广场（Benchmark Directory）**：按领域分类浏览（AI Infra / 数学 / 检索 / 代码 / 机器人 / 科研），查看 v1 vs v2 翻转对比与 Integrity/Utility 边界。
+2. **悬赏任务（Claimable Bounty Board）**：认领开放的找错悬赏（70 积分）或独立复核任务（15 积分），完成三步举证、复算与结算，或发布新悬赏。
+3. **验证与证据（Verification & On-Chain Proofs）**：实时派生 4 个独立 OS 矿工进程、查看三任务开发链 Yuma 读回、运行双矿工策略对战，或检索 128 行 AI Infra / 5,709 行 MATH-500 原始记录。
 
-1. **一键复跑完整订单** replays the archive, three signed challenges, two audit rounds and five transfers. Inspect the CSV, JSON and certificate.
-2. **现场对战** lets two local miners pick three records each from 1,297 text negatives using different strategies. Choose a seed to change the shared candidate order and the first mover. The same settlement rules apply.
-3. **锁定预算并发布** opens the manual workflow. Submit the three preselected records, verify, audit twice and settle. Publish the local repair and repeat both audits. Refreshing an order resumes it. Revocation preserves the payment history.
-4. **MiniMath** is a separate synthetic example where the model ranking flips. The public archive contains one model, so its audit concerns scores only.
-
-![A completed local audit with a corrected score, the version certificate and a zero-balance reward ledger](docs/audit-receipt.png)
-
-## Reproduce without a browser
-
-Run in the project root after installation. Use a new filename for each receipt.
+## Reproduce tests & archives without a browser
 
 ```sh
 mkdir -p .scratch
+.venv/bin/python -m subnet --task inference-deadline --out .scratch/infra-http.json
+.venv/bin/python -m subnet --task retrieval-at-2 --out .scratch/retrieval-http.json
 .venv/bin/python vsr_trial.py --receipt .scratch/order.json
 .venv/bin/python verify_receipt.py .scratch/order.json
-.venv/bin/python competition.py --nova random --atlas round_robin --seed 0
-.venv/bin/python worked_examples.py
 .venv/bin/python -m experiment.evaluate --archive --check evidence/vsr/archive.json
 .venv/bin/python -m experiment.evaluate --projection evidence/vsr/answers.json --check evidence/vsr/holdout.json
-uv pip install --python .venv/bin/python -r requirements-dev.txt
 .venv/bin/python -m pytest -q
 ```
 
-The shipped [manual receipt](evidence/vsr/receipt.json), [miner race](evidence/vsr/race.json) and [second-machine replay](evidence/vsr/replication-receipt.json) are independently checkable with `verify_receipt.py`. It verifies the two-version demonstration format, recomputes decisions, checks the signed submissions and reconstructs transfers. An old exported copy cannot report later revocations.
+## Explicit engineering boundaries
 
-## Mechanism and limits
-
-A 100-point budget funds 70 for the first valid cause and 7.5 per complete auditor per version. Two auditors checking both versions receive 15 each, regardless of whether a problem is found. Duplicates and invalid objections receive zero. Unused points return to the publisher. See [settlement logic](rewards.py) and [transaction rules](service.py).
-
-Bittensor SDK signing and local signature checks are real. Identities are temporary and simulated in one process. The SQLite ledger uses integer hundredths of a point. It sends no tokens, submits no chain weights and operates no live subnet. Only the two built-in datasets are accepted. This is a single-user demo intended for localhost.
-
-The [equal-submission comparison](evidence/vsr/README.md) tests strategies for selecting evidence. It does not establish a benefit from decentralization. See [external studies](evidence/README.md) for the five separate background cases.
+- **Strict ledger separation**: Buyer simulated escrow credits (100 points, integer hundredths) and local devnet Yuma emissions are accounted separately (single validator takes ~50% of devnet emission; miners split their side according to normalized contribution weights).
+- **Local devnet only**: Isolated single-authority loopback Subtensor node (`127.0.0.1`), no Finney/testnet/mainnet deployment, no real TAO. Commit-reveal runs in the challenge evidence layer (`CommitRevealWeightsEnabled: false` on devnet); miner ports bootstrap over local pipes because `serving.rs` blocks `127.0.0.1` axon addresses.
+- **Scope honesty**: Audits validate reproducible scoring contracts (**Integrity**), not intentional model cheating or downstream business **Utility**. Local OS process separation does not establish real-world Sybil resistance. See [external studies](evidence/README.md) for the five published background cases.
 
 ## License
 

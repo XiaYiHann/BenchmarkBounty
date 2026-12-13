@@ -1,434 +1,215 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
-import {
-  COLORS,
-  FONTS,
-  Reveal,
-  SlideFrame,
-  easeOutCubic,
-  springProgress,
-} from "../theme";
-import { ARENA_EXPERIMENT, DEMO_URL } from "../data";
+import { COLORS, FONTS, Reveal, SlideFrame, springProgress } from "../theme";
+import { ARENA_ROWS, DEMO_URL, HOLDOUT_RESULT } from "../data";
 
-export const SLIDE_05_DURATION = 74;
+export const SLIDE_05_DURATION = 68;
+
+const GATES = [
+  { metric: "100%", label: "约定范围全量覆盖" },
+  { metric: "2 / 2", label: "两名独立审计一致" },
+  { metric: "0", label: "严重未解决根因" },
+  { metric: "可撤销", label: "绑定当版快照与规则" },
+] as const;
 
 export const Slide05Arena: React.FC = () => {
   const frame = useCurrentFrame();
-
   const pTitle = springProgress(frame, 1);
-  const pBars = easeOutCubic(frame, 10, 44);
-  const pRight = springProgress(frame, 20);
-  const pCaveat = springProgress(frame, 36);
-
-  const maxQ = 6.5;
-  const baselineX = (5.905 / maxQ) * 100;
+  const pGates = springProgress(frame, 8);
+  const pCols = springProgress(frame, 16);
+  const d = HOLDOUT_RESULT;
 
   return (
     <SlideFrame
       dark
-      sectionCode="05 / STRATEGY ARENA & BENCHMARK"
-      sectionLabel="1,000 PERMUTATIONS · K=12 CANDIDATES · LIVE 2-MINER BATTLE"
-      rightLabel="competition.py · archive.json"
-      footerLeft="本对照仅比较固定提交名额下的候选筛选，不能证明去中心化优于全量核对。"
-      footerRight="按 D 现场对战 · 127.0.0.1:8519"
+      sectionCode="05 / CERTIFICATION & GENERALIZATION"
+      sectionLabel="QUANTITATIVE GATES · QWEN3-8B HOLDOUT · 1,000-PERMUTATION ARENA"
+      rightLabel={`LIVE DEMO · ${DEMO_URL}`}
+      footerLeft="Qwen3-8B 定向分数集不作跨模型排名；K=12 策略对照各策略本地筛选成本不同，不能证明去中心化优于全扫。"
+      footerRight="按 D 打开本机工作台 · 127.0.0.1:8519"
     >
-      <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
-        {/* Header */}
-        <Reveal progress={pTitle} offsetY={20}>
-          <div style={{ marginBottom: 30 }}>
-            <h2
-              style={{
-                margin: 0,
-                fontSize: 50,
-                fontWeight: 800,
-                letterSpacing: "-0.035em",
-                lineHeight: 1.14,
-                color: COLORS.white,
-              }}
-            >
-              同样提交 12 条，
-              <span style={{ color: COLORS.lime }}>轮转覆盖更多题</span>，
-              排版命中更多条
-            </h2>
-          </div>
-        </Reveal>
-
-        {/* Main 2-Column Split */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1.24fr 0.76fr",
-            gap: 56,
-            flex: 1,
-            alignItems: "stretch",
-          }}
-        >
-          {/* Left: Precision Benchmark Chart */}
-          <div
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          height: "100%",
+        }}
+      >
+        <Reveal progress={pTitle} offsetY={14}>
+          <h2
             style={{
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-              borderRight: `1px solid ${COLORS.forestBorder}`,
-              paddingRight: 48,
+              margin: 0,
+              fontSize: 50,
+              fontWeight: 800,
+              letterSpacing: "-0.035em",
+              lineHeight: 1.12,
+              color: COLORS.darkInk,
             }}
           >
-            <div>
+            量化发证门禁、独立新题复现与{" "}
+            <span style={{ color: COLORS.cobaltLight }}>策略竞争对照</span>
+          </h2>
+        </Reveal>
+
+        {/* 4 Quantitative Certification Gates */}
+        <Reveal progress={pGates} offsetY={12}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 18 }}>
+            {GATES.map((g) => (
               <div
+                key={g.label}
                 style={{
+                  background: COLORS.darkSurface,
+                  border: `1px solid ${COLORS.darkBorderStrong}`,
+                  borderRadius: 3,
+                  padding: "16px 20px",
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "baseline",
-                  marginBottom: 22,
                 }}
               >
-                <span
-                  style={{
-                    fontFamily: FONTS.mono,
-                    fontSize: 17,
-                    fontWeight: 700,
-                    color: COLORS.lime,
-                    letterSpacing: "0.06em",
-                  }}
-                >
-                  POOL = 1,297 FAILED · BUDGET = 12
+                <span style={{ fontFamily: FONTS.mono, fontSize: 32, fontWeight: 800, color: COLORS.passLight }}>
+                  {g.metric}
                 </span>
-                <span
-                  style={{
-                    fontFamily: FONTS.mono,
-                    fontSize: 16,
-                    color: COLORS.forestMuted,
-                  }}
-                >
-                  1,000 种排列均值（共 9 题存在差异）
+                <span style={{ fontSize: 18, fontWeight: 700, color: COLORS.darkInk }}>
+                  {g.label}
                 </span>
               </div>
+            ))}
+          </div>
+        </Reveal>
 
-              {/* Column Headers */}
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "235px 1fr 120px 108px",
-                  gap: 18,
-                  paddingBottom: 12,
-                  borderBottom: `1px solid ${COLORS.forestBorder}`,
-                  fontFamily: FONTS.mono,
-                  fontSize: 16,
-                  color: COLORS.forestMuted,
-                }}
-              >
-                <span>策略</span>
-                <span>平均覆盖题数（/ 9 题）</span>
-                <span style={{ textAlign: "right" }}>确认条数</span>
-                <span style={{ textAlign: "right" }}>覆盖写法</span>
-              </div>
-
-              {/* Strategy Rows */}
-              <div style={{ position: "relative" }}>
-                {ARENA_EXPERIMENT.strategies.map((st, idx) => {
-                  const rowDelay = easeOutCubic(frame, 10 + idx * 6, 42 + idx * 6);
-                  const barPct = (st.questions / maxQ) * 100 * rowDelay;
-
-                  return (
-                    <div
-                      key={st.id}
-                      style={{
-                        display: "grid",
-                        gridTemplateColumns: "235px 1fr 120px 108px",
-                        gap: 18,
-                        alignItems: "center",
-                        padding: "22px 0",
-                        borderBottom: "1px solid rgba(35, 92, 75, 0.6)",
-                        borderTop: st.isBaseline
-                          ? `1.5px dashed ${COLORS.forestMuted}`
-                          : "none",
-                        marginTop: st.isBaseline ? 8 : 0,
-                      }}
-                    >
-                      {/* Label */}
-                      <div>
-                        <div
-                          style={{
-                            fontSize: 25,
-                            fontWeight: 800,
-                            color: st.highlight
-                              ? COLORS.limeBright
-                              : st.isBaseline
-                              ? COLORS.forestSub
-                              : COLORS.white,
-                          }}
-                        >
-                          {st.name}
-                        </div>
-                        <div
-                          style={{
-                            fontFamily: FONTS.mono,
-                            fontSize: 16,
-                            color: st.isBaseline
-                              ? COLORS.amberBorder
-                              : COLORS.forestMuted,
-                            marginTop: 4,
-                          }}
-                        >
-                          {st.tag}
-                        </div>
-                      </div>
-
-                      {/* Animated Bar + Question Value */}
-                      <div style={{ position: "relative" }}>
-                        <div
-                          style={{
-                            position: "relative",
-                            height: 36,
-                            background: COLORS.forestDark,
-                            borderRadius: 6,
-                            overflow: "hidden",
-                            border: st.isBaseline
-                              ? `1px dashed ${COLORS.forestMuted}`
-                              : `1px solid ${COLORS.forestBorder}`,
-                          }}
-                        >
-                          {!st.isBaseline && (
-                            <div
-                              style={{
-                                position: "absolute",
-                                left: `${baselineX}%`,
-                                top: 0,
-                                bottom: 0,
-                                width: 1.5,
-                                borderLeft: `1.5px dashed rgba(232, 196, 142, ${0.45 * pBars})`,
-                                zIndex: 2,
-                              }}
-                            />
-                          )}
-                          <div
-                            style={{
-                              width: `${barPct}%`,
-                              height: "100%",
-                              background: st.highlight
-                                ? COLORS.lime
-                                : st.isBaseline
-                                ? "rgba(127, 165, 150, 0.55)"
-                                : st.id === "latex_style"
-                                ? COLORS.emeraldMid
-                                : COLORS.terracotta,
-                              borderRadius: 4,
-                            }}
-                          />
-                        </div>
-                        <div
-                          style={{
-                            display: "flex",
-                            justifyContent: "space-between",
-                            marginTop: 7,
-                            fontFamily: FONTS.mono,
-                            fontSize: 19,
-                          }}
-                        >
-                          <span
-                            style={{
-                              fontWeight: 800,
-                              color: st.highlight
-                                ? COLORS.limeBright
-                                : COLORS.white,
-                              fontVariantNumeric: "tabular-nums",
-                            }}
-                          >
-                            {st.questionsDisplay} 题
-                          </span>
-                          {st.highlight && (
-                            <span style={{ color: COLORS.lime, fontSize: 16 }}>
-                              轮转 5.85 vs 仅排版 3.55
-                            </span>
-                          )}
-                          {st.id === "latex_style" && (
-                            <span style={{ color: COLORS.forestMuted, fontSize: 16 }}>
-                              12 条全命中，局限于 1 类写法
-                            </span>
-                          )}
-                          {st.isBaseline && (
-                            <span style={{ color: COLORS.amberBorder, fontSize: 16 }}>
-                              预先核对全部 1,297 条
-                            </span>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Confirmed Rows */}
-                      <div
-                        style={{
-                          textAlign: "right",
-                          fontFamily: FONTS.mono,
-                          fontSize: 28,
-                          fontWeight: 800,
-                          color: st.highlight
-                            ? COLORS.lime
-                            : st.id === "random"
-                            ? COLORS.terracottaGlow
-                            : COLORS.white,
-                          fontVariantNumeric: "tabular-nums",
-                        }}
-                      >
-                        {st.rows % 1 === 0 ? st.rows.toFixed(0) : st.rowsDisplay}
-                      </div>
-
-                      {/* Forms Covered */}
-                      <div
-                        style={{
-                          textAlign: "right",
-                          fontFamily: FONTS.mono,
-                          fontSize: 24,
-                          fontWeight: 700,
-                          color: st.highlight
-                            ? COLORS.limeBright
-                            : COLORS.forestSub,
-                        }}
-                      >
-                        {st.formsLabel}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
+        {/* 2-Column Proof: Left Holdout + Sensitivity | Right 1,000-Perm Strategy Table */}
+        <Reveal progress={pCols} offsetY={14}>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 40, alignItems: "stretch" }}>
+            {/* Left: Independent Holdout & Sensitivity */}
             <div
               style={{
-                fontSize: 18,
-                color: COLORS.forestMuted,
-                lineHeight: 1.5,
+                background: COLORS.darkSurface,
+                border: `1px solid ${COLORS.darkBorder}`,
+                borderTop: `2px solid ${COLORS.darkInk}`,
+                borderRadius: 3,
+                padding: "24px 28px",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+                gap: 18,
               }}
             >
-              轮转覆盖全部 3 类写法（平均 5.85 题、11.16 条），仅排版集中命中 12 条但只看 1 类写法（3.55 题）。
+              <div>
+                <div style={{ fontFamily: FONTS.mono, fontSize: 14, fontWeight: 700, color: COLORS.cobaltLight, marginBottom: 8 }}>
+                  INDEPENDENT HOLDOUT · QWEN3-8B ON A100（与 MATH-500 零重合）
+                </div>
+                <div style={{ fontSize: 24, fontWeight: 800, color: COLORS.darkInk, marginBottom: 14 }}>
+                  256 道新分数题 → {d.confirmed} 份可核对 → 仍漏{" "}
+                  <span style={{ color: COLORS.passLight }}>+{d.newlyAccepted}</span> 份
+                </div>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12 }}>
+                  <div style={{ border: `1px solid ${COLORS.darkBorder}`, padding: "12px 14px", borderRadius: 3 }}>
+                    <div style={{ fontSize: 15, color: COLORS.darkMuted }}>字符串匹配</div>
+                    <div style={{ fontFamily: FONTS.mono, fontSize: 34, fontWeight: 800, color: COLORS.darkInk }}>
+                      {d.lexical}
+                    </div>
+                  </div>
+                  <div style={{ border: `1px solid ${COLORS.darkBorder}`, padding: "12px 14px", borderRadius: 3 }}>
+                    <div style={{ fontSize: 15, color: COLORS.darkMuted }}>统一排版命令</div>
+                    <div style={{ fontFamily: FONTS.mono, fontSize: 34, fontWeight: 800, color: COLORS.cobaltLight }}>
+                      {d.styled} <span style={{ fontSize: 16 }}>+{d.latexStyleDelta}</span>
+                    </div>
+                  </div>
+                  <div style={{ border: `1px solid ${COLORS.passLight}`, padding: "12px 14px", borderRadius: 3 }}>
+                    <div style={{ fontSize: 15, color: COLORS.passLight }}>精确数值等价</div>
+                    <div style={{ fontFamily: FONTS.mono, fontSize: 34, fontWeight: 800, color: COLORS.passLight }}>
+                      {d.exact} <span style={{ fontSize: 16 }}>+{d.decimalFractionDelta}</span>
+                    </div>
+                  </div>
+                </div>
+                <div style={{ fontSize: 15.5, color: COLORS.darkMuted, marginTop: 10 }}>
+                  77 份达长度上限、3 份超语法排除；双路独立复核 0 分歧（answers.json / holdout.json）。
+                </div>
+              </div>
+
+              <div style={{ borderTop: `1px dashed ${COLORS.darkBorderStrong}`, paddingTop: 14 }}>
+                <div style={{ fontFamily: FONTS.mono, fontSize: 14, color: COLORS.darkMuted, marginBottom: 6 }}>
+                  AI INFRA SENSITIVITY · 时限敏感性验证（64 组配对计时）
+                </div>
+                <div style={{ fontSize: 18, color: COLORS.darkSub, lineHeight: 1.5 }}>
+                  3× (6.302s)、4× (8.403s)、5× (10.504s) 三档阈值均出现{" "}
+                  <b style={{ color: COLORS.failLight }}>8/8 组胜负反转</b>；
+                  最慢完成时刻上界（17.091s）对照回归 <b style={{ color: COLORS.passLight }}>0/8</b>。
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Strategy Comparison & Live Demo */}
+            <div
+              style={{
+                background: COLORS.darkSurface,
+                border: `1px solid ${COLORS.darkBorder}`,
+                borderTop: `2px solid ${COLORS.darkInk}`,
+                borderRadius: 3,
+                padding: "24px 28px",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+              }}
+            >
+              <div>
+                <div style={{ fontFamily: FONTS.mono, fontSize: 14, fontWeight: 700, color: COLORS.cobaltLight, marginBottom: 8 }}>
+                  STRATEGY ARENA · 1,000 PERMUTATIONS · K = 12（候选池 1,297）
+                </div>
+                <div style={{ fontSize: 24, fontWeight: 800, color: COLORS.darkInk, marginBottom: 14 }}>
+                  同样提交 12 条，轮转覆盖更广，排版命中更高
+                </div>
+
+                <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 18 }}>
+                  <thead>
+                    <tr style={{ borderBottom: `1.5px solid ${COLORS.darkInk}`, fontFamily: FONTS.mono, fontSize: 14, color: COLORS.darkMuted, textAlign: "left" }}>
+                      <th style={{ padding: "8px 0" }}>策略</th>
+                      <th style={{ padding: "8px 8px", textAlign: "right" }}>覆盖题数 / 9</th>
+                      <th style={{ padding: "8px 0", textAlign: "right" }}>平均确认条数</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {ARENA_ROWS.map((r) => (
+                      <tr key={r.name} style={{ borderBottom: `1px solid ${COLORS.darkBorder}` }}>
+                        <td style={{ padding: "12px 0" }}>
+                          <div style={{ fontWeight: 700, color: r.hi ? COLORS.passLight : COLORS.darkInk }}>
+                            {r.name}
+                          </div>
+                          <div style={{ fontSize: 14, color: COLORS.darkMuted }}>{r.tag}</div>
+                        </td>
+                        <td style={{ padding: "12px 8px", textAlign: "right", fontFamily: FONTS.mono, fontWeight: 800, color: r.hi ? COLORS.passLight : COLORS.darkInk }}>
+                          {r.q}
+                        </td>
+                        <td style={{ padding: "12px 0", textAlign: "right", fontFamily: FONTS.mono, color: COLORS.darkSub }}>
+                          {r.rows}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div
+                style={{
+                  borderTop: `1px solid ${COLORS.darkBorder}`,
+                  paddingTop: 12,
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  fontFamily: FONTS.mono,
+                  fontSize: 15,
+                }}
+              >
+                <span style={{ color: COLORS.cobaltLight, fontWeight: 700 }}>
+                  按 D 打开交互式评测广场与悬赏认领
+                </span>
+                <span style={{ color: COLORS.darkMuted }}>{DEMO_URL}</span>
+              </div>
             </div>
           </div>
-
-          {/* Right: Live 2-Miner Battle + Explicit Methodological Boundary */}
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-              gap: 24,
-            }}
-          >
-            {/* Live Battle Section */}
-            <Reveal progress={pRight} offsetY={22}>
-              <div
-                style={{
-                  background: COLORS.forestDark,
-                  border: `1.5px solid ${COLORS.forestBorder}`,
-                  borderRadius: 14,
-                  padding: "30px 32px",
-                }}
-              >
-                <div
-                  style={{
-                    fontFamily: FONTS.mono,
-                    fontSize: 16,
-                    fontWeight: 800,
-                    color: COLORS.lime,
-                    letterSpacing: "0.08em",
-                    marginBottom: 12,
-                  }}
-                >
-                  LIVE ARENA · 现场双矿工策略对战
-                </div>
-                <div
-                  style={{
-                    fontSize: 28,
-                    fontWeight: 800,
-                    color: COLORS.white,
-                    lineHeight: 1.28,
-                    marginBottom: 18,
-                  }}
-                >
-                  Nova vs Atlas：各挑 3 条，同账本结算
-                </div>
-                <div
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: 14,
-                    fontSize: 21,
-                    color: COLORS.forestSub,
-                    lineHeight: 1.48,
-                  }}
-                >
-                  <div>· 现场为两名模拟矿工任选策略与种子（0–999）</div>
-                  <div>
-                    · 从 1,297 条未通过记录中各选{" "}
-                    <b style={{ color: COLORS.lime }}>3 条</b> 轮流签名提交
-                  </div>
-                  <div>
-                    · 首个有效根因拿 <b style={{ color: COLORS.white }}>70</b>{" "}
-                    积分，同根因后续命中归零
-                  </div>
-                </div>
-                <div
-                  style={{
-                    marginTop: 22,
-                    paddingTop: 16,
-                    borderTop: `1px solid ${COLORS.forestBorder}`,
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    fontFamily: FONTS.mono,
-                    fontSize: 17,
-                  }}
-                >
-                  <span style={{ color: COLORS.lime }}>按 D 打开现场对战</span>
-                  <span style={{ color: COLORS.forestMuted }}>{DEMO_URL}</span>
-                </div>
-              </div>
-            </Reveal>
-
-            {/* Honest Scientific Boundary Callout */}
-            <Reveal progress={pCaveat} offsetY={22}>
-              <div
-                style={{
-                  borderLeft: `4px solid ${COLORS.amberBorder}`,
-                  background: "rgba(232, 196, 142, 0.08)",
-                  padding: "24px 26px",
-                  borderRadius: "0 12px 12px 0",
-                }}
-              >
-                <div
-                  style={{
-                    fontFamily: FONTS.mono,
-                    fontSize: 16,
-                    fontWeight: 800,
-                    color: COLORS.amberBorder,
-                    letterSpacing: "0.08em",
-                    marginBottom: 10,
-                  }}
-                >
-                  SCOPE BOUNDARY · 对照口径
-                </div>
-                <div
-                  style={{
-                    fontSize: 23,
-                    fontWeight: 800,
-                    color: COLORS.white,
-                    lineHeight: 1.38,
-                    marginBottom: 10,
-                  }}
-                >
-                  提交名额相同，本地筛选成本不同
-                </div>
-                <div
-                  style={{
-                    fontSize: 20,
-                    lineHeight: 1.52,
-                    color: COLORS.forestSub,
-                  }}
-                >
-                  集中式全扫（5.91 题、12 条）预先核对全部 1,297 条候选。本实验只衡量固定名额下的策略覆盖，不能证明去中心化优于全扫。完整认证仍须全量复核。
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </div>
+        </Reveal>
       </div>
     </SlideFrame>
   );

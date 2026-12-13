@@ -5,62 +5,54 @@ export const FPS = 30;
 export const WIDTH = 1920;
 export const HEIGHT = 1080;
 
-// Brand palette tokens (forest green, bright lime, warm alabaster paper)
+// Scheme A: Chutes SN64 Editorial Paper × Bittensor Official Monochrome
 export const COLORS = {
-  // Brand Forest Polarity
-  forestDeep: "#071c16",
-  forestDark: "#0c2921",
-  forestBrand: "#103a30",
-  forestCard: "#134236",
-  forestBorder: "#235c4b",
-  forestMuted: "#7fa596",
-  forestSub: "#c5dcd0",
+  // Editorial Paper Polarity (Default for Evidence / Mechanism / Market Slides)
+  paperBg: "#f3f0e8",
+  paperCard: "#faf9f5",
+  paperField: "#eae8df",
+  paperBorder: "#c9c7bf",
+  paperBorderStrong: "#9e9c93",
+  paperInk: "#0e1621",
+  paperSub: "#34414e",
+  paperMuted: "#57616b",
 
-  // Electric Lime Accent
-  lime: "#caff85",
-  limeBright: "#d2ff7e",
-  limeSoft: "#d2f797",
-  limeDark: "#7ca82b",
+  // Bittensor Official Monochrome Dark (Cover / Architecture / Arena / Finale)
+  darkBg: "#111111",
+  darkSurface: "#171717",
+  darkField: "#1e1e1e",
+  darkBorder: "#292929",
+  darkBorderStrong: "#404040",
+  darkInk: "#f2f2f2",
+  darkSub: "#b0b0b0",
+  darkMuted: "#7a7a7a",
 
-  // Warm Alabaster Paper Polarity
-  paperBg: "#f3f5ef",
-  paperCard: "#ffffff",
-  paperBorder: "#d5ddd2",
-  paperLine: "#e4e7df",
-  paperInk: "#0e2b22",
-  paperSub: "#4b6359",
-  paperMuted: "#6c8077",
-  paperTagBg: "#e2eddf",
-  paperTagInk: "#23553c",
-
-  // Semantic Audit Accents
-  emerald: "#106743",
-  emeraldMid: "#1f7a56",
-  emeraldSoft: "#e2f1db",
-  terracotta: "#d95626",
-  terracottaDeep: "#aa491f",
-  terracottaGlow: "#ff6b3d",
-  terracottaSoft: "#fbe8de",
-  amberSoft: "#fff0dc",
-  amberBorder: "#e8c48e",
-  white: "#f8fcf9",
+  // Restrained Mineral & Single Cobalt Accents (Zero Neon, Zero Glow)
+  inkAction: "#14212d",
+  inkActionFg: "#f2f1ee",
+  cobalt: "#204bda",
+  cobaltLight: "#6f92ff",
+  cobaltSoft: "#e4eafb",
+  pass: "#256144",
+  passLight: "#58b588",
+  passSoft: "#e0ebe0",
+  fail: "#9b362f",
+  failLight: "#e36d64",
+  failSoft: "#f8e8df",
+  copper: "#895024",
+  copperLight: "#d89c6a",
+  copperSoft: "#f3eadb",
 } as const;
 
 export const FONTS = {
-  sans: '"PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif',
-  mono: '"SF Mono", "Menlo", ui-monospace, SFMono-Regular, monospace',
+  sans: '"Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif',
+  mono: '"IBM Plex Mono", "JetBrains Mono", "SF Mono", "Menlo", ui-monospace, monospace',
 } as const;
 
 export const SPRING_CRISP = {
-  damping: 22,
-  stiffness: 220,
-  mass: 0.75,
-};
-
-export const SPRING_SMOOTH = {
   damping: 26,
-  stiffness: 160,
-  mass: 0.85,
+  stiffness: 240,
+  mass: 0.7,
 };
 
 export function clamp01(v: number): number {
@@ -98,10 +90,9 @@ export const BrandMark: React.FC<{
     style={{
       width: size,
       height: size,
-      borderRadius: Math.round(size * 0.22),
-      background: inverted ? COLORS.limeBright : COLORS.forestBrand,
-      color: inverted ? COLORS.forestDeep : COLORS.limeBright,
-      border: inverted ? "none" : "1.5px solid rgba(202, 255, 133, 0.3)",
+      borderRadius: Math.max(2, Math.round(size * 0.08)),
+      background: inverted ? COLORS.darkInk : COLORS.inkAction,
+      color: inverted ? COLORS.darkBg : COLORS.inkActionFg,
       display: "flex",
       alignItems: "center",
       justifyContent: "center",
@@ -125,7 +116,7 @@ export const SlideFrame: React.FC<{
   footerRight?: string;
   children: React.ReactNode;
 }> = ({
-  dark = true,
+  dark = false,
   sectionCode,
   sectionLabel,
   rightLabel,
@@ -133,16 +124,12 @@ export const SlideFrame: React.FC<{
   footerRight,
   children,
 }) => {
-  const bg = dark ? COLORS.forestDeep : COLORS.paperBg;
-  const fg = dark ? COLORS.white : COLORS.paperInk;
-  const gridLine = dark
-    ? "rgba(202, 255, 133, 0.042)"
-    : "rgba(16, 58, 48, 0.048)";
-  const borderCol = dark
-    ? "rgba(202, 255, 133, 0.16)"
-    : "rgba(16, 58, 48, 0.14)";
-  const mutedCol = dark ? COLORS.forestMuted : COLORS.paperMuted;
-  const accentCol = dark ? COLORS.lime : COLORS.emerald;
+  const bg = dark ? COLORS.darkBg : COLORS.paperBg;
+  const fg = dark ? COLORS.darkInk : COLORS.paperInk;
+  const borderCol = dark ? COLORS.darkBorder : COLORS.paperBorder;
+  const strongBorder = dark ? COLORS.darkBorderStrong : COLORS.paperInk;
+  const mutedCol = dark ? COLORS.darkMuted : COLORS.paperMuted;
+  const accentCol = dark ? COLORS.darkInk : COLORS.paperInk;
 
   return (
     <div
@@ -157,33 +144,11 @@ export const SlideFrame: React.FC<{
         boxSizing: "border-box",
       }}
     >
-      {/* Subtle architectural grid */}
+      {/* Top Swiss Hairline Header Rail — Zero Glow, Zero Grid Clutter */}
       <div
         style={{
           position: "absolute",
-          inset: 0,
-          backgroundImage: `linear-gradient(to right, ${gridLine} 1px, transparent 1px), linear-gradient(to bottom, ${gridLine} 1px, transparent 1px)`,
-          backgroundSize: "80px 80px",
-          pointerEvents: "none",
-        }}
-      />
-      {/* Directional ambient wash */}
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          background: dark
-            ? "radial-gradient(ellipse 68% 58% at 78% 18%, rgba(28, 102, 78, 0.28) 0%, rgba(7, 28, 22, 0) 70%)"
-            : "radial-gradient(ellipse 72% 55% at 85% 0%, rgba(210, 247, 151, 0.24) 0%, rgba(243, 245, 239, 0) 68%)",
-          pointerEvents: "none",
-        }}
-      />
-
-      {/* Top telemetry rail */}
-      <div
-        style={{
-          position: "absolute",
-          top: 38,
+          top: 36,
           left: 84,
           right: 84,
           height: 44,
@@ -191,7 +156,7 @@ export const SlideFrame: React.FC<{
           justifyContent: "space-between",
           alignItems: "center",
           gap: 24,
-          borderBottom: `1px solid ${borderCol}`,
+          borderBottom: `1.5px solid ${strongBorder}`,
           paddingBottom: 12,
           zIndex: 4,
         }}
@@ -204,11 +169,11 @@ export const SlideFrame: React.FC<{
             minWidth: 0,
           }}
         >
-          <BrandMark size={30} inverted={dark} />
+          <BrandMark size={28} inverted={dark} />
           <span
             style={{
               fontFamily: FONTS.mono,
-              fontSize: 19,
+              fontSize: 18,
               fontWeight: 800,
               color: accentCol,
               letterSpacing: "0.08em",
@@ -228,7 +193,7 @@ export const SlideFrame: React.FC<{
           <span
             style={{
               fontFamily: FONTS.mono,
-              fontSize: 18,
+              fontSize: 16,
               fontWeight: 600,
               color: mutedCol,
               letterSpacing: "0.07em",
@@ -244,7 +209,7 @@ export const SlideFrame: React.FC<{
         <div
           style={{
             fontFamily: FONTS.mono,
-            fontSize: 18,
+            fontSize: 16,
             fontWeight: 600,
             color: mutedCol,
             letterSpacing: "0.04em",
@@ -256,7 +221,7 @@ export const SlideFrame: React.FC<{
         </div>
       </div>
 
-      {/* Safe content stage */}
+      {/* Safe Content Stage */}
       <div
         style={{
           position: "absolute",
@@ -271,7 +236,7 @@ export const SlideFrame: React.FC<{
         {children}
       </div>
 
-      {/* Bottom factual anchor rail */}
+      {/* Bottom Factual Anchor Rail */}
       {(footerLeft || footerRight) && (
         <div
           style={{
@@ -286,7 +251,7 @@ export const SlideFrame: React.FC<{
             gap: 32,
             borderTop: `1px solid ${borderCol}`,
             paddingTop: 10,
-            fontSize: 17,
+            fontSize: 16,
             lineHeight: 1.2,
             color: mutedCol,
             zIndex: 4,
@@ -305,7 +270,7 @@ export const SlideFrame: React.FC<{
           <span
             style={{
               fontFamily: FONTS.mono,
-              fontSize: 16,
+              fontSize: 15,
               flexShrink: 0,
               whiteSpace: "nowrap",
             }}
@@ -323,7 +288,7 @@ export const Reveal: React.FC<{
   offsetY?: number;
   children: React.ReactNode;
   style?: React.CSSProperties;
-}> = ({ progress, offsetY = 26, children, style }) => {
+}> = ({ progress, offsetY = 14, children, style }) => {
   const p = clamp01(progress);
   return (
     <div

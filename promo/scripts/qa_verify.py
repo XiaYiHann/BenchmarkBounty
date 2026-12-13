@@ -10,6 +10,7 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 
 PROMO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VIDEO_PATH = os.path.join(PROMO_DIR, "Benchmark-Bounty.mp4")
@@ -34,6 +35,9 @@ def find_bin(name: str) -> str:
 
 
 def main():
+    global VIDEO_PATH
+    if len(sys.argv) == 2:
+        VIDEO_PATH = os.path.abspath(sys.argv[1])
     if not os.path.exists(VIDEO_PATH):
         raise SystemExit(f"Missing video: {VIDEO_PATH}")
 
@@ -50,7 +54,7 @@ def main():
     probe_cmd = [
         ffprobe,
         "-v", "error",
-        "-show_format",
+        "-count_frames", "-show_format",
         "-show_streams",
         "-of", "json",
         VIDEO_PATH,
@@ -76,6 +80,7 @@ def main():
             "height": v_stream["height"],
             "r_frame_rate": v_stream["r_frame_rate"],
             "nb_frames": v_stream.get("nb_frames"),
+            "decoded_frames": int(v_stream["nb_read_frames"]),
         } if v_stream else None,
         "audio": {
             "codec": a_stream["codec_name"],
@@ -90,20 +95,14 @@ def main():
     print(json.dumps(summary, indent=2, ensure_ascii=False))
 
     checkpoints = [
-        ("01_act1_diff_0of16", 105),
-        ("01b_act1_flip_mid", 148),
-        ("02_act1_verified_16of16", 195),
-        ("03_act2_question", 272),
-        ("04_act2_brand", 345),
-        ("05_act3_funnel_84", 570),
-        ("06_act4_score_shift", 755),
-        ("07_act5_bounty_ledger", 1015),
-        ("08_act6_proof_scope", 1185),
-        ("09_act7_finale", 1365),
+        ("01_hook",102), ("02_reversal",210),
+        ("03_infra_v1",360), ("04_infra_v2",465), ("05_math",590),
+        ("06_integrity",742), ("07_utility",820), ("08_yuma",1240),
+        ("09_receipt",1550), ("10_finale",1750),
     ]
 
     for label, frame_idx in checkpoints:
-        ts = frame_idx / 30.0
+        ts = (frame_idx - 0.1) / 30.0
         out_png = os.path.join(QA_DIR, f"{label}_f{frame_idx:04d}.png")
         subprocess.check_call(
             [
@@ -127,7 +126,12 @@ def main():
     assert v_stream["pix_fmt"] == "yuv420p", f"Expected yuv420p, got {v_stream['pix_fmt']}"
     assert v_stream["width"] == 1920 and v_stream["height"] == 1080
     assert v_stream["r_frame_rate"] == "30/1"
-    assert 40.0 <= float(fmt["duration"]) <= 60.0
+    assert float(fmt["duration"]) == float(v_stream["duration"]) == 60.0
+    assert v_stream["avg_frame_rate"] == "30/1" and int(v_stream["nb_frames"]) == 1800
+    assert int(v_stream["nb_read_frames"]) == 1800
+    assert a_stream["codec_name"] == "aac" and a_stream["sample_rate"] == "48000"
+    assert a_stream["channels"] == 2 and a_stream["channel_layout"] == "stereo"
+    assert abs(float(a_stream["duration"]) - 60.0) < 0.025
     print("ALL TECHNICAL QA CHECKS PASSED.")
 
 

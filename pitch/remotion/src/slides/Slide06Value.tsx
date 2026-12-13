@@ -1,72 +1,32 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
-import {
-  COLORS,
-  FONTS,
-  Reveal,
-  SlideFrame,
-  easeOutCubic,
-  springProgress,
-} from "../theme";
+import { COLORS, FONTS, Reveal, SlideFrame, springProgress } from "../theme";
+import { TOP_SUBNETS } from "../data";
 
-export const SLIDE_06_DURATION = 70;
+export const SLIDE_06_DURATION = 68;
 
-const BUYERS = [
-  {
-    code: "CUSTOMER 01",
-    title: "模型选型团队",
-    line1: "按版本订购复审，拿到逐条可查的争议样本与快照哈希报告。",
-    line2: "通过与否不影响审计费用。",
-  },
-  {
-    code: "CUSTOMER 02",
-    title: "评测与榜单维护者",
-    line1: "用固定悬赏征集社区反例，把分散误判归并为一次规则修补。",
-    line2: "修复后订购 v2 从零复审。",
-  },
-  {
-    code: "CUSTOMER 03",
-    title: "按评分发奖的子网",
-    line1: "权重分配前订购版本复审，留存签名证据与可撤销社区凭证。",
-    line2: "降低规则盲区造成的权重偏移。",
-  },
-];
-
-const PILOT_STEPS = [
-  {
-    tag: "PILOT 01",
-    label: "同预算对照试点",
-    detail: "对比固定内测团队与开放征集，实测每确认根因成本、每小时新增盲区与误认证率。",
-    active: true,
-  },
-  {
-    tag: "PILOT 02",
-    label: "扩展评测适配器",
-    detail: "从精确有理数等价扩展至代码单测与多学科评分规则，验证跨领域归并效果。",
-    active: false,
-  },
-  {
-    tag: "PILOT 03",
-    label: "开放网络防串谋",
-    detail: "探索承诺-揭示（Commit-Reveal）防抢跑与随机分派防串谋，当前不含主网部署或代币发行。",
-    active: false,
-  },
-];
+const STACK_LAYERS = [
+  { num: "01", name: "Compute", sub: "让 AI 能运行", examples: "Lium · Targon", focus: false },
+  { num: "02", name: "Training", sub: "让 AI 能力提升", examples: "Affine", focus: false },
+  { num: "03", name: "Inference", sub: "让 AI 提供服务", examples: "Chutes · Engy", focus: false },
+  { num: "04", name: "Evaluation", sub: "让 AI 能力被衡量", examples: "Benchmark 生态", focus: false },
+  { num: "05", name: "Evaluation Integrity", sub: "让衡量结果值得信任", examples: "Benchmark Bounty", focus: true },
+] as const;
 
 export const Slide06Value: React.FC = () => {
   const frame = useCurrentFrame();
-
   const pTitle = springProgress(frame, 1);
-  const pTrack = easeOutCubic(frame, 26, 54);
+  const pStack = springProgress(frame, 8);
+  const pTable = springProgress(frame, 16);
 
   return (
     <SlideFrame
       dark={false}
-      sectionCode="06 / BUYERS & NEXT PILOT"
-      sectionLabel="WHO PAYS · HOW WE VALIDATE OPEN AUDIT ECONOMICS"
-      rightLabel="PROPOSAL.md"
-      footerLeft="当前尚未验证真实付费意愿。若试点表明开放征集收益不足，将保留轻量级本地 CI 审计工具。"
-      footerRight="PROPOSAL.md · §5–§6"
+      sectionCode="06 / BITTENSOR POSITIONING"
+      sectionLabel="TOP-6 SUBNET BENCHMARKING · 5-LAYER AI INDUSTRY STACK"
+      rightLabel="TAOSTATS 2026-12-13"
+      footerLeft="来源：2026-12-13 Taostats 市值快照（市值不等于商业收入或盈利能力），未穷举生态，不主张为唯一评测项目。"
+      footerRight="服务其他子网，而非仅仅竞争"
     >
       <div
         style={{
@@ -76,229 +36,106 @@ export const Slide06Value: React.FC = () => {
           height: "100%",
         }}
       >
-        {/* Header */}
-        <Reveal progress={pTitle} offsetY={20}>
-          <div>
+        <Reveal progress={pTitle} offsetY={14}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
             <h2
               style={{
                 margin: 0,
-                fontSize: 58,
+                fontSize: 48,
                 fontWeight: 800,
                 letterSpacing: "-0.035em",
                 lineHeight: 1.12,
                 color: COLORS.paperInk,
               }}
             >
-              客户买到
-              <span style={{ color: COLORS.emerald }}>逐条可查的评分报告</span>
+              在 Bittensor 头部生态中的位置：
+              <span style={{ color: COLORS.cobalt }}>把可信评测商品化</span>
             </h2>
+            <span style={{ fontFamily: FONTS.mono, fontSize: 16, fontWeight: 700, color: COLORS.paperMuted }}>
+              Lium (算力) · Chutes (推理) · Affine (训练) · Benchmark Bounty (评测信任)
+            </span>
           </div>
         </Reveal>
 
-        {/* Top Half: 3 Crisp Customer Columns */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(3, 1fr)",
-            gap: 56,
-            marginTop: 20,
-          }}
-        >
-          {BUYERS.map((b, idx) => {
-            const p = springProgress(frame, 8 + idx * 6);
-            return (
-              <Reveal key={b.code} progress={p} offsetY={22}>
-                <div
-                  style={{
-                    borderTop: `4px solid ${
-                      idx === 0
-                        ? COLORS.forestBrand
-                        : idx === 1
-                        ? COLORS.emeraldMid
-                        : COLORS.limeDark
-                    }`,
-                    paddingTop: 24,
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: 16,
-                  }}
-                >
-                  <div
-                    style={{
-                      fontFamily: FONTS.mono,
-                      fontSize: 17,
-                      fontWeight: 800,
-                      color: COLORS.emerald,
-                      letterSpacing: "0.08em",
-                    }}
-                  >
-                    {b.code}
-                  </div>
-                  <div
-                    style={{
-                      fontSize: 34,
-                      fontWeight: 800,
-                      color: COLORS.paperInk,
-                      letterSpacing: "-0.02em",
-                    }}
-                  >
-                    {b.title}
-                  </div>
-                  <div
-                    style={{
-                      fontSize: 23,
-                      color: COLORS.paperInk,
-                      lineHeight: 1.5,
-                    }}
-                  >
-                    {b.line1}
-                  </div>
-                  <div
-                    style={{
-                      fontSize: 21,
-                      fontWeight: 700,
-                      color: COLORS.emerald,
-                      lineHeight: 1.45,
-                    }}
-                  >
-                    {b.line2}
-                  </div>
+        {/* 5-Layer AI Industry Stack */}
+        <Reveal progress={pStack} offsetY={12}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 14 }}>
+            {STACK_LAYERS.map((l) => (
+              <div
+                key={l.num}
+                style={{
+                  background: l.focus ? COLORS.inkAction : COLORS.paperCard,
+                  color: l.focus ? COLORS.inkActionFg : COLORS.paperInk,
+                  border: l.focus ? `2px solid ${COLORS.inkAction}` : `1px solid ${COLORS.paperBorderStrong}`,
+                  borderRadius: 3,
+                  padding: "16px 18px",
+                }}
+              >
+                <div style={{ fontFamily: FONTS.mono, fontSize: 13, fontWeight: 700, color: l.focus ? COLORS.cobaltLight : COLORS.paperMuted, marginBottom: 4 }}>
+                  LAYER {l.num}
                 </div>
-              </Reveal>
-            );
-          })}
-        </div>
-
-        {/* Bottom Half: Next Pilot Roadmap */}
-        <div
-          style={{
-            borderTop: `1px solid ${COLORS.paperBorder}`,
-            paddingTop: 26,
-            marginTop: 14,
-          }}
-        >
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              marginBottom: 18,
-            }}
-          >
-            <span
-              style={{
-                fontFamily: FONTS.mono,
-                fontSize: 18,
-                fontWeight: 800,
-                color: COLORS.paperMuted,
-                letterSpacing: "0.08em",
-              }}
-            >
-              NEXT PILOT · 下一步实测与演进
-            </span>
-            <span
-              style={{
-                fontFamily: FONTS.mono,
-                fontSize: 17,
-                color: COLORS.emerald,
-                fontWeight: 700,
-              }}
-            >
-              买方订购版本复审，通过与否不影响费用
-            </span>
-          </div>
-
-          {/* Horizontal Progress SVG Track */}
-          <svg
-            width="1752"
-            height="28"
-            viewBox="0 0 1752 28"
-            style={{ display: "block", marginBottom: 18 }}
-          >
-            <line
-              x1="14"
-              y1="14"
-              x2="1738"
-              y2="14"
-              stroke={COLORS.paperBorder}
-              strokeWidth="3"
-            />
-            <line
-              x1="14"
-              y1="14"
-              x2={14 + 1724 * pTrack}
-              y2="14"
-              stroke={COLORS.forestBrand}
-              strokeWidth="3.5"
-            />
-            {[14, 600, 1188].map((cx, idx) => (
-              <circle
-                key={cx}
-                cx={cx}
-                cy={14}
-                r={idx === 0 ? 10 : 8}
-                fill={idx === 0 ? COLORS.lime : COLORS.paperCard}
-                stroke={COLORS.forestBrand}
-                strokeWidth="3"
-              />
+                <div style={{ fontSize: 21, fontWeight: 800, marginBottom: 4 }}>{l.name}</div>
+                <div style={{ fontSize: 15.5, color: l.focus ? "#cbd4dc" : COLORS.paperSub, marginBottom: 8 }}>
+                  {l.sub}
+                </div>
+                <div style={{ fontFamily: FONTS.mono, fontSize: 14.5, fontWeight: 700, color: l.focus ? "#ffffff" : COLORS.cobalt }}>
+                  {l.examples}
+                </div>
+              </div>
             ))}
-          </svg>
+          </div>
+        </Reveal>
 
+        {/* Clean Top-6 Subnet Benchmarking Table */}
+        <Reveal progress={pTable} offsetY={14}>
           <div
             style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(3, 1fr)",
-              gap: 56,
+              background: COLORS.paperCard,
+              border: `1px solid ${COLORS.paperBorderStrong}`,
+              borderTop: `2px solid ${COLORS.paperInk}`,
+              borderRadius: 3,
+              padding: "16px 24px",
             }}
           >
-            {PILOT_STEPS.map((ph, idx) => {
-              const p = springProgress(frame, 32 + idx * 6);
-              return (
-                <Reveal key={ph.tag} progress={p} offsetY={16}>
-                  <div>
-                    <div
-                      style={{
-                        display: "inline-block",
-                        fontFamily: FONTS.mono,
-                        fontSize: 16,
-                        fontWeight: 800,
-                        letterSpacing: "0.07em",
-                        padding: "3px 10px",
-                        borderRadius: 5,
-                        background: ph.active
-                          ? COLORS.forestBrand
-                          : COLORS.paperTagBg,
-                        color: ph.active ? COLORS.limeBright : COLORS.paperTagInk,
-                        marginBottom: 10,
-                      }}
-                    >
-                      {ph.tag}
-                    </div>
-                    <div
-                      style={{
-                        fontSize: 28,
-                        fontWeight: 800,
-                        color: COLORS.paperInk,
-                        marginBottom: 6,
-                      }}
-                    >
-                      {ph.label}
-                    </div>
-                    <div
-                      style={{
-                        fontSize: 21,
-                        lineHeight: 1.48,
-                        color: COLORS.paperSub,
-                      }}
-                    >
-                      {ph.detail}
-                    </div>
-                  </div>
-                </Reveal>
-              );
-            })}
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 17.5 }}>
+              <thead>
+                <tr style={{ borderBottom: `2px solid ${COLORS.paperInk}`, fontFamily: FONTS.mono, fontSize: 14, color: COLORS.paperMuted, textAlign: "left" }}>
+                  <th style={{ padding: "8px 0", width: 220 }}>子网 / 项目</th>
+                  <th style={{ padding: "8px 10px", textAlign: "right", width: 150 }}>市值 (Taostats)</th>
+                  <th style={{ padding: "8px 14px", width: 220 }}>核心商品</th>
+                  <th style={{ padding: "8px 14px" }}>商业收入参考</th>
+                  <th style={{ padding: "8px 0", textAlign: "right", width: 230 }}>对我们的借鉴</th>
+                </tr>
+              </thead>
+              <tbody>
+                {TOP_SUBNETS.map((s) => (
+                  <tr
+                    key={s.name}
+                    style={{
+                      borderBottom: `1px solid ${COLORS.paperBorder}`,
+                      background: s.focus ? COLORS.cobaltSoft : "transparent",
+                      fontWeight: s.focus ? 800 : 500,
+                    }}
+                  >
+                    <td style={{ padding: "11px 0", fontFamily: FONTS.mono, fontWeight: 700, color: s.focus ? COLORS.cobalt : COLORS.paperInk }}>
+                      {s.name}
+                    </td>
+                    <td style={{ padding: "11px 10px", textAlign: "right", fontFamily: FONTS.mono, color: s.focus ? COLORS.paperMuted : COLORS.paperInk }}>
+                      {s.mcap}
+                    </td>
+                    <td style={{ padding: "11px 14px", fontFamily: FONTS.mono, color: s.focus ? COLORS.cobalt : COLORS.paperSub }}>
+                      {s.commodity}
+                    </td>
+                    <td style={{ padding: "11px 14px", color: COLORS.paperSub }}>{s.revenue}</td>
+                    <td style={{ padding: "11px 0", textAlign: "right", color: s.focus ? COLORS.cobalt : COLORS.paperInk, fontWeight: 700 }}>
+                      {s.lesson}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-        </div>
+        </Reveal>
       </div>
     </SlideFrame>
   );
