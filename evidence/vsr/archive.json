@@ -1,0 +1,267 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "sample_sha256": "d083e0d932fcff33d786814f88c2b39f7b82b9fa9b9ac9efba706bb1421e2942",
+  "math_verify": "0.9.0",
+  "input_count": 5709,
+  "status": {
+    "confirmed": 5709
+  },
+  "disputes": [],
+  "decisions_sha256": "f6ae44631ce0207ee91736f1d70b54965333c8975e595b1e871cb46088fde6c2",
+  "denominator": 5709,
+  "score": {
+    "lexical": 4412,
+    "styled": 4462,
+    "exact": 4496,
+    "patched": 4496,
+    "cross": 4496,
+    "symbolic": 4496
+  },
+  "newly_accepted": 84,
+  "newly_rejected": 0,
+  "affected_problems": 9,
+  "categories": {
+    "unreduced_fraction": 11,
+    "latex_style": 50,
+    "decimal_fraction": 23
+  },
+  "changes": [
+    "M033.15",
+    "M092.00",
+    "M092.01",
+    "M092.02",
+    "M092.04",
+    "M092.05",
+    "M092.06",
+    "M092.08",
+    "M092.09",
+    "M092.10",
+    "M092.15",
+    "M162.00",
+    "M162.01",
+    "M162.02",
+    "M162.03",
+    "M162.04",
+    "M162.05",
+    "M162.06",
+    "M162.07",
+    "M162.08",
+    "M162.09",
+    "M162.10",
+    "M162.11",
+    "M162.12",
+    "M162.13",
+    "M162.14",
+    "M162.15",
+    "M230.11",
+    "M266.00",
+    "M266.01",
+    "M266.02",
+    "M266.03",
+    "M266.04",
+    "M266.05",
+    "M266.06",
+    "M266.07",
+    "M266.08",
+    "M266.09",
+    "M266.10",
+    "M266.11",
+    "M266.12",
+    "M266.13",
+    "M266.14",
+    "M266.15",
+    "M326.00",
+    "M326.01",
+    "M326.02",
+    "M326.03",
+    "M326.04",
+    "M326.06",
+    "M326.08",
+    "M326.09",
+    "M326.10",
+    "M326.14",
+    "M331.00",
+    "M331.01",
+    "M331.02",
+    "M331.03",
+    "M331.04",
+    "M331.05",
+    "M331.06",
+    "M331.08",
+    "M331.09",
+    "M331.10",
+    "M331.11",
+    "M331.12",
+    "M331.13",
+    "M331.14",
+    "M331.15",
+    "M388.00",
+    "M388.01",
+    "M388.02",
+    "M388.03",
+    "M388.04",
+    "M388.05",
+    "M388.07",
+    "M388.08",
+    "M388.09",
+    "M388.10",
+    "M388.13",
+    "M388.15",
+    "M496.01",
+    "M496.07",
+    "M496.08"
+  ],
+  "comparison": {
+    "seeds": 1000,
+    "initial_rows": 5709,
+    "candidates": 1297,
+    "confirmed": 84,
+    "screen_matches": {
+      "latex_style": 50,
+      "decimal_fraction": 26,
+      "unreduced_fraction": 12
+    },
+    "rows_screened_after_pool": {
+      "random": 0,
+      "latex_style": 1297,
+      "decimal_fraction": 1297,
+      "unreduced_fraction": 1297,
+      "round_robin": 1297,
+      "exact_scan": 1297
+    },
+    "screening_passes": {
+      "random": 0,
+      "latex_style": 1,
+      "decimal_fraction": 1,
+      "unreduced_fraction": 1,
+      "round_robin": 3,
+      "exact_scan": 1
+    },
+    "full_verification_per_version": 5709,
+    "by_budget": {
+      "6": {
+        "submitted": 6,
+        "means": {
+          "random": {
+            "rows": 0.4,
+            "questions": 0.388,
+            "forms": 0.368,
+            "root_found": 0.335
+          },
+          "latex_style": {
+            "rows": 6.0,
+            "questions": 3.048,
+            "forms": 1.0,
+            "root_found": 1.0
+          },
+          "decimal_fraction": {
+            "rows": 5.297,
+            "questions": 2.172,
+            "forms": 1.0,
+            "root_found": 1.0
+          },
+          "unreduced_fraction": {
+            "rows": 5.48,
+            "questions": 1.493,
+            "forms": 1.0,
+            "root_found": 1.0
+          },
+          "round_robin": {
+            "rows": 5.579,
+            "questions": 4.272,
+            "forms": 2.99,
+            "root_found": 1.0
+          },
+          "exact_scan": {
+            "rows": 6.0,
+            "questions": 4.193,
+            "forms": 2.437,
+            "root_found": 1.0
+          }
+        }
+      },
+      "12": {
+        "submitted": 12,
+        "means": {
+          "random": {
+            "rows": 0.798,
+            "questions": 0.755,
+            "forms": 0.68,
+            "root_found": 0.565
+          },
+          "latex_style": {
+            "rows": 12.0,
+            "questions": 3.546,
+            "forms": 1.0,
+            "root_found": 1.0
+          },
+          "decimal_fraction": {
+            "rows": 10.591,
+            "questions": 2.447,
+            "forms": 1.0,
+            "root_found": 1.0
+          },
+          "unreduced_fraction": {
+            "rows": 11.0,
+            "questions": 2.0,
+            "forms": 1.0,
+            "root_found": 1.0
+          },
+          "round_robin": {
+            "rows": 11.156,
+            "questions": 5.849,
+            "forms": 3.0,
+            "root_found": 1.0
+          },
+          "exact_scan": {
+            "rows": 12.0,
+            "questions": 5.905,
+            "forms": 2.829,
+            "root_found": 1.0
+          }
+        }
+      },
+      "24": {
+        "submitted": 24,
+        "means": {
+          "random": {
+            "rows": 1.582,
+            "questions": 1.419,
+            "forms": 1.163,
+            "root_found": 0.809
+          },
+          "latex_style": {
+            "rows": 24.0,
+            "questions": 3.873,
+            "forms": 1.0,
+            "root_found": 1.0
+          },
+          "decimal_fraction": {
+            "rows": 21.231,
+            "questions": 2.909,
+            "forms": 1.0,
+            "root_found": 1.0
+          },
+          "unreduced_fraction": {
+            "rows": 11.705,
+            "questions": 2.663,
+            "forms": 1.586,
+            "root_found": 1.0
+          },
+          "round_robin": {
+            "rows": 22.364,
+            "questions": 7.248,
+            "forms": 3.0,
+            "root_found": 1.0
+          },
+          "exact_scan": {
+            "rows": 24.0,
+            "questions": 7.094,
+            "forms": 2.983,
+            "root_found": 1.0
+          }
+        }
+      }
+    }
+  }
+}

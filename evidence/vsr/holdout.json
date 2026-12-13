@@ -1,0 +1,200 @@
+{
+  "model": "Qwen3-8B",
+  "sample_sha256": "bfb9fe75fb0b3878e508867fafc2b867b09bb149cf92e0692787e709a25b1290",
+  "math_verify": "0.9.0",
+  "input_count": 256,
+  "status": {
+    "confirmed": 176,
+    "limit": 77,
+    "unsupported": 3
+  },
+  "disputes": [],
+  "decisions_sha256": "23085aa0f124902f464cf1049cda11356a12655fd37258e033797a0652d090c3",
+  "denominator": 176,
+  "score": {
+    "lexical": 149,
+    "styled": 163,
+    "exact": 165,
+    "patched": 165,
+    "cross": 165,
+    "symbolic": 165
+  },
+  "newly_accepted": 16,
+  "newly_rejected": 0,
+  "affected_problems": 16,
+  "categories": {
+    "latex_style": 14,
+    "decimal_fraction": 2
+  },
+  "changes": [
+    "H0769",
+    "H2631",
+    "H0536",
+    "H4291",
+    "H1636",
+    "H1533",
+    "H1496",
+    "H2732",
+    "H2858",
+    "H3829",
+    "H1216",
+    "H1550",
+    "H1542",
+    "H0002",
+    "H0772",
+    "H0640"
+  ],
+  "comparison": {
+    "seeds": 1000,
+    "initial_rows": 176,
+    "candidates": 27,
+    "confirmed": 16,
+    "screen_matches": {
+      "latex_style": 14,
+      "decimal_fraction": 2,
+      "unreduced_fraction": 0
+    },
+    "rows_screened_after_pool": {
+      "random": 0,
+      "latex_style": 27,
+      "decimal_fraction": 27,
+      "unreduced_fraction": 27,
+      "round_robin": 27,
+      "exact_scan": 27
+    },
+    "screening_passes": {
+      "random": 0,
+      "latex_style": 1,
+      "decimal_fraction": 1,
+      "unreduced_fraction": 1,
+      "round_robin": 3,
+      "exact_scan": 1
+    },
+    "full_verification_per_version": 176,
+    "by_budget": {
+      "6": {
+        "submitted": 6,
+        "means": {
+          "random": {
+            "rows": 3.628,
+            "questions": 3.628,
+            "forms": 1.42,
+            "root_found": 1.0
+          },
+          "latex_style": {
+            "rows": 6.0,
+            "questions": 6.0,
+            "forms": 1.0,
+            "root_found": 1.0
+          },
+          "decimal_fraction": {
+            "rows": 4.305,
+            "questions": 4.305,
+            "forms": 1.982,
+            "root_found": 1.0
+          },
+          "unreduced_fraction": {
+            "rows": 3.628,
+            "questions": 3.628,
+            "forms": 1.42,
+            "root_found": 1.0
+          },
+          "round_robin": {
+            "rows": 6.0,
+            "questions": 6.0,
+            "forms": 2.0,
+            "root_found": 1.0
+          },
+          "exact_scan": {
+            "rows": 6.0,
+            "questions": 6.0,
+            "forms": 1.628,
+            "root_found": 1.0
+          }
+        }
+      },
+      "12": {
+        "submitted": 12,
+        "means": {
+          "random": {
+            "rows": 7.136,
+            "questions": 7.136,
+            "forms": 1.709,
+            "root_found": 1.0
+          },
+          "latex_style": {
+            "rows": 12.0,
+            "questions": 12.0,
+            "forms": 1.0,
+            "root_found": 1.0
+          },
+          "decimal_fraction": {
+            "rows": 7.643,
+            "questions": 7.643,
+            "forms": 2.0,
+            "root_found": 1.0
+          },
+          "unreduced_fraction": {
+            "rows": 7.136,
+            "questions": 7.136,
+            "forms": 1.709,
+            "root_found": 1.0
+          },
+          "round_robin": {
+            "rows": 12.0,
+            "questions": 12.0,
+            "forms": 2.0,
+            "root_found": 1.0
+          },
+          "exact_scan": {
+            "rows": 12.0,
+            "questions": 12.0,
+            "forms": 1.948,
+            "root_found": 1.0
+          }
+        }
+      },
+      "24": {
+        "submitted": 24,
+        "means": {
+          "random": {
+            "rows": 14.25,
+            "questions": 14.25,
+            "forms": 1.993,
+            "root_found": 1.0
+          },
+          "latex_style": {
+            "rows": 15.567,
+            "questions": 15.567,
+            "forms": 1.969,
+            "root_found": 1.0
+          },
+          "decimal_fraction": {
+            "rows": 14.341,
+            "questions": 14.341,
+            "forms": 2.0,
+            "root_found": 1.0
+          },
+          "unreduced_fraction": {
+            "rows": 14.25,
+            "questions": 14.25,
+            "forms": 1.993,
+            "root_found": 1.0
+          },
+          "round_robin": {
+            "rows": 16.0,
+            "questions": 16.0,
+            "forms": 2.0,
+            "root_found": 1.0
+          },
+          "exact_scan": {
+            "rows": 16.0,
+            "questions": 16.0,
+            "forms": 2.0,
+            "root_found": 1.0
+          }
+        }
+      }
+    }
+  }
+}

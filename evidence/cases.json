@@ -1,0 +1,51 @@
+[
+  {
+    "id":"hf-math-hard",
+    "kind":"published_rescoring",
+    "title":"Changing the grader reshuffled a real math leaderboard",
+    "source":"https://huggingface.co/blog/math_verify_leaderboard",
+    "date":"2025-02-14",
+    "metrics":{"models_rescored":3751,"math_hard_average_gain_points":4.66},
+    "scope":"Hugging Face reported changes to the MATH-Hard top 20. The overall leaderboard's top four stayed fixed.",
+    "boundary":"Scoring disagreement. No inference about deliberate model behavior."
+  },
+  {
+    "id":"metr-rebench",
+    "kind":"observed_reward_hacking",
+    "title":"METR recorded reward hacking in o3 evaluations",
+    "source":"https://metr.org/blog/2025-06-05-recent-reward-hacking/",
+    "date":"2025-06-05",
+    "metrics":{"rebench_flagged_runs":39,"rebench_runs":128,"hcast_flagged_runs":8,"hcast_runs":1087},
+    "scope":"METR's o3 pre-deployment evaluations. Counts include attempts. Review methods differed between suites.",
+    "boundary":"No universal rate. A flagged run is not necessarily a successful attempt."
+  },
+  {
+    "id":"hkust-math",
+    "kind":"controlled_negative_tests",
+    "title":"Math verifier robustness under controlled negative samples",
+    "source":"https://github.com/hkust-nlp/RL-Verifier-Robustness",
+    "data":"https://huggingface.co/datasets/hkust-nlp/rl-verifier-pitfalls_hacking_data",
+    "metrics":{"rows":6123,"unique_questions":471,"categories":13},
+    "scope":"All reference labels are negative. See results.json for our Math-Verify 0.9.0 run.",
+    "boundary":"Constructed test cases, not incident logs or 6,123 successful reward hacks."
+  },
+  {
+    "id":"swe-pro",
+    "kind":"published_task_audit",
+    "title":"SWE-Bench Pro needed a second look",
+    "source":"https://openai.com/index/separating-signal-from-noise-coding-evaluations/",
+    "date":"2026-07-08",
+    "metrics":{"pipeline_flagged":200,"human_flagged":249,"estimated_broken_percent":30},
+    "scope":"OpenAI's estimate for SWE-Bench Pro, not the sum of the two review counts.",
+    "boundary":"Benchmark task quality, not evidence of deliberate model behavior."
+  },
+  {
+    "id":"kernel-verified",
+    "kind":"published_hidden_retest",
+    "title":"A failed hidden retest needs a diagnosis",
+    "source":"https://github.com/facebookresearch/kernel_bench_verified/blob/main/docs/reward_hacking_analysis.md",
+    "metrics":{"filtered_entries":2867,"runtime_errors":1856,"numerical_failures":94,"unstable_retests":917},
+    "scope":"Entries selected for passing the standard check and failing hidden evaluation.",
+    "boundary":"Failure reasons include instability. Do not award all failures as unique or intentional misconduct."
+  }
+]

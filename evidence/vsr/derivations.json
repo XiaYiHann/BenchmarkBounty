@@ -1,0 +1,56 @@
+{
+  "M033": {
+    "problem_id": "test/algebra/1072.json",
+    "value": "243/625",
+    "rows": 1,
+    "method": "Geometric sequence with ratio 3/5 and seven transitions."
+  },
+  "M092": {
+    "problem_id": "test/counting_and_probability/377.json",
+    "value": "448/15625",
+    "rows": 10,
+    "method": "Choose four islands. Assume independent finds as in the binomial model."
+  },
+  "M162": {
+    "problem_id": "test/prealgebra/1655.json",
+    "value": "17/50",
+    "rows": 16,
+    "method": "Count even, non-multiples of three in the inclusive range."
+  },
+  "M230": {
+    "problem_id": "test/intermediate_algebra/986.json",
+    "value": "16/5",
+    "rows": 1,
+    "method": "Cauchy gives (8-e)^2 <= 4(16-e^2). Equality holds with four other entries of 6/5."
+  },
+  "M266": {
+    "problem_id": "test/prealgebra/1742.json",
+    "value": "33/100",
+    "rows": 16,
+    "method": "Count the 33 multiples of three among 100 integers."
+  },
+  "M326": {
+    "problem_id": "test/precalculus/742.json",
+    "value": "9/100",
+    "rows": 10,
+    "method": "sin(B+A) sin(B-A) = sin(B)^2 - sin(A)^2."
+  },
+  "M331": {
+    "problem_id": "test/algebra/509.json",
+    "value": "13/6",
+    "rows": 15,
+    "method": "Divide the three terms by sqrt(5). Their sum is 1/4 + 13/9 + 3. Take the positive square root."
+  },
+  "M388": {
+    "problem_id": "test/algebra/1031.json",
+    "value": "11/2",
+    "rows": 12,
+    "method": "The radicand is (8-3)(2x-11). Its first nonnegative point is 11/2."
+  },
+  "M496": {
+    "problem_id": "test/intermediate_algebra/1232.json",
+    "value": "5/13",
+    "rows": 3,
+    "method": "For z=1+i the ratio of moduli is abs(4+3i)/abs(12+5i)."
+  }
+}

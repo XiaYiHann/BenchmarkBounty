@@ -1,0 +1,31 @@
+Python 3.12.3
+{
+  "verified": true,
+  "counts": {
+    "archived_positive": 5395,
+    "total": 8000,
+    "outside_reference": 2128,
+    "outside_response": 163,
+    "in_scope": 5709,
+    "problems": 367
+  },
+  "projection": "f7ddc12bcf5531f4f2ceb22be7facffb43249d6dbc8e8fcf0d29b66020a488be"
+}
+.....................................                                    [100%]
+37 passed in 16.08s
+{
+  "verified_local_snapshot": true,
+  "order": "a1cf96acb8394727ba0d35d7bc457a68",
+  "signed_submissions": 7,
+  "decisions_per_version": 5709,
+  "payments": {
+    "Nova": 70.0,
+    "Iris": 15.0,
+    "Orion": 15.0
+  },
+  "refund": 0.0,
+  "balance": 0,
+  "projection": "f7ddc12bcf5531f4f2ceb22be7facffb43249d6dbc8e8fcf0d29b66020a488be"
+}
+MATCH Qwen/Qwen2.5-7B-Instruct 5709 84 f6ae44631ce0207ee91736f1d70b54965333c8975e595b1e871cb46088fde6c2
+Sun Dec 13 13:48:18 CST 2026

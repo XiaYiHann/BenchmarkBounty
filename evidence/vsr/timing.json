@@ -1,0 +1,109 @@
+[
+  {
+    "source": "Qwen3-8B",
+    "torch": "2.12.0+cu130",
+    "transformers": "5.12.1",
+    "device": "NVIDIA A100-PCIE-40GB",
+    "batch": 16,
+    "prompt_sha256": "7e30df1c78f658589028318392a907aefe9afc78a29cc2087dd87211c5daaf41",
+    "instruction": "Solve the problem with a detailed justification. Put only the final answer inside \\boxed{}.",
+    "pad_token_id": 151643,
+    "seconds_load": 14.513123424723744
+  },
+  {
+    "done": 16,
+    "elapsed": 97.42646789737046,
+    "batch_seconds": 82.81204520072788,
+    "peak_gb": 21.927725568
+  },
+  {
+    "done": 32,
+    "elapsed": 173.8777160057798,
+    "batch_seconds": 76.4176478991285,
+    "peak_gb": 21.927725568
+  },
+  {
+    "done": 48,
+    "elapsed": 225.53637502528727,
+    "batch_seconds": 51.635962075553834,
+    "peak_gb": 21.927725568
+  },
+  {
+    "done": 64,
+    "elapsed": 287.7054311214015,
+    "batch_seconds": 62.14961956255138,
+    "peak_gb": 21.927725568
+  },
+  {
+    "done": 80,
+    "elapsed": 364.0454476745799,
+    "batch_seconds": 76.30602607317269,
+    "peak_gb": 21.927725568
+  },
+  {
+    "done": 96,
+    "elapsed": 442.25191129371524,
+    "batch_seconds": 78.17475126311183,
+    "peak_gb": 21.927725568
+  },
+  {
+    "done": 112,
+    "elapsed": 511.03592417016625,
+    "batch_seconds": 68.75199781823903,
+    "peak_gb": 21.927725568
+  },
+  {
+    "done": 128,
+    "elapsed": 568.0086231483147,
+    "batch_seconds": 56.950834543444216,
+    "peak_gb": 21.927725568
+  },
+  {
+    "done": 144,
+    "elapsed": 644.8962221294641,
+    "batch_seconds": 76.84900072589517,
+    "peak_gb": 21.927725568
+  },
+  {
+    "done": 160,
+    "elapsed": 721.6920815017074,
+    "batch_seconds": 76.75980834383518,
+    "peak_gb": 21.927725568
+  },
+  {
+    "done": 176,
+    "elapsed": 798.8808933161199,
+    "batch_seconds": 77.14650002587587,
+    "peak_gb": 21.927725568
+  },
+  {
+    "done": 192,
+    "elapsed": 875.9793968955055,
+    "batch_seconds": 77.06264766398817,
+    "peak_gb": 21.927725568
+  },
+  {
+    "done": 208,
+    "elapsed": 950.9109811941162,
+    "batch_seconds": 74.90162814408541,
+    "peak_gb": 21.927725568
+  },
+  {
+    "done": 224,
+    "elapsed": 1025.2992240674794,
+    "batch_seconds": 74.3594322418794,
+    "peak_gb": 21.927725568
+  },
+  {
+    "done": 240,
+    "elapsed": 1100.1960355294868,
+    "batch_seconds": 74.86759407632053,
+    "peak_gb": 21.927725568
+  },
+  {
+    "done": 256,
+    "elapsed": 1176.4275283385068,
+    "batch_seconds": 76.18870134744793,
+    "peak_gb": 21.927725568
+  }
+]

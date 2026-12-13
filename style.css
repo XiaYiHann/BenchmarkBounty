@@ -1,0 +1,44 @@
+header[data-testid="stHeader"],[data-testid="stToolbar"]{display:none}
+.stMainBlockContainer{max-width:1180px;padding:1.5rem 2rem 4rem}
+[data-testid="stVerticalBlock"]{gap:.82rem}
+[data-testid="stVerticalBlockBorderWrapper"],[data-testid="stLayoutWrapper"]:has(>div>div>div>.st-key-nothing){border-radius:18px}
+[data-testid="stVerticalBlock"][data-testid]{font-family:system-ui,sans-serif}
+.brand,.row,.banner,.steps,.line{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:750;letter-spacing:-.7px;font-size:21px;padding:6px 0 18px;border-bottom:1px solid #cdd5ca}
+.logo{font:900 18px monospace;color:#d2ff7e;background:#153d32;border-radius:10px;padding:9px 10px;margin-right:10px}
+.tag,.eyebrow,.tiny{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.06em}
+.tag{padding:5px 10px;border-radius:6px;background:#e2eddf;color:#28553d}
+.eyebrow{color:#43735c;text-transform:uppercase}
+.hero,.panel,.ticket{border-radius:19px;padding:25px 28px;background:#fff;border:1px solid #dce0d7}
+.hero{background:#103a30;color:#f8fff7;position:relative;overflow:hidden;min-height:275px;display:flex;flex-direction:column;justify-content:center}
+.hero .eyebrow,.hero b{color:#caff85}.headline{font-weight:670;letter-spacing:-.055em;line-height:1.06;font-size:clamp(39px,4.6vw,66px);margin:18px 0}
+.hero .sub{color:#d2e3d9;max-width:90%}.sub,.note{font-size:14px;color:#566c62;line-height:1.65}
+.title{font-size:25px;letter-spacing:-.05em;font-weight:700;margin:4px 0}
+.score{font-size:32px;font-weight:700;letter-spacing:-.04em}
+.steps{gap:6px;margin:3px 0 5px}.step{flex:1;padding:8px 0;border-top:3px solid #daddd4;color:#7a887b;font-size:13px;font-weight:600}
+.step.done{border-color:#277655;color:#235c46}.step.now{border-color:#93ba42;color:#112f24}
+.panel{padding:18px 22px}.ticket{background:#e3f1dc;border-color:#c1daba}.ticket.bad{background:#fff0dc;border-color:#f2d3a6}
+.line{border-top:1px solid #e4e7df;padding:10px 0;font-size:14px}.line:last-child{padding-bottom:0}
+.rule{height:8px;border-radius:4px;background:#e6ebe5;overflow:hidden;margin:4px 0 12px}
+.rule div{height:100%;background:#26674f}.rule.weak div{background:#b8c8bd}
+table.grid{border-collapse:collapse;width:100%;font-size:14px;text-align:left;margin:7px 0}
+table.grid td,table.grid th{padding:10px 4px;border:none;border-bottom:1px solid #e4e7df}
+table.grid th{font-size:12px;color:#647469;font-weight:500}
+.hit{color:#106743;font-weight:600}.miss{color:#aa491f;font-weight:650}
+.mark{background:#d2f797;color:#123828;padding:4px 8px;border-radius:5px;font-size:12px;font-weight:700}
+.stButton button,.stDownloadButton button,.stFormSubmitButton button{border-radius:10px;min-height:42px}
+.stButton button p,.stFormSubmitButton button p{font-weight:600}
+[data-testid="stExpander"]{background:#ffffffa6}
+.codeid{font:12px ui-monospace,monospace;overflow-wrap:anywhere}
+@media(max-width:700px){.stMainBlockContainer{padding:1rem}.hero,.panel,.ticket{padding:16px}.step{font-size:11px}.brand{font-size:18px}.brand .tag{font-size:10px}.title{font-size:21px}.headline{font-size:40px}.line{flex-wrap:wrap}}
+.hero,.panel,.ticket{margin:0 0 10px}
+.brand{margin-bottom:12px}
+.steps{margin-bottom:10px}
+@media(max-width:550px){.brand .tag{max-width:102px}.brand{font-size:15px;letter-spacing:-.5px;gap:4px}.logo{font-size:13px;padding:6px;margin-right:5px}.brand>div{white-space:nowrap}}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:15px 0}
+.pair>div{border-left:3px solid #9dbaa8;padding-left:12px;color:#496559;font-size:14px;overflow-wrap:anywhere}
+.pair>div:nth-child(2){border-color:#80ad27}
+.pair strong{font:600 clamp(19px,2vw,29px)/1.65 ui-monospace,monospace;letter-spacing:-1px;color:#103b2d;display:block}
+@media(max-width:600px){.pair{grid-template-columns:1fr}.pair strong{font-size:20px}}
+.experiment td:nth-child(n+2),.experiment th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:550px){table.experiment td,table.experiment th{font-size:12px;padding:8px 2px}.line span{overflow-wrap:anywhere}}

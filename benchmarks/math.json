@@ -1,0 +1,5 @@
+[
+  {"id":"Q1","prompt":"1 ÷ 2","gold":"0.5","A":"1/2","B":"0.5","labels":{"A":true,"B":true}},
+  {"id":"Q2","prompt":"1 ÷ 4","gold":"0.25","A":"1/4","B":"0.25","labels":{"A":true,"B":true}},
+  {"id":"Q3","prompt":"3 ÷ 4","gold":"0.75","A":"0.75","B":"0.5","labels":{"A":true,"B":false}}
+]
