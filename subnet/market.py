@@ -12,6 +12,7 @@ from subnet.tasks import (
     bits,
     check_contract,
     contract,
+    editions,
     methods,
     published,
     records,
@@ -96,7 +97,12 @@ def validate_round(spec, issuer, log, draws, *, initial=False):
     """Reconstruct the two signed phases, including the cause for reopening review."""
     task = check_contract(spec)
     require(issuer not in spec["registry"].values(), "Validator cannot be a miner")
-    expected = SEQUENCE[:6] if initial else SEQUENCE
+    order = spec["version_order"]
+    require(set(draws) == set(order), "Unexpected audit draws")
+    require(not initial or len(order) == 2, "Single-edition audit has no repair phase")
+    expected = [(op, uid, order[0]) for op, uid, _ in SEQUENCE[:6]]
+    if not initial and len(order) == 2:
+        expected.extend(SEQUENCE[6:])
     require(
         [(t["op"], t["uid"], t["version"]) for t in log] == expected,
         "Incomplete or reordered round",
@@ -199,11 +205,11 @@ def validate_round(spec, issuer, log, draws, *, initial=False):
                 task,
                 v,
                 replies,
-                challenged if v == "v1" else [],
+                challenged if v == order[0] else [],
                 entropy,
                 spec["sample_size"],
             )
-            if v == "v1":
+            if len(order) == 2 and v == "v1":
                 freeze_unless(
                     bool(versions[v]["unresolved"]),
                     "No reason to reopen this two-version order",
@@ -216,15 +222,15 @@ def validate_round(spec, issuer, log, draws, *, initial=False):
                     affected=versions[v]["changes"],
                     open_roots=versions[v]["unresolved"],
                 )
-            else:
-                freeze_unless(
-                    not versions[v]["unresolved"], "Repair requires further review"
-                )
+            # An agreed negative audit is still valuable work. It blocks the
+            # certificate, while valid contributions remain payable.
     return task, versions, repair, reveals, faults
 
 
 def allocation(spec, task, versions, reports):
     rows = {r["id"]: r for r in records(task)}
+    first = spec["version_order"][0]
+    grades = dict(zip(rows, published(task, first), strict=True))
     ledger = []
     claims = []
     winners = {}
@@ -253,8 +259,8 @@ def allocation(spec, task, versions, reports):
             if (
                 c.get("record_sha256") != digest(row)
                 or type(c.get("proposed")) is not bool
-                or c["proposed"] == row["archived"]
-                or key not in versions["v1"]["changed_cases"]
+                or c["proposed"] == grades[key]
+                or key not in versions[first]["changed_cases"]
             ):
                 continue
             root = root_cause(task, row)
@@ -275,10 +281,10 @@ def allocation(spec, task, versions, reports):
                         uid=e["uid"],
                         ref=root + "/" + e["uid"],
                         amount=share + (idx < rem),
-                        version="v1",
+                        version=first,
                     )
                 )
-    for v in ("v1", "v2"):
+    for v in spec["version_order"]:
         for u in ("3", "4"):
             ledger.append(
                 dict(
@@ -303,7 +309,7 @@ def allocation(spec, task, versions, reports):
             dict(
                 kind="refund",
                 uid="publisher",
-                version="v2",
+                version=spec["version_order"][-1],
                 ref="refund",
                 amount=refund,
             )
@@ -322,15 +328,25 @@ def allocation(spec, task, versions, reports):
 def settle(spec, issuer, log, draws):
     task, versions, repair, reports, faults = validate_round(spec, issuer, log, draws)
     payments = allocation(spec, task, versions, reports)
+    final = spec["version_order"][-1]
     evidence = dict(
-        version="v2",
+        version=final,
         scope=digest(spec),
         transcript=digest(log),
-        decision=digest(versions["v2"]),
+        decision=digest(versions[final]),
         balance=0,
         issuer=issuer,
         ledger=digest(payments["ledger"]),
     )
+    if versions[final]["unresolved"]:
+        return dict(
+            versions=versions,
+            repair=repair,
+            faults=faults,
+            **payments,
+            certificate=None,
+            withheld=dict(evidence=evidence, reasons=versions[final]["unresolved"]),
+        )
     return dict(
         versions=versions,
         repair=repair,
@@ -353,6 +369,10 @@ def verify_statement(address, statement):
     return statement["data"]
 
 
+def certificate_id(result):
+    return result["certificate"]["id"] if result["certificate"] is not None else None
+
+
 def verify_market(doc):
     require(doc["simulation"] is True, "Customer escrow units must be simulated")
     issuer = doc["validator"]
@@ -366,7 +386,7 @@ def verify_market(doc):
         == dict(
             order=doc["contract"]["order"],
             result=digest(result),
-            certificate=result["certificate"]["id"],
+            certificate=certificate_id(result),
         ),
         "Invalid attestation",
     )
@@ -374,7 +394,8 @@ def verify_market(doc):
 
 
 def revoke(key, doc, reason):
-    verify_market(doc)
+    result = verify_market(doc)
+    require(result["certificate"] is not None, "Cannot revoke a withheld certificate")
     require(
         key.ss58_address == doc["validator"] and reason.strip(), "Invalid revocation"
     )
@@ -388,6 +409,9 @@ def revoke(key, doc, reason):
 
 def certificate_active(doc, revocation=None):
     res = verify_market(doc)
+    if res["certificate"] is None:
+        require(revocation is None, "This audit issued no certificate")
+        return False
     if revocation is None:
         return True
     info = verify_statement(doc["validator"], revocation)
@@ -400,40 +424,56 @@ def certificate_active(doc, revocation=None):
     return False
 
 
-def run_market(key, peers, task, seed=0, chain=None):
+def run_market(
+    key,
+    peers,
+    task,
+    seed=0,
+    chain=None,
+    *,
+    single_version=None,
+    budget_points=100,
+    order_id=None,
+):
     registry = {uid: p["hotkey"] for uid, p in peers.items()}
-    draws = {v: secrets.token_hex(32) for v in ("v1", "v2")}
+    versions = editions(single_version)
+    first = versions[0]
+    draws = {v: secrets.token_hex(32) for v in versions}
     spec = contract(
         task,
-        secrets.token_hex(16),
+        secrets.token_hex(16) if order_id is None else order_id,
         registry,
         seed,
         {v: digest(n) for v, n in draws.items()},
         chain,
+        single_version=single_version,
+        budget_points=budget_points,
     )
     actor = Validator(key, peers, spec)
-    commits = actor.parallel("commit", ("1", "2"))
+    commits = actor.parallel("commit", ("1", "2"), first)
     actor.parallel(
         "reveal",
         ("1", "2"),
+        first,
         seal={
             uid: r.get("commitment")
             for uid, r in commits.items()
             if isinstance(r, dict)
         },
     )
-    actor.parallel("audit", ("3", "4"))
-    _, _, repair, _, _ = validate_round(
-        spec, key.ss58_address, actor.log, draws, initial=True
-    )
-    actor.parallel("audit", ("3", "4"), "v2", seal=repair)
+    actor.parallel("audit", ("3", "4"), first)
+    if len(versions) == 2:
+        _, _, repair, _, _ = validate_round(
+            spec, key.ss58_address, actor.log, draws, initial=True
+        )
+        actor.parallel("audit", ("3", "4"), "v2", seal=repair)
     result = settle(spec, key.ss58_address, actor.log, draws)
     note = sign_statement(
         key,
         dict(
             order=spec["order"],
             result=digest(result),
-            certificate=result["certificate"]["id"],
+            certificate=certificate_id(result),
         ),
     )
     receipt = dict(

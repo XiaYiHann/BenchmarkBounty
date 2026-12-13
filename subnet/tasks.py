@@ -177,7 +177,20 @@ def audit(task, method, version):
     )
 
 
-def investigate(task, strategy, seed):
+def miner_check(task, row):
+    """A miner-side check of its shortlist without the validator's reference."""
+    if task == MATH:
+        a, b = vsr.product_ratio(row["answer"])
+        c, d = vsr.product_ratio(row["reference"])
+        return a * d == b * c
+    if task == INFRA:
+        remaining = row["deadline_us"] - row["first_us"]
+        return row["tokens"] == 32 and row["end_us"] - row["first_us"] <= remaining
+    require(task == RETRIEVAL, "Unsupported task")
+    return sorted(row["ranking"][:2]) == sorted(row["relevant"])
+
+
+def investigate(task, strategy, seed, version="v1"):
     rows = records(task)
     if task == MATH:
         ids = propose(rows, strategy, seed, LIMIT)
@@ -211,6 +224,20 @@ def investigate(task, strategy, seed):
             raise ValueError("Unknown retrieval strategy")
         ids = [x["id"] for x in r if x["archived"]][:LIMIT]
     mapping = {r["id"]: r for r in rows}
+    if version == "v2":
+        # A clean-release buyer purchases a fresh audit. A miner can abstain
+        # when none of its shortlisted cases contradicts the release.
+        decisions = dict(zip(mapping, published(task, version), strict=True))
+        return [
+            dict(
+                case=key,
+                proposed=not decisions[key],
+                record_sha256=digest(mapping[key]),
+            )
+            for key in ids
+            if miner_check(task, mapping[key]) != decisions[key]
+        ]
+    require(version == "v1", "Unknown audit version")
     return [
         dict(
             case=key,
@@ -252,7 +279,30 @@ def manifest(task):
     )
 
 
-def contract(task, order, registry, seed, draws, chain=None):
+def editions(single_version=None):
+    require(single_version in (None, "v1", "v2"), "Unsupported audit version")
+    return [single_version] if single_version else ["v1", "v2"]
+
+
+def valid_budget(points):
+    return type(points) is int and 10 <= points <= 10000 and points % 10 == 0
+
+
+def contract(
+    task,
+    order,
+    registry,
+    seed,
+    draws,
+    chain=None,
+    *,
+    single_version=None,
+    budget_points=100,
+):
+    require(
+        valid_budget(budget_points), "Budget must be 10 to 10000 points in steps of 10"
+    )
+    versions = editions(single_version)
     require(
         task in TASKS and type(seed) is int and 0 <= seed < 1000,
         "Bad benchmark or seed",
@@ -262,10 +312,10 @@ def contract(task, order, registry, seed, draws, chain=None):
         "Four different registered identities required",
     )
     require(
-        set(draws) == {"v1", "v2"}
-        and len(set(draws.values())) == 2
+        set(draws) == set(versions)
+        and len(set(draws.values())) == len(versions)
         and all(len(x) == 64 for x in draws.values()),
-        "Two sealed draws required",
+        "A distinct sealed draw is required for each version",
     )
     spec = dict(
         order=order,
@@ -275,11 +325,11 @@ def contract(task, order, registry, seed, draws, chain=None):
         policies=dict(zip(("3", "4"), methods(task), strict=True)),
         draw_commitments=draws,
         roles={"1": "challenge", "2": "challenge", "3": "audit", "4": "audit"},
-        version_order=["v1", "v2"],
-        budget=10000,
+        version_order=versions,
+        budget=budget_points * 100,
         priority="first valid sealed position, split simultaneous ties",
-        audit_per_version_per_uid=750,
-        bounty=7000,
+        audit_per_version_per_uid=budget_points * 15 // 2,
+        bounty=budget_points * 70,
         units="hundredths of one simulated point",
         max_reports=LIMIT,
         sample_size=min(64, len(records(task))),
@@ -317,6 +367,10 @@ def check_contract(spec):
         spec["seed"],
         spec["draw_commitments"],
         spec.get("chain"),
+        budget_points=spec["budget"] // 100,
+        single_version=spec["version_order"][0]
+        if len(spec["version_order"]) == 1
+        else None,
     )
     require(digest(spec) == digest(expected), "Contract mismatch")
     return task

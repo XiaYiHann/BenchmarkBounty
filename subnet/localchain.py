@@ -91,6 +91,29 @@ def verify_weights(proposed, actual):
     return {str(i): val / total for i, val in actual.items()}
 
 
+async def next_snapshot(client, port, doc, previous=None):
+    """Wait for an actual Yuma pass after enrollment or the previous observation.
+
+    Registration grows SubnetworkN immediately. StakeWeight can still describe
+    the previous epoch. Never pad the vector or relax historical checks.
+    """
+    from subnet.proof import observe
+
+    binding = doc["contract"]["chain"]
+    boundary = binding["registered_at"] if previous is None else previous["read_at"]
+    earliest = boundary + (1 if previous is None else previous["state"]["Tempo"] + 1)
+    async with asyncio.timeout(90):
+        while True:
+            height = int(await client.finalized_block())
+            if height >= earliest:
+                step = await client.query(
+                    ST.LastYumaStepBlock, [binding["netuid"]], block=height
+                )
+                if step is not None and int(step) > boundary:
+                    return await observe(client, port, doc, height=height)
+            await asyncio.sleep(0.6)
+
+
 class LocalChain:
     def __init__(self, port, key):
         self.port = port
@@ -299,10 +322,9 @@ class LocalChain:
         return {uid: int(pos) for uid, pos in zip(peers, values, strict=True)}
 
     async def publish(self, doc, peers):
-        from subnet.market import verify_market
-        from subnet.proof import make_proof, observe
+        from subnet.proof import make_proof, verify_payload
 
-        result = verify_market(doc)
+        result = verify_payload(doc)
         n = self.n
         require(
             doc["contract"]["chain"] == self.binding,
@@ -332,13 +354,8 @@ class LocalChain:
             call, self.owner, signer="hotkey", wait_for_finalization=True
         )
         self.note("commit_certificate_and_ledger", ack)
-        before = await observe(self.c, self.port, doc)
-        # Wait for a full tempo, not just the inclusion of our write.
-        target = before["read_at"] + before["state"]["Tempo"] + 1
-        async with asyncio.timeout(90):
-            while await self.c.finalized_block() < target:
-                await asyncio.sleep(0.6)
-        after = await observe(self.c, self.port, doc)
+        before = await next_snapshot(self.c, self.port, doc)
+        after = await next_snapshot(self.c, self.port, doc, before)
         print(
             "Finalized readback",
             after["read_at"],

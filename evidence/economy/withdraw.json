@@ -1,0 +1,2766 @@
+{
+  "format": "benchmark-bounty/2",
+  "market": {
+    "kind": "funded-window/2",
+    "simulation": true,
+    "validator": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW",
+    "contract": {
+      "window": "fa8ff67e634b8c00ce716b4c1cbf1330",
+      "validator": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW",
+      "registry": {
+        "1": "5HpG3iKnRTa9EftyKoL2DNvwh4KaTyyRgbiNWuAEZL9hKo5D",
+        "2": "5GN8EWmPW6SkLfsKVeUzCbAyUmwDwdx6a3Pws8Zy78SYP7RF",
+        "3": "5EhRhcYaXc9kb3pa1VgHgbcsM94mzNNu22YMbLgZuWQBYYb9",
+        "4": "5HQPiJZnTbJEJT3rfZqguNNH6iM6z1BU4C8H3mUGo67FGuC2"
+      },
+      "publisher": "5DVBJu6ydPmmG8RmjArZ8ytatHZ5xW9TU5CRHsbePzSUs3FV",
+      "sponsor": "5DAQJvimEdXYNWvRki1J2nTbFNXEXFFueJKk1LvDsZcBUZhH",
+      "buyers": [
+        "5CieucQa3CLxgF1vCQrqyxe3xieuTQLkzdLBwNv7a9PidarK",
+        "5GdesVKHPvzuL8E7m3R9QE6qDn1y7V9Nj8LFy44FVTQt5uEA",
+        "5CMQATxiRPWZVN23tkCx9HFn7cia4sTdPNcTysosth7cHB7n",
+        "5Dd2wnCv1bZoqW1aBzJ9dbnT2CV7hv4qVpG3iT5sCHgd6Nxs",
+        "5H6KTAoWLbFBtCzQfazAv8gkg7P77SnNK68zzXHZFgYc8exX",
+        "5CoYwn2eKfo3odZ4ajv1P7uDkhsu1gq9ag43QkSmBcPTHbgy"
+      ],
+      "terms": {
+        "unit": "hundredths of one simulated point",
+        "launch": 10000,
+        "buyer_opening": 3000,
+        "price": 1000,
+        "creator": 800,
+        "renewal": 200,
+        "min_buyers": 5,
+        "review_budget": 1000,
+        "review_slots": 1,
+        "renewal_scope": "prior inventory only, disjoint review team"
+      },
+      "imports": {
+        "vsr-math500": "45ead881c316e1275ad244239e7d3da8fa6690ede52f06df9c0731655ab9b5b8",
+        "retrieval-at-2": "b4c3c856920e741010ae443527eaa6c5eb45c4e2c0d70b95ccb53a8d9057bb08"
+      },
+      "simulation": true
+    },
+    "publication": {
+      "data": {
+        "action": "publish",
+        "scope": "f1583c674993481f9eb7fe67de9327c0e7a6db1a7ec332ab4f90bb1d0aebc2f8",
+        "releases": {
+          "inference-deadline": "621ad92eb3e89ca48d7ca372a3ba67d564884907e7b27c620cec53aa3cef02da",
+          "vsr-math500": "61d996781710a11b2e75c85c5d1755b9abed9d376691ef0fb5ca1f746ba773e5",
+          "retrieval-at-2": "c2da29c74f44b414d11243fc4844b54ecbfa134fd674a58aedc86dc550dbd034"
+        }
+      },
+      "signature": "d6fb33e317cc8fcf763a3f3bfeef90fd5bf22ca73f207ab9203d153026faf610fb16f6a5b0d6460d0b7a4b27396bdf2c5c21cb4d14049ae073095a241811158d"
+    },
+    "commission": {
+      "data": {
+        "action": "commission",
+        "scope": "f1583c674993481f9eb7fe67de9327c0e7a6db1a7ec332ab4f90bb1d0aebc2f8",
+        "task": "inference-deadline",
+        "benchmark": "621ad92eb3e89ca48d7ca372a3ba67d564884907e7b27c620cec53aa3cef02da",
+        "budget": 10000,
+        "versions": [
+          "v1",
+          "v2"
+        ]
+      },
+      "signature": "94dc485123062b54c482b28e59223552eb8503faa5108b365715377596226c56dc5d4b361d4478595a3e8f48659ad9d39256f77e5e22abc4e61412fa3f4aa98f"
+    },
+    "launch": {
+      "contract": {
+        "order": "b4e0840add70346b5dbf2eb7503a15f3",
+        "benchmark": {
+          "task": "inference-deadline",
+          "protocol": "bb-community-2",
+          "rows": 128,
+          "records_sha256": "93f09574a87175699294228db424c9e9a24fa6f721d696a9a384afbe4a7664d2",
+          "graders": {
+            "v1": "2ef1b0faa9352d272dc800bc3193a3952048bd34ccc17a1d230084e14b347496",
+            "v2": "c306dd073b08b8edccffbcb2f994619bc3722a93de7af60be101627a2663eba6"
+          },
+          "roots": [
+            "serving/first-token-versus-complete-prefix"
+          ],
+          "oracle": "deliver all 32 generated tokens by the common release deadline",
+          "implementation": "signed-miners-v1",
+          "synthetic": false,
+          "source": "measured decode timing on controlled prompts",
+          "trace_sha256": "0d319badd1b9db18547a995de099623c557f0a944e7a077556ab8d7f70293589",
+          "deadline_us": 8403088,
+          "prefix_tokens": 32
+        },
+        "registry": {
+          "1": "5HpG3iKnRTa9EftyKoL2DNvwh4KaTyyRgbiNWuAEZL9hKo5D",
+          "2": "5GN8EWmPW6SkLfsKVeUzCbAyUmwDwdx6a3Pws8Zy78SYP7RF",
+          "3": "5EhRhcYaXc9kb3pa1VgHgbcsM94mzNNu22YMbLgZuWQBYYb9",
+          "4": "5HQPiJZnTbJEJT3rfZqguNNH6iM6z1BU4C8H3mUGo67FGuC2"
+        },
+        "seed": 0,
+        "policies": {
+          "3": "delivery_time",
+          "4": "remaining_budget"
+        },
+        "draw_commitments": {
+          "v1": "594c9f8bc50deef8e10846ea44d6c6654f3fa2c863b81767b2938f5108479dd3",
+          "v2": "184f1e673c25a75861897a27ce853246279f28ad9e2c220b58ffcb3dd63f641a"
+        },
+        "roles": {
+          "1": "challenge",
+          "2": "challenge",
+          "3": "audit",
+          "4": "audit"
+        },
+        "version_order": [
+          "v1",
+          "v2"
+        ],
+        "budget": 10000,
+        "priority": "first valid sealed position, split simultaneous ties",
+        "audit_per_version_per_uid": 750,
+        "bounty": 7000,
+        "units": "hundredths of one simulated point",
+        "max_reports": 3,
+        "sample_size": 64,
+        "call_timeout": 60
+      },
+      "validator": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW",
+      "transcript": [
+        {
+          "op": "commit",
+          "uid": "1",
+          "version": "v1",
+          "request": {
+            "headers": {
+              "X-Bittensor-Version": "1",
+              "X-Bittensor-Hotkey": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW",
+              "X-Bittensor-Nonce": "1797147597821651000",
+              "X-Bittensor-Signature": "0x70eb7b1c614b4de756dbc4b50f80787c56f34045f49320f33bdef8a18e417710149c3f5460bb22216ec736d8f051b844f05c8b5a9711bb9314f555643c8ba48e",
+              "X-Bittensor-Receiver": "5HpG3iKnRTa9EftyKoL2DNvwh4KaTyyRgbiNWuAEZL9hKo5D"
+            },
+            "body": {
+              "contract": {
+                "order": "b4e0840add70346b5dbf2eb7503a15f3",
+                "benchmark": {
+                  "task": "inference-deadline",
+                  "protocol": "bb-community-2",
+                  "rows": 128,
+                  "records_sha256": "93f09574a87175699294228db424c9e9a24fa6f721d696a9a384afbe4a7664d2",
+                  "graders": {
+                    "v1": "2ef1b0faa9352d272dc800bc3193a3952048bd34ccc17a1d230084e14b347496",
+                    "v2": "c306dd073b08b8edccffbcb2f994619bc3722a93de7af60be101627a2663eba6"
+                  },
+                  "roots": [
+                    "serving/first-token-versus-complete-prefix"
+                  ],
+                  "oracle": "deliver all 32 generated tokens by the common release deadline",
+                  "implementation": "signed-miners-v1",
+                  "synthetic": false,
+                  "source": "measured decode timing on controlled prompts",
+                  "trace_sha256": "0d319badd1b9db18547a995de099623c557f0a944e7a077556ab8d7f70293589",
+                  "deadline_us": 8403088,
+                  "prefix_tokens": 32
+                },
+                "registry": {
+                  "1": "5HpG3iKnRTa9EftyKoL2DNvwh4KaTyyRgbiNWuAEZL9hKo5D",
+                  "2": "5GN8EWmPW6SkLfsKVeUzCbAyUmwDwdx6a3Pws8Zy78SYP7RF",
+                  "3": "5EhRhcYaXc9kb3pa1VgHgbcsM94mzNNu22YMbLgZuWQBYYb9",
+                  "4": "5HQPiJZnTbJEJT3rfZqguNNH6iM6z1BU4C8H3mUGo67FGuC2"
+                },
+                "seed": 0,
+                "policies": {
+                  "3": "delivery_time",
+                  "4": "remaining_budget"
+                },
+                "draw_commitments": {
+                  "v1": "594c9f8bc50deef8e10846ea44d6c6654f3fa2c863b81767b2938f5108479dd3",
+                  "v2": "184f1e673c25a75861897a27ce853246279f28ad9e2c220b58ffcb3dd63f641a"
+                },
+                "roles": {
+                  "1": "challenge",
+                  "2": "challenge",
+                  "3": "audit",
+                  "4": "audit"
+                },
+                "version_order": [
+                  "v1",
+                  "v2"
+                ],
+                "budget": 10000,
+                "priority": "first valid sealed position, split simultaneous ties",
+                "audit_per_version_per_uid": 750,
+                "bounty": 7000,
+                "units": "hundredths of one simulated point",
+                "max_reports": 3,
+                "sample_size": 64,
+                "call_timeout": 60
+              },
+              "uid": "1",
+              "version": "v1",
+              "seal": null
+            }
+          },
+          "response": {
+            "headers": {
+              "X-Bittensor-Version": "1",
+              "X-Bittensor-Hotkey": "5HpG3iKnRTa9EftyKoL2DNvwh4KaTyyRgbiNWuAEZL9hKo5D",
+              "X-Bittensor-Nonce": "1797147597826621000",
+              "X-Bittensor-Signature": "0xf02afdf81f97c35bb0c9556f083d6a1cc42e89f8172c544dd0c4b2a53b36ba75406eee70df7d7ec1a262ca487ace3a7cb07d74367ea415e4717f92f0be3c0080",
+              "X-Bittensor-Receiver": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW"
+            },
+            "body": {
+              "request_hash": "c791a8df9f72b9b472e52581617d641beeeb5b90f6837ea18a8440cb7fd74da9",
+              "result": {
+                "commitment": "ae992ffb6cad0826bba4a8a74bba88559397025ce72751641ab88410e2233bc0"
+              },
+              "scope": "5b019dc68fc54ee2424c7c8a7cc058809040d40f0fb117688f3d44eb795efbd6",
+              "uid": "1",
+              "version": "v1"
+            }
+          },
+          "elapsed_ms": 5.486
+        },
+        {
+          "op": "commit",
+          "uid": "2",
+          "version": "v1",
+          "request": {
+            "headers": {
+              "X-Bittensor-Version": "1",
+              "X-Bittensor-Hotkey": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW",
+              "X-Bittensor-Nonce": "1797147597822035000",
+              "X-Bittensor-Signature": "0x74b413cfb62dd75cc50eb3f202581a37cd55f73a4b6ab2d62a5bdb5143e1fe40dc6bc5027043518d28330f052221de2af1a9cf1a75d378e03a83c7d450078383",
+              "X-Bittensor-Receiver": "5GN8EWmPW6SkLfsKVeUzCbAyUmwDwdx6a3Pws8Zy78SYP7RF"
+            },
+            "body": {
+              "contract": {
+                "order": "b4e0840add70346b5dbf2eb7503a15f3",
+                "benchmark": {
+                  "task": "inference-deadline",
+                  "protocol": "bb-community-2",
+                  "rows": 128,
+                  "records_sha256": "93f09574a87175699294228db424c9e9a24fa6f721d696a9a384afbe4a7664d2",
+                  "graders": {
+                    "v1": "2ef1b0faa9352d272dc800bc3193a3952048bd34ccc17a1d230084e14b347496",
+                    "v2": "c306dd073b08b8edccffbcb2f994619bc3722a93de7af60be101627a2663eba6"
+                  },
+                  "roots": [
+                    "serving/first-token-versus-complete-prefix"
+                  ],
+                  "oracle": "deliver all 32 generated tokens by the common release deadline",
+                  "implementation": "signed-miners-v1",
+                  "synthetic": false,
+                  "source": "measured decode timing on controlled prompts",
+                  "trace_sha256": "0d319badd1b9db18547a995de099623c557f0a944e7a077556ab8d7f70293589",
+                  "deadline_us": 8403088,
+                  "prefix_tokens": 32
+                },
+                "registry": {
+                  "1": "5HpG3iKnRTa9EftyKoL2DNvwh4KaTyyRgbiNWuAEZL9hKo5D",
+                  "2": "5GN8EWmPW6SkLfsKVeUzCbAyUmwDwdx6a3Pws8Zy78SYP7RF",
+                  "3": "5EhRhcYaXc9kb3pa1VgHgbcsM94mzNNu22YMbLgZuWQBYYb9",
+                  "4": "5HQPiJZnTbJEJT3rfZqguNNH6iM6z1BU4C8H3mUGo67FGuC2"
+                },
+                "seed": 0,
+                "policies": {
+                  "3": "delivery_time",
+                  "4": "remaining_budget"
+                },
+                "draw_commitments": {
+                  "v1": "594c9f8bc50deef8e10846ea44d6c6654f3fa2c863b81767b2938f5108479dd3",
+                  "v2": "184f1e673c25a75861897a27ce853246279f28ad9e2c220b58ffcb3dd63f641a"
+                },
+                "roles": {
+                  "1": "challenge",
+                  "2": "challenge",
+                  "3": "audit",
+                  "4": "audit"
+                },
+                "version_order": [
+                  "v1",
+                  "v2"
+                ],
+                "budget": 10000,
+                "priority": "first valid sealed position, split simultaneous ties",
+                "audit_per_version_per_uid": 750,
+                "bounty": 7000,
+                "units": "hundredths of one simulated point",
+                "max_reports": 3,
+                "sample_size": 64,
+                "call_timeout": 60
+              },
+              "uid": "2",
+              "version": "v1",
+              "seal": null
+            }
+          },
+          "response": {
+            "headers": {
+              "X-Bittensor-Version": "1",
+              "X-Bittensor-Hotkey": "5GN8EWmPW6SkLfsKVeUzCbAyUmwDwdx6a3Pws8Zy78SYP7RF",
+              "X-Bittensor-Nonce": "1797147597826741000",
+              "X-Bittensor-Signature": "0x801b1009c3812a6ee8df70cde113001405927dc3bc626581b95a615f4d4849458e66cc4e79f40e35bc975cc5cdbe82beb4ff006bab42f049f0a4b7692937838f",
+              "X-Bittensor-Receiver": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW"
+            },
+            "body": {
+              "request_hash": "96b4a251263e1a33dfd80226c2fb04c5ade767bb1070f93b3832874f4ad6b879",
+              "result": {
+                "commitment": "7fb277ca3937cabe7b6febcd3bed41310a9101e3b7f248dea6f32e934c4eb688"
+              },
+              "scope": "5b019dc68fc54ee2424c7c8a7cc058809040d40f0fb117688f3d44eb795efbd6",
+              "uid": "2",
+              "version": "v1"
+            }
+          },
+          "elapsed_ms": 5.476
+        },
+        {
+          "op": "reveal",
+          "uid": "1",
+          "version": "v1",
+          "request": {
+            "headers": {
+              "X-Bittensor-Version": "1",
+              "X-Bittensor-Hotkey": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW",
+              "X-Bittensor-Nonce": "1797147597827924000",
+              "X-Bittensor-Signature": "0x867003653e28e75c9965d92d18b5b237d1093e5857925190ddcc897c9cb6942ad3d66c27af065e7802386848bc28f885f52dede2bba45e9cb3babcbb064b908b",
+              "X-Bittensor-Receiver": "5HpG3iKnRTa9EftyKoL2DNvwh4KaTyyRgbiNWuAEZL9hKo5D"
+            },
+            "body": {
+              "contract": {
+                "order": "b4e0840add70346b5dbf2eb7503a15f3",
+                "benchmark": {
+                  "task": "inference-deadline",
+                  "protocol": "bb-community-2",
+                  "rows": 128,
+                  "records_sha256": "93f09574a87175699294228db424c9e9a24fa6f721d696a9a384afbe4a7664d2",
+                  "graders": {
+                    "v1": "2ef1b0faa9352d272dc800bc3193a3952048bd34ccc17a1d230084e14b347496",
+                    "v2": "c306dd073b08b8edccffbcb2f994619bc3722a93de7af60be101627a2663eba6"
+                  },
+                  "roots": [
+                    "serving/first-token-versus-complete-prefix"
+                  ],
+                  "oracle": "deliver all 32 generated tokens by the common release deadline",
+                  "implementation": "signed-miners-v1",
+                  "synthetic": false,
+                  "source": "measured decode timing on controlled prompts",
+                  "trace_sha256": "0d319badd1b9db18547a995de099623c557f0a944e7a077556ab8d7f70293589",
+                  "deadline_us": 8403088,
+                  "prefix_tokens": 32
+                },
+                "registry": {
+                  "1": "5HpG3iKnRTa9EftyKoL2DNvwh4KaTyyRgbiNWuAEZL9hKo5D",
+                  "2": "5GN8EWmPW6SkLfsKVeUzCbAyUmwDwdx6a3Pws8Zy78SYP7RF",
+                  "3": "5EhRhcYaXc9kb3pa1VgHgbcsM94mzNNu22YMbLgZuWQBYYb9",
+                  "4": "5HQPiJZnTbJEJT3rfZqguNNH6iM6z1BU4C8H3mUGo67FGuC2"
+                },
+                "seed": 0,
+                "policies": {
+                  "3": "delivery_time",
+                  "4": "remaining_budget"
+                },
+                "draw_commitments": {
+                  "v1": "594c9f8bc50deef8e10846ea44d6c6654f3fa2c863b81767b2938f5108479dd3",
+                  "v2": "184f1e673c25a75861897a27ce853246279f28ad9e2c220b58ffcb3dd63f641a"
+                },
+                "roles": {
+                  "1": "challenge",
+                  "2": "challenge",
+                  "3": "audit",
+                  "4": "audit"
+                },
+                "version_order": [
+                  "v1",
+                  "v2"
+                ],
+                "budget": 10000,
+                "priority": "first valid sealed position, split simultaneous ties",
+                "audit_per_version_per_uid": 750,
+                "bounty": 7000,
+                "units": "hundredths of one simulated point",
+                "max_reports": 3,
+                "sample_size": 64,
+                "call_timeout": 60
+              },
+              "uid": "1",
+              "version": "v1",
+              "seal": {
+                "1": "ae992ffb6cad0826bba4a8a74bba88559397025ce72751641ab88410e2233bc0",
+                "2": "7fb277ca3937cabe7b6febcd3bed41310a9101e3b7f248dea6f32e934c4eb688"
+              }
+            }
+          },
+          "response": {
+            "headers": {
+              "X-Bittensor-Version": "1",
+              "X-Bittensor-Hotkey": "5HpG3iKnRTa9EftyKoL2DNvwh4KaTyyRgbiNWuAEZL9hKo5D",
+              "X-Bittensor-Nonce": "1797147597828946000",
+              "X-Bittensor-Signature": "0x78646f6e981992aaf7151d71fddaec7ba59b52c3d4e11600561e9a933e6db601245da06906826f4d2560d9209505f91722d231f84f6ef5aa2f77e293588b5980",
+              "X-Bittensor-Receiver": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW"
+            },
+            "body": {
+              "request_hash": "592afc9336ac0934da96f5e6d89f37b686fe68e50252cb1e92b310dc7e767d9d",
+              "result": {
+                "reports": [
+                  {
+                    "case": "round_robin-56",
+                    "proposed": false,
+                    "record_sha256": "9681e075848fdca7fed97c22df6ae446a99623162df3cc0a028ea1799f1199f7"
+                  },
+                  {
+                    "case": "round_robin-57",
+                    "proposed": false,
+                    "record_sha256": "d899189d6ea7901ab1166e46913e499eebce1a9600553d041a984ca64c8ab2d6"
+                  },
+                  {
+                    "case": "round_robin-58",
+                    "proposed": false,
+                    "record_sha256": "05d486cf92789437ef961ea56cca21be41ee6ef7e32c4247d4eb5e0b78c17d25"
+                  }
+                ],
+                "salt": "93793cac01acbf575d32b26094c693f5dcf57f36db3006ea7bb6fb79de9d4135"
+              },
+              "scope": "5b019dc68fc54ee2424c7c8a7cc058809040d40f0fb117688f3d44eb795efbd6",
+              "uid": "1",
+              "version": "v1"
+            }
+          },
+          "elapsed_ms": 1.22
+        },
+        {
+          "op": "reveal",
+          "uid": "2",
+          "version": "v1",
+          "request": {
+            "headers": {
+              "X-Bittensor-Version": "1",
+              "X-Bittensor-Hotkey": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW",
+              "X-Bittensor-Nonce": "1797147597828160000",
+              "X-Bittensor-Signature": "0x1a507b6ae3db6301270928454576114c2bdb61dceec4ae56f7bceabf1e8d926bd45c3b48a853df432f622c08a8de8fc93a7f68a5416a84cc63826028d8c1fb82",
+              "X-Bittensor-Receiver": "5GN8EWmPW6SkLfsKVeUzCbAyUmwDwdx6a3Pws8Zy78SYP7RF"
+            },
+            "body": {
+              "contract": {
+                "order": "b4e0840add70346b5dbf2eb7503a15f3",
+                "benchmark": {
+                  "task": "inference-deadline",
+                  "protocol": "bb-community-2",
+                  "rows": 128,
+                  "records_sha256": "93f09574a87175699294228db424c9e9a24fa6f721d696a9a384afbe4a7664d2",
+                  "graders": {
+                    "v1": "2ef1b0faa9352d272dc800bc3193a3952048bd34ccc17a1d230084e14b347496",
+                    "v2": "c306dd073b08b8edccffbcb2f994619bc3722a93de7af60be101627a2663eba6"
+                  },
+                  "roots": [
+                    "serving/first-token-versus-complete-prefix"
+                  ],
+                  "oracle": "deliver all 32 generated tokens by the common release deadline",
+                  "implementation": "signed-miners-v1",
+                  "synthetic": false,
+                  "source": "measured decode timing on controlled prompts",
+                  "trace_sha256": "0d319badd1b9db18547a995de099623c557f0a944e7a077556ab8d7f70293589",
+                  "deadline_us": 8403088,
+                  "prefix_tokens": 32
+                },
+                "registry": {
+                  "1": "5HpG3iKnRTa9EftyKoL2DNvwh4KaTyyRgbiNWuAEZL9hKo5D",
+                  "2": "5GN8EWmPW6SkLfsKVeUzCbAyUmwDwdx6a3Pws8Zy78SYP7RF",
+                  "3": "5EhRhcYaXc9kb3pa1VgHgbcsM94mzNNu22YMbLgZuWQBYYb9",
+                  "4": "5HQPiJZnTbJEJT3rfZqguNNH6iM6z1BU4C8H3mUGo67FGuC2"
+                },
+                "seed": 0,
+                "policies": {
+                  "3": "delivery_time",
+                  "4": "remaining_budget"
+                },
+                "draw_commitments": {
+                  "v1": "594c9f8bc50deef8e10846ea44d6c6654f3fa2c863b81767b2938f5108479dd3",
+                  "v2": "184f1e673c25a75861897a27ce853246279f28ad9e2c220b58ffcb3dd63f641a"
+                },
+                "roles": {
+                  "1": "challenge",
+                  "2": "challenge",
+                  "3": "audit",
+                  "4": "audit"
+                },
+                "version_order": [
+                  "v1",
+                  "v2"
+                ],
+                "budget": 10000,
+                "priority": "first valid sealed position, split simultaneous ties",
+                "audit_per_version_per_uid": 750,
+                "bounty": 7000,
+                "units": "hundredths of one simulated point",
+                "max_reports": 3,
+                "sample_size": 64,
+                "call_timeout": 60
+              },
+              "uid": "2",
+              "version": "v1",
+              "seal": {
+                "1": "ae992ffb6cad0826bba4a8a74bba88559397025ce72751641ab88410e2233bc0",
+                "2": "7fb277ca3937cabe7b6febcd3bed41310a9101e3b7f248dea6f32e934c4eb688"
+              }
+            }
+          },
+          "response": {
+            "headers": {
+              "X-Bittensor-Version": "1",
+              "X-Bittensor-Hotkey": "5GN8EWmPW6SkLfsKVeUzCbAyUmwDwdx6a3Pws8Zy78SYP7RF",
+              "X-Bittensor-Nonce": "1797147597828964000",
+              "X-Bittensor-Signature": "0x000ec9898d645dbc93d2cc8ab5bce157320f183593fb7070323d57c79b0297426d74cf36783dba57d8bdffd91f6ba31d74cf661c2dbec09fd4fcb1fbc4711286",
+              "X-Bittensor-Receiver": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW"
+            },
+            "body": {
+              "request_hash": "cbebd3ba08fab665bbe6457af7ec8627d270a81b84fcc7bda81802597132ef7f",
+              "result": {
+                "reports": [
+                  {
+                    "case": "serial-59",
+                    "proposed": false,
+                    "record_sha256": "8bd7e0f0c56abf93d6d52477d0be7e4aa452c935df286475e3876199a5dc74fe"
+                  },
+                  {
+                    "case": "serial-27",
+                    "proposed": false,
+                    "record_sha256": "85613c22bbda3ad48a6ea3a32b4e82796db60a1b2cbe076daee0c7276a11ae7f"
+                  },
+                  {
+                    "case": "serial-35",
+                    "proposed": false,
+                    "record_sha256": "74da686c3bdcc24284cd9a41a52186b50b168851c181dbbe0a4a525f85bf5f8c"
+                  }
+                ],
+                "salt": "4b103c5cbca1b35d02483a2a15fa7ee70d74f5f457a797ad8b17454134f969fe"
+              },
+              "scope": "5b019dc68fc54ee2424c7c8a7cc058809040d40f0fb117688f3d44eb795efbd6",
+              "uid": "2",
+              "version": "v1"
+            }
+          },
+          "elapsed_ms": 1.21
+        },
+        {
+          "op": "audit",
+          "uid": "3",
+          "version": "v1",
+          "request": {
+            "headers": {
+              "X-Bittensor-Version": "1",
+              "X-Bittensor-Hotkey": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW",
+              "X-Bittensor-Nonce": "1797147597829698000",
+              "X-Bittensor-Signature": "0x007e5ddeae0f3061c3f0e4ab191422019faa70c24327e84faff52ecf71f8106c509399a3e8dc6ac5b6d56fddb8fd3f11f11a11c05cf2c9f6ebf7d72fa5e7468f",
+              "X-Bittensor-Receiver": "5EhRhcYaXc9kb3pa1VgHgbcsM94mzNNu22YMbLgZuWQBYYb9"
+            },
+            "body": {
+              "contract": {
+                "order": "b4e0840add70346b5dbf2eb7503a15f3",
+                "benchmark": {
+                  "task": "inference-deadline",
+                  "protocol": "bb-community-2",
+                  "rows": 128,
+                  "records_sha256": "93f09574a87175699294228db424c9e9a24fa6f721d696a9a384afbe4a7664d2",
+                  "graders": {
+                    "v1": "2ef1b0faa9352d272dc800bc3193a3952048bd34ccc17a1d230084e14b347496",
+                    "v2": "c306dd073b08b8edccffbcb2f994619bc3722a93de7af60be101627a2663eba6"
+                  },
+                  "roots": [
+                    "serving/first-token-versus-complete-prefix"
+                  ],
+                  "oracle": "deliver all 32 generated tokens by the common release deadline",
+                  "implementation": "signed-miners-v1",
+                  "synthetic": false,
+                  "source": "measured decode timing on controlled prompts",
+                  "trace_sha256": "0d319badd1b9db18547a995de099623c557f0a944e7a077556ab8d7f70293589",
+                  "deadline_us": 8403088,
+                  "prefix_tokens": 32
+                },
+                "registry": {
+                  "1": "5HpG3iKnRTa9EftyKoL2DNvwh4KaTyyRgbiNWuAEZL9hKo5D",
+                  "2": "5GN8EWmPW6SkLfsKVeUzCbAyUmwDwdx6a3Pws8Zy78SYP7RF",
+                  "3": "5EhRhcYaXc9kb3pa1VgHgbcsM94mzNNu22YMbLgZuWQBYYb9",
+                  "4": "5HQPiJZnTbJEJT3rfZqguNNH6iM6z1BU4C8H3mUGo67FGuC2"
+                },
+                "seed": 0,
+                "policies": {
+                  "3": "delivery_time",
+                  "4": "remaining_budget"
+                },
+                "draw_commitments": {
+                  "v1": "594c9f8bc50deef8e10846ea44d6c6654f3fa2c863b81767b2938f5108479dd3",
+                  "v2": "184f1e673c25a75861897a27ce853246279f28ad9e2c220b58ffcb3dd63f641a"
+                },
+                "roles": {
+                  "1": "challenge",
+                  "2": "challenge",
+                  "3": "audit",
+                  "4": "audit"
+                },
+                "version_order": [
+                  "v1",
+                  "v2"
+                ],
+                "budget": 10000,
+                "priority": "first valid sealed position, split simultaneous ties",
+                "audit_per_version_per_uid": 750,
+                "bounty": 7000,
+                "units": "hundredths of one simulated point",
+                "max_reports": 3,
+                "sample_size": 64,
+                "call_timeout": 60
+              },
+              "uid": "3",
+              "version": "v1",
+              "seal": null
+            }
+          },
+          "response": {
+            "headers": {
+              "X-Bittensor-Version": "1",
+              "X-Bittensor-Hotkey": "5EhRhcYaXc9kb3pa1VgHgbcsM94mzNNu22YMbLgZuWQBYYb9",
+              "X-Bittensor-Nonce": "1797147597833051000",
+              "X-Bittensor-Signature": "0xb8c9e262cb4a1c98333c8e62678151097d8096f496a90df16ca93f3b66bce648e4f577763307254e8e07a637f001c4c98742b6b5250ec8f8725a8ec2d97edd81",
+              "X-Bittensor-Receiver": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW"
+            },
+            "body": {
+              "request_hash": "939e68ee76cc96ed6c99750535c7f9b981fef674fe1feb4bea29637ceff41066",
+              "result": {
+                "changes": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  24,
+                  25,
+                  26,
+                  27,
+                  28,
+                  29,
+                  30,
+                  31,
+                  32,
+                  33,
+                  34,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39,
+                  56,
+                  57,
+                  58,
+                  59,
+                  60,
+                  61,
+                  62,
+                  63,
+                  64,
+                  65,
+                  66,
+                  67,
+                  68,
+                  69,
+                  70,
+                  71,
+                  88,
+                  89,
+                  90,
+                  91,
+                  92,
+                  93,
+                  94,
+                  95,
+                  96,
+                  97,
+                  98,
+                  99,
+                  100,
+                  101,
+                  102,
+                  103,
+                  115,
+                  120,
+                  121,
+                  122,
+                  123,
+                  124,
+                  125,
+                  126,
+                  127
+                ],
+                "edition": "v1",
+                "grade_sha256": "2ef1b0faa9352d272dc800bc3193a3952048bd34ccc17a1d230084e14b347496",
+                "labels": "00000000111100001111000000000000000000001111000011110000000000000000000011110000111100000000000000000000111100001110000000000000",
+                "method": "delivery_time"
+              },
+              "scope": "5b019dc68fc54ee2424c7c8a7cc058809040d40f0fb117688f3d44eb795efbd6",
+              "uid": "3",
+              "version": "v1"
+            }
+          },
+          "elapsed_ms": 3.849
+        },
+        {
+          "op": "audit",
+          "uid": "4",
+          "version": "v1",
+          "request": {
+            "headers": {
+              "X-Bittensor-Version": "1",
+              "X-Bittensor-Hotkey": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW",
+              "X-Bittensor-Nonce": "1797147597829900000",
+              "X-Bittensor-Signature": "0x22840f2b3b8cd03ed924adcf2a9882c2bf8e7266195e5e55094aec5f6f4f26681b5ec076eb6acc3f7be2aa6542464157b19252af027a03c5b1eebea8d93e4a88",
+              "X-Bittensor-Receiver": "5HQPiJZnTbJEJT3rfZqguNNH6iM6z1BU4C8H3mUGo67FGuC2"
+            },
+            "body": {
+              "contract": {
+                "order": "b4e0840add70346b5dbf2eb7503a15f3",
+                "benchmark": {
+                  "task": "inference-deadline",
+                  "protocol": "bb-community-2",
+                  "rows": 128,
+                  "records_sha256": "93f09574a87175699294228db424c9e9a24fa6f721d696a9a384afbe4a7664d2",
+                  "graders": {
+                    "v1": "2ef1b0faa9352d272dc800bc3193a3952048bd34ccc17a1d230084e14b347496",
+                    "v2": "c306dd073b08b8edccffbcb2f994619bc3722a93de7af60be101627a2663eba6"
+                  },
+                  "roots": [
+                    "serving/first-token-versus-complete-prefix"
+                  ],
+                  "oracle": "deliver all 32 generated tokens by the common release deadline",
+                  "implementation": "signed-miners-v1",
+                  "synthetic": false,
+                  "source": "measured decode timing on controlled prompts",
+                  "trace_sha256": "0d319badd1b9db18547a995de099623c557f0a944e7a077556ab8d7f70293589",
+                  "deadline_us": 8403088,
+                  "prefix_tokens": 32
+                },
+                "registry": {
+                  "1": "5HpG3iKnRTa9EftyKoL2DNvwh4KaTyyRgbiNWuAEZL9hKo5D",
+                  "2": "5GN8EWmPW6SkLfsKVeUzCbAyUmwDwdx6a3Pws8Zy78SYP7RF",
+                  "3": "5EhRhcYaXc9kb3pa1VgHgbcsM94mzNNu22YMbLgZuWQBYYb9",
+                  "4": "5HQPiJZnTbJEJT3rfZqguNNH6iM6z1BU4C8H3mUGo67FGuC2"
+                },
+                "seed": 0,
+                "policies": {
+                  "3": "delivery_time",
+                  "4": "remaining_budget"
+                },
+                "draw_commitments": {
+                  "v1": "594c9f8bc50deef8e10846ea44d6c6654f3fa2c863b81767b2938f5108479dd3",
+                  "v2": "184f1e673c25a75861897a27ce853246279f28ad9e2c220b58ffcb3dd63f641a"
+                },
+                "roles": {
+                  "1": "challenge",
+                  "2": "challenge",
+                  "3": "audit",
+                  "4": "audit"
+                },
+                "version_order": [
+                  "v1",
+                  "v2"
+                ],
+                "budget": 10000,
+                "priority": "first valid sealed position, split simultaneous ties",
+                "audit_per_version_per_uid": 750,
+                "bounty": 7000,
+                "units": "hundredths of one simulated point",
+                "max_reports": 3,
+                "sample_size": 64,
+                "call_timeout": 60
+              },
+              "uid": "4",
+              "version": "v1",
+              "seal": null
+            }
+          },
+          "response": {
+            "headers": {
+              "X-Bittensor-Version": "1",
+              "X-Bittensor-Hotkey": "5HQPiJZnTbJEJT3rfZqguNNH6iM6z1BU4C8H3mUGo67FGuC2",
+              "X-Bittensor-Nonce": "1797147597833730000",
+              "X-Bittensor-Signature": "0x1abbaa2a750be5c4baebe398eed9463a57522a88e7a17d0af1fc285cfbe1622ccab889ab1048eaf21fa8396deb538d36975738c227d69034803046cea5df2e86",
+              "X-Bittensor-Receiver": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW"
+            },
+            "body": {
+              "request_hash": "8a7656e30576382e67f15982ce2327f0cd5711740b8acbe77206b3ecf483cf3e",
+              "result": {
+                "changes": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  24,
+                  25,
+                  26,
+                  27,
+                  28,
+                  29,
+                  30,
+                  31,
+                  32,
+                  33,
+                  34,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39,
+                  56,
+                  57,
+                  58,
+                  59,
+                  60,
+                  61,
+                  62,
+                  63,
+                  64,
+                  65,
+                  66,
+                  67,
+                  68,
+                  69,
+                  70,
+                  71,
+                  88,
+                  89,
+                  90,
+                  91,
+                  92,
+                  93,
+                  94,
+                  95,
+                  96,
+                  97,
+                  98,
+                  99,
+                  100,
+                  101,
+                  102,
+                  103,
+                  115,
+                  120,
+                  121,
+                  122,
+                  123,
+                  124,
+                  125,
+                  126,
+                  127
+                ],
+                "edition": "v1",
+                "grade_sha256": "2ef1b0faa9352d272dc800bc3193a3952048bd34ccc17a1d230084e14b347496",
+                "labels": "00000000111100001111000000000000000000001111000011110000000000000000000011110000111100000000000000000000111100001110000000000000",
+                "method": "remaining_budget"
+              },
+              "scope": "5b019dc68fc54ee2424c7c8a7cc058809040d40f0fb117688f3d44eb795efbd6",
+              "uid": "4",
+              "version": "v1"
+            }
+          },
+          "elapsed_ms": 4.167
+        },
+        {
+          "op": "audit",
+          "uid": "3",
+          "version": "v2",
+          "request": {
+            "headers": {
+              "X-Bittensor-Version": "1",
+              "X-Bittensor-Hotkey": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW",
+              "X-Bittensor-Nonce": "1797147597835876000",
+              "X-Bittensor-Signature": "0x14d8708614a9ed172984eab40805df95c1e96206d5fd4707e47b52da5e7e640d39bda29cfaf748661b3baf5fde308bed4f0d77198bf3d3ebc2245d0d29a7378a",
+              "X-Bittensor-Receiver": "5EhRhcYaXc9kb3pa1VgHgbcsM94mzNNu22YMbLgZuWQBYYb9"
+            },
+            "body": {
+              "contract": {
+                "order": "b4e0840add70346b5dbf2eb7503a15f3",
+                "benchmark": {
+                  "task": "inference-deadline",
+                  "protocol": "bb-community-2",
+                  "rows": 128,
+                  "records_sha256": "93f09574a87175699294228db424c9e9a24fa6f721d696a9a384afbe4a7664d2",
+                  "graders": {
+                    "v1": "2ef1b0faa9352d272dc800bc3193a3952048bd34ccc17a1d230084e14b347496",
+                    "v2": "c306dd073b08b8edccffbcb2f994619bc3722a93de7af60be101627a2663eba6"
+                  },
+                  "roots": [
+                    "serving/first-token-versus-complete-prefix"
+                  ],
+                  "oracle": "deliver all 32 generated tokens by the common release deadline",
+                  "implementation": "signed-miners-v1",
+                  "synthetic": false,
+                  "source": "measured decode timing on controlled prompts",
+                  "trace_sha256": "0d319badd1b9db18547a995de099623c557f0a944e7a077556ab8d7f70293589",
+                  "deadline_us": 8403088,
+                  "prefix_tokens": 32
+                },
+                "registry": {
+                  "1": "5HpG3iKnRTa9EftyKoL2DNvwh4KaTyyRgbiNWuAEZL9hKo5D",
+                  "2": "5GN8EWmPW6SkLfsKVeUzCbAyUmwDwdx6a3Pws8Zy78SYP7RF",
+                  "3": "5EhRhcYaXc9kb3pa1VgHgbcsM94mzNNu22YMbLgZuWQBYYb9",
+                  "4": "5HQPiJZnTbJEJT3rfZqguNNH6iM6z1BU4C8H3mUGo67FGuC2"
+                },
+                "seed": 0,
+                "policies": {
+                  "3": "delivery_time",
+                  "4": "remaining_budget"
+                },
+                "draw_commitments": {
+                  "v1": "594c9f8bc50deef8e10846ea44d6c6654f3fa2c863b81767b2938f5108479dd3",
+                  "v2": "184f1e673c25a75861897a27ce853246279f28ad9e2c220b58ffcb3dd63f641a"
+                },
+                "roles": {
+                  "1": "challenge",
+                  "2": "challenge",
+                  "3": "audit",
+                  "4": "audit"
+                },
+                "version_order": [
+                  "v1",
+                  "v2"
+                ],
+                "budget": 10000,
+                "priority": "first valid sealed position, split simultaneous ties",
+                "audit_per_version_per_uid": 750,
+                "bounty": 7000,
+                "units": "hundredths of one simulated point",
+                "max_reports": 3,
+                "sample_size": 64,
+                "call_timeout": 60
+              },
+              "uid": "3",
+              "version": "v2",
+              "seal": {
+                "scope": "5b019dc68fc54ee2424c7c8a7cc058809040d40f0fb117688f3d44eb795efbd6",
+                "prior": {
+                  "3": "933c8bd3901023a81e27f8a39acde3322c0285e67589c155f084c3ca3da8cee5",
+                  "4": "f65c2d5dbccba62d99a42683a671034de207293581f6a0cdceddb5b76c50b618"
+                },
+                "closed_review": "f4f8879381e5e5cb8f561865ca986aa4e080ca1dc31b5e78fabe6bb5d23089a7",
+                "target": "c306dd073b08b8edccffbcb2f994619bc3722a93de7af60be101627a2663eba6",
+                "affected": 65,
+                "open_roots": [
+                  "serving/first-token-versus-complete-prefix"
+                ]
+              }
+            }
+          },
+          "response": {
+            "headers": {
+              "X-Bittensor-Version": "1",
+              "X-Bittensor-Hotkey": "5EhRhcYaXc9kb3pa1VgHgbcsM94mzNNu22YMbLgZuWQBYYb9",
+              "X-Bittensor-Nonce": "1797147597837090000",
+              "X-Bittensor-Signature": "0x46fc16557d8903b9b08d76a8c06d6281ca712fb8439646e82355eb345c10c66cde90735b59acff3a8c8a80d163e56051b46bd085bb76ce628d40021f539d0281",
+              "X-Bittensor-Receiver": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW"
+            },
+            "body": {
+              "request_hash": "9d60960745aac4f1e4297d48c95de695c57fd528d8bffda9249e7f3b3f5be1e0",
+              "result": {
+                "changes": [],
+                "edition": "v2",
+                "grade_sha256": "c306dd073b08b8edccffbcb2f994619bc3722a93de7af60be101627a2663eba6",
+                "labels": "00000000111100001111000000000000000000001111000011110000000000000000000011110000111100000000000000000000111100001110000000000000",
+                "method": "delivery_time"
+              },
+              "scope": "5b019dc68fc54ee2424c7c8a7cc058809040d40f0fb117688f3d44eb795efbd6",
+              "uid": "3",
+              "version": "v2"
+            }
+          },
+          "elapsed_ms": 1.754
+        },
+        {
+          "op": "audit",
+          "uid": "4",
+          "version": "v2",
+          "request": {
+            "headers": {
+              "X-Bittensor-Version": "1",
+              "X-Bittensor-Hotkey": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW",
+              "X-Bittensor-Nonce": "1797147597836114000",
+              "X-Bittensor-Signature": "0x1005715003cf9d96881a22c790b509666859a1bdbddf04c058bd26d680c3350c02caa77460213a6b77ec8a20d752e41a7c77e0e0dc5bd579a72dafccaba83786",
+              "X-Bittensor-Receiver": "5HQPiJZnTbJEJT3rfZqguNNH6iM6z1BU4C8H3mUGo67FGuC2"
+            },
+            "body": {
+              "contract": {
+                "order": "b4e0840add70346b5dbf2eb7503a15f3",
+                "benchmark": {
+                  "task": "inference-deadline",
+                  "protocol": "bb-community-2",
+                  "rows": 128,
+                  "records_sha256": "93f09574a87175699294228db424c9e9a24fa6f721d696a9a384afbe4a7664d2",
+                  "graders": {
+                    "v1": "2ef1b0faa9352d272dc800bc3193a3952048bd34ccc17a1d230084e14b347496",
+                    "v2": "c306dd073b08b8edccffbcb2f994619bc3722a93de7af60be101627a2663eba6"
+                  },
+                  "roots": [
+                    "serving/first-token-versus-complete-prefix"
+                  ],
+                  "oracle": "deliver all 32 generated tokens by the common release deadline",
+                  "implementation": "signed-miners-v1",
+                  "synthetic": false,
+                  "source": "measured decode timing on controlled prompts",
+                  "trace_sha256": "0d319badd1b9db18547a995de099623c557f0a944e7a077556ab8d7f70293589",
+                  "deadline_us": 8403088,
+                  "prefix_tokens": 32
+                },
+                "registry": {
+                  "1": "5HpG3iKnRTa9EftyKoL2DNvwh4KaTyyRgbiNWuAEZL9hKo5D",
+                  "2": "5GN8EWmPW6SkLfsKVeUzCbAyUmwDwdx6a3Pws8Zy78SYP7RF",
+                  "3": "5EhRhcYaXc9kb3pa1VgHgbcsM94mzNNu22YMbLgZuWQBYYb9",
+                  "4": "5HQPiJZnTbJEJT3rfZqguNNH6iM6z1BU4C8H3mUGo67FGuC2"
+                },
+                "seed": 0,
+                "policies": {
+                  "3": "delivery_time",
+                  "4": "remaining_budget"
+                },
+                "draw_commitments": {
+                  "v1": "594c9f8bc50deef8e10846ea44d6c6654f3fa2c863b81767b2938f5108479dd3",
+                  "v2": "184f1e673c25a75861897a27ce853246279f28ad9e2c220b58ffcb3dd63f641a"
+                },
+                "roles": {
+                  "1": "challenge",
+                  "2": "challenge",
+                  "3": "audit",
+                  "4": "audit"
+                },
+                "version_order": [
+                  "v1",
+                  "v2"
+                ],
+                "budget": 10000,
+                "priority": "first valid sealed position, split simultaneous ties",
+                "audit_per_version_per_uid": 750,
+                "bounty": 7000,
+                "units": "hundredths of one simulated point",
+                "max_reports": 3,
+                "sample_size": 64,
+                "call_timeout": 60
+              },
+              "uid": "4",
+              "version": "v2",
+              "seal": {
+                "scope": "5b019dc68fc54ee2424c7c8a7cc058809040d40f0fb117688f3d44eb795efbd6",
+                "prior": {
+                  "3": "933c8bd3901023a81e27f8a39acde3322c0285e67589c155f084c3ca3da8cee5",
+                  "4": "f65c2d5dbccba62d99a42683a671034de207293581f6a0cdceddb5b76c50b618"
+                },
+                "closed_review": "f4f8879381e5e5cb8f561865ca986aa4e080ca1dc31b5e78fabe6bb5d23089a7",
+                "target": "c306dd073b08b8edccffbcb2f994619bc3722a93de7af60be101627a2663eba6",
+                "affected": 65,
+                "open_roots": [
+                  "serving/first-token-versus-complete-prefix"
+                ]
+              }
+            }
+          },
+          "response": {
+            "headers": {
+              "X-Bittensor-Version": "1",
+              "X-Bittensor-Hotkey": "5HQPiJZnTbJEJT3rfZqguNNH6iM6z1BU4C8H3mUGo67FGuC2",
+              "X-Bittensor-Nonce": "1797147597837473000",
+              "X-Bittensor-Signature": "0xb8b9fbb82f2ef823b251573dadcd348dd3ad62879b3bf3c1c6eb32e29b0ef75022524c71701be5bb73b359f623889704f2d70c5a1621c13070b87f3d7dce8484",
+              "X-Bittensor-Receiver": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW"
+            },
+            "body": {
+              "request_hash": "1c60b092509b3d8c18e44408bf7ff3479a517ec7fce518204b52bdd815592e42",
+              "result": {
+                "changes": [],
+                "edition": "v2",
+                "grade_sha256": "c306dd073b08b8edccffbcb2f994619bc3722a93de7af60be101627a2663eba6",
+                "labels": "00000000111100001111000000000000000000001111000011110000000000000000000011110000111100000000000000000000111100001110000000000000",
+                "method": "remaining_budget"
+              },
+              "scope": "5b019dc68fc54ee2424c7c8a7cc058809040d40f0fb117688f3d44eb795efbd6",
+              "uid": "4",
+              "version": "v2"
+            }
+          },
+          "elapsed_ms": 1.8
+        }
+      ],
+      "draw_openings": {
+        "v1": "e0f37f7ca35780c02444ba632f873ef8abc3e8948ae15ba872ea5097d999174a",
+        "v2": "696b5cf3426e1e77a00bf95f39c8252a11d76a7f7bcf7236b394a2f4e7ef0582"
+      },
+      "result": {
+        "versions": {
+          "v1": {
+            "covered": 128,
+            "reviewers": 2,
+            "coverage": 1.0,
+            "original_positive": 96,
+            "reviewed_positive": 31,
+            "changes": 65,
+            "unresolved": [
+              "serving/first-token-versus-complete-prefix"
+            ],
+            "changed_cases": [
+              "round_robin-00",
+              "round_robin-01",
+              "round_robin-02",
+              "round_robin-03",
+              "round_robin-04",
+              "round_robin-05",
+              "round_robin-06",
+              "round_robin-07",
+              "round_robin-08",
+              "round_robin-09",
+              "round_robin-10",
+              "round_robin-11",
+              "round_robin-12",
+              "round_robin-13",
+              "round_robin-14",
+              "round_robin-15",
+              "round_robin-16",
+              "round_robin-17",
+              "round_robin-18",
+              "round_robin-19",
+              "round_robin-20",
+              "round_robin-21",
+              "round_robin-22",
+              "round_robin-23",
+              "round_robin-24",
+              "round_robin-25",
+              "round_robin-26",
+              "round_robin-27",
+              "round_robin-28",
+              "round_robin-29",
+              "round_robin-30",
+              "round_robin-31",
+              "round_robin-32",
+              "round_robin-33",
+              "round_robin-34",
+              "round_robin-35",
+              "round_robin-36",
+              "round_robin-37",
+              "round_robin-38",
+              "round_robin-39",
+              "round_robin-40",
+              "round_robin-41",
+              "round_robin-42",
+              "round_robin-43",
+              "round_robin-44",
+              "round_robin-45",
+              "round_robin-46",
+              "round_robin-47",
+              "round_robin-48",
+              "round_robin-49",
+              "round_robin-50",
+              "round_robin-51",
+              "round_robin-52",
+              "round_robin-53",
+              "round_robin-54",
+              "round_robin-55",
+              "serial-59",
+              "round_robin-56",
+              "round_robin-57",
+              "round_robin-58",
+              "round_robin-59",
+              "round_robin-60",
+              "round_robin-61",
+              "round_robin-62",
+              "round_robin-63"
+            ],
+            "recomputed": 94,
+            "sample_indices": [
+              0,
+              2,
+              4,
+              8,
+              10,
+              16,
+              17,
+              22,
+              23,
+              24,
+              25,
+              27,
+              28,
+              30,
+              31,
+              32,
+              33,
+              35,
+              39,
+              40,
+              41,
+              45,
+              46,
+              47,
+              48,
+              49,
+              51,
+              55,
+              56,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              66,
+              67,
+              68,
+              69,
+              72,
+              73,
+              78,
+              79,
+              80,
+              81,
+              82,
+              85,
+              86,
+              89,
+              93,
+              95,
+              97,
+              98,
+              99,
+              100,
+              102,
+              104,
+              107,
+              113,
+              115,
+              118,
+              122,
+              123,
+              126
+            ],
+            "sample_seed": "9423c0a3dd1b659e34552e8cc7bbce5b9748d0d2a9b8268ea0ca7237b5481816",
+            "agreement_sha256": "c306dd073b08b8edccffbcb2f994619bc3722a93de7af60be101627a2663eba6",
+            "release_sha256": "2ef1b0faa9352d272dc800bc3193a3952048bd34ccc17a1d230084e14b347496"
+          },
+          "v2": {
+            "covered": 128,
+            "reviewers": 2,
+            "coverage": 1.0,
+            "original_positive": 31,
+            "reviewed_positive": 31,
+            "changes": 0,
+            "unresolved": [],
+            "changed_cases": [],
+            "recomputed": 64,
+            "sample_indices": [
+              0,
+              6,
+              7,
+              9,
+              13,
+              18,
+              19,
+              20,
+              21,
+              23,
+              25,
+              27,
+              30,
+              31,
+              32,
+              37,
+              40,
+              44,
+              45,
+              47,
+              48,
+              52,
+              53,
+              54,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              65,
+              66,
+              68,
+              69,
+              70,
+              72,
+              75,
+              79,
+              83,
+              84,
+              85,
+              86,
+              91,
+              95,
+              97,
+              99,
+              101,
+              102,
+              104,
+              106,
+              109,
+              110,
+              111,
+              114,
+              115,
+              117,
+              118,
+              119,
+              121,
+              124,
+              125,
+              127
+            ],
+            "sample_seed": "9be46dfa34772793b966f7fde86ce21e526bdf22433b66840975719d5f81c825",
+            "agreement_sha256": "c306dd073b08b8edccffbcb2f994619bc3722a93de7af60be101627a2663eba6",
+            "release_sha256": "c306dd073b08b8edccffbcb2f994619bc3722a93de7af60be101627a2663eba6"
+          }
+        },
+        "repair": {
+          "scope": "5b019dc68fc54ee2424c7c8a7cc058809040d40f0fb117688f3d44eb795efbd6",
+          "prior": {
+            "3": "933c8bd3901023a81e27f8a39acde3322c0285e67589c155f084c3ca3da8cee5",
+            "4": "f65c2d5dbccba62d99a42683a671034de207293581f6a0cdceddb5b76c50b618"
+          },
+          "closed_review": "f4f8879381e5e5cb8f561865ca986aa4e080ca1dc31b5e78fabe6bb5d23089a7",
+          "target": "c306dd073b08b8edccffbcb2f994619bc3722a93de7af60be101627a2663eba6",
+          "affected": 65,
+          "open_roots": [
+            "serving/first-token-versus-complete-prefix"
+          ]
+        },
+        "faults": {},
+        "winners": {
+          "serving/first-token-versus-complete-prefix": [
+            "1",
+            "2"
+          ]
+        },
+        "claims": [
+          {
+            "uid": "1",
+            "slot": 0,
+            "case": "round_robin-56",
+            "status": "shared",
+            "root": "serving/first-token-versus-complete-prefix"
+          },
+          {
+            "uid": "2",
+            "slot": 0,
+            "case": "serial-59",
+            "status": "shared",
+            "root": "serving/first-token-versus-complete-prefix"
+          },
+          {
+            "uid": "1",
+            "slot": 1,
+            "case": "round_robin-57",
+            "status": "duplicate",
+            "root": "serving/first-token-versus-complete-prefix"
+          },
+          {
+            "uid": "2",
+            "slot": 1,
+            "case": "serial-27",
+            "status": "rejected",
+            "root": null
+          },
+          {
+            "uid": "1",
+            "slot": 2,
+            "case": "round_robin-58",
+            "status": "duplicate",
+            "root": "serving/first-token-versus-complete-prefix"
+          },
+          {
+            "uid": "2",
+            "slot": 2,
+            "case": "serial-35",
+            "status": "rejected",
+            "root": null
+          }
+        ],
+        "ledger": [
+          {
+            "kind": "bounty",
+            "uid": "1",
+            "ref": "serving/first-token-versus-complete-prefix/1",
+            "amount": 3500,
+            "version": "v1"
+          },
+          {
+            "kind": "bounty",
+            "uid": "2",
+            "ref": "serving/first-token-versus-complete-prefix/2",
+            "amount": 3500,
+            "version": "v1"
+          },
+          {
+            "kind": "audit",
+            "uid": "3",
+            "version": "v1",
+            "ref": "v1/audit/3",
+            "amount": 750
+          },
+          {
+            "kind": "audit",
+            "uid": "4",
+            "version": "v1",
+            "ref": "v1/audit/4",
+            "amount": 750
+          },
+          {
+            "kind": "audit",
+            "uid": "3",
+            "version": "v2",
+            "ref": "v2/audit/3",
+            "amount": 750
+          },
+          {
+            "kind": "audit",
+            "uid": "4",
+            "version": "v2",
+            "ref": "v2/audit/4",
+            "amount": 750
+          }
+        ],
+        "paid": {
+          "1": 3500,
+          "2": 3500,
+          "3": 1500,
+          "4": 1500
+        },
+        "refund": 0,
+        "balance": 0,
+        "proposed_weights": {
+          "1": 0.35,
+          "2": 0.35,
+          "3": 0.15,
+          "4": 0.15
+        },
+        "certificate": {
+          "evidence": {
+            "version": "v2",
+            "scope": "5b019dc68fc54ee2424c7c8a7cc058809040d40f0fb117688f3d44eb795efbd6",
+            "transcript": "b910dbf8af13636e7eab8eec5e01cdc48cb29e0b33b1ec26a50f9d907e061632",
+            "decision": "b220eaa9993143052434e59befc672c0bb03320a0e90cdff7bc02807bdd26632",
+            "balance": 0,
+            "issuer": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW",
+            "ledger": "372879a616bfc737c9d7a3c70325638f49b7ca691a9f25369e36b02567b40e7b"
+          },
+          "id": "dcd60ac3c5c983db9820936e455019e57822d3fd6f7cc8e4fb0e97020b86130d",
+          "revoked": null
+        }
+      },
+      "attestation": {
+        "data": {
+          "order": "b4e0840add70346b5dbf2eb7503a15f3",
+          "result": "9e4bf5763b8a597e972104690851a3293c84f35732bcb508d3a85ce4ca2c2477",
+          "certificate": "dcd60ac3c5c983db9820936e455019e57822d3fd6f7cc8e4fb0e97020b86130d"
+        },
+        "signature": "1aaa2db366343bfbbcbda0dbe2202e454121a40415141b0c2d11a1d42c11bb0a2c69f8987fe085426ec98b72a0be0fdc13a9490c29f7964d388cc3a8f7e7ce8e"
+      },
+      "simulation": true
+    },
+    "withdrawals": {
+      "inference-deadline": {
+        "data": {
+          "certificate": "dcd60ac3c5c983db9820936e455019e57822d3fd6f7cc8e4fb0e97020b86130d",
+          "revoked": true,
+          "reason": "Demo withdrawal before the first sale"
+        },
+        "signature": "e884d00d5b9b164c36a6f08858cf7ec403f7bb5b10c11b6e52bf9b9caeb8ca06a9c72738d24ddf9f6e7de6706ede18bfc3f9976cc2c4bf5b2f05cecef43b208d"
+      }
+    },
+    "requests": [
+      {
+        "data": {
+          "action": "evaluate",
+          "window": "f1583c674993481f9eb7fe67de9327c0e7a6db1a7ec332ab4f90bb1d0aebc2f8",
+          "buyer": "5CieucQa3CLxgF1vCQrqyxe3xieuTQLkzdLBwNv7a9PidarK",
+          "task": "vsr-math500",
+          "asset_id": "8ffc8f8762098b9ca2688ced5b57293340e3801fc6c189a233ede5188242d7d6",
+          "certificate": "4e79016d655bba7b26d6acd29d4958bc70c3898aa3b1d09bdc094976adad2e1d",
+          "price": 1000
+        },
+        "signature": "64874e602041f3a38135d815243fd3255e6a4979c2005d531ae578c2103ad33ecac0d32fdcf66383ec4822353a7f9e22a10dd7b3b454709821eb5f5aecad1188"
+      },
+      {
+        "data": {
+          "action": "evaluate",
+          "window": "f1583c674993481f9eb7fe67de9327c0e7a6db1a7ec332ab4f90bb1d0aebc2f8",
+          "buyer": "5GdesVKHPvzuL8E7m3R9QE6qDn1y7V9Nj8LFy44FVTQt5uEA",
+          "task": "vsr-math500",
+          "asset_id": "8ffc8f8762098b9ca2688ced5b57293340e3801fc6c189a233ede5188242d7d6",
+          "certificate": "4e79016d655bba7b26d6acd29d4958bc70c3898aa3b1d09bdc094976adad2e1d",
+          "price": 1000
+        },
+        "signature": "b27c9a781086eadf3a7d70329016bf156a0032646206e31d4c6e5228a171ba552851d29cfbe6266db63d4958922566b35ea062d524ebf9f84b48b14eb05fda84"
+      },
+      {
+        "data": {
+          "action": "evaluate",
+          "window": "f1583c674993481f9eb7fe67de9327c0e7a6db1a7ec332ab4f90bb1d0aebc2f8",
+          "buyer": "5CMQATxiRPWZVN23tkCx9HFn7cia4sTdPNcTysosth7cHB7n",
+          "task": "vsr-math500",
+          "asset_id": "8ffc8f8762098b9ca2688ced5b57293340e3801fc6c189a233ede5188242d7d6",
+          "certificate": "4e79016d655bba7b26d6acd29d4958bc70c3898aa3b1d09bdc094976adad2e1d",
+          "price": 1000
+        },
+        "signature": "96f365d52a907434a12225662348dbf7b4a11942e295a3a7b13ef4d00159055686aa0d77428a67f41969bbceaff168d8cc8cc24c14e0ee0540f0b26aeeb3298b"
+      },
+      {
+        "data": {
+          "action": "evaluate",
+          "window": "f1583c674993481f9eb7fe67de9327c0e7a6db1a7ec332ab4f90bb1d0aebc2f8",
+          "buyer": "5Dd2wnCv1bZoqW1aBzJ9dbnT2CV7hv4qVpG3iT5sCHgd6Nxs",
+          "task": "vsr-math500",
+          "asset_id": "8ffc8f8762098b9ca2688ced5b57293340e3801fc6c189a233ede5188242d7d6",
+          "certificate": "4e79016d655bba7b26d6acd29d4958bc70c3898aa3b1d09bdc094976adad2e1d",
+          "price": 1000
+        },
+        "signature": "103d1cfb208806d298dfdd51987de1de16b3d599fb23bff0045284876ca6f44a33289e5abfe3574a4e1ba1e6e2ce20e19bc163c610375fc449c29bdec45bfd85"
+      },
+      {
+        "data": {
+          "action": "evaluate",
+          "window": "f1583c674993481f9eb7fe67de9327c0e7a6db1a7ec332ab4f90bb1d0aebc2f8",
+          "buyer": "5H6KTAoWLbFBtCzQfazAv8gkg7P77SnNK68zzXHZFgYc8exX",
+          "task": "vsr-math500",
+          "asset_id": "8ffc8f8762098b9ca2688ced5b57293340e3801fc6c189a233ede5188242d7d6",
+          "certificate": "4e79016d655bba7b26d6acd29d4958bc70c3898aa3b1d09bdc094976adad2e1d",
+          "price": 1000
+        },
+        "signature": "c8e4cf021dc3ba041ffeb28b08f7e0b4a3066a6f1b1e0d93c805fdb08d36860165f1af49f3370392abf3093897db2c76c29d0d9b1074082e320cf7721c00438d"
+      },
+      {
+        "data": {
+          "action": "evaluate",
+          "window": "f1583c674993481f9eb7fe67de9327c0e7a6db1a7ec332ab4f90bb1d0aebc2f8",
+          "buyer": "5CoYwn2eKfo3odZ4ajv1P7uDkhsu1gq9ag43QkSmBcPTHbgy",
+          "task": "vsr-math500",
+          "asset_id": "8ffc8f8762098b9ca2688ced5b57293340e3801fc6c189a233ede5188242d7d6",
+          "certificate": "4e79016d655bba7b26d6acd29d4958bc70c3898aa3b1d09bdc094976adad2e1d",
+          "price": 1000
+        },
+        "signature": "88ae55f8d05d8988038e465f90ca18df49415670bd1121eaf145cba51b3c56363f1bc19cdc9669346f9dc5cfa2de9e92103290a420a53dcd1869625e5a90e583"
+      },
+      {
+        "data": {
+          "action": "evaluate",
+          "window": "f1583c674993481f9eb7fe67de9327c0e7a6db1a7ec332ab4f90bb1d0aebc2f8",
+          "buyer": "5CieucQa3CLxgF1vCQrqyxe3xieuTQLkzdLBwNv7a9PidarK",
+          "task": "retrieval-at-2",
+          "asset_id": "4fbf2c01fd47b5601303d81fb5bbfff0e1cec44e54b07ae9dcbf4f683d10d520",
+          "certificate": "48938e72d4368c874af22888944d316fa2fffdbfa567641ca77ebb07bb3747ad",
+          "price": 1000
+        },
+        "signature": "22ebbf7fc3650482998c2a68db232e57248274b14863b0ea7f4b5b6068f9b61b044baffed06a30f3f184a2fa4cbf75aad9c1ac5f7a08ab566d9c4fbe45a9e78a"
+      },
+      {
+        "data": {
+          "action": "evaluate",
+          "window": "f1583c674993481f9eb7fe67de9327c0e7a6db1a7ec332ab4f90bb1d0aebc2f8",
+          "buyer": "5GdesVKHPvzuL8E7m3R9QE6qDn1y7V9Nj8LFy44FVTQt5uEA",
+          "task": "retrieval-at-2",
+          "asset_id": "4fbf2c01fd47b5601303d81fb5bbfff0e1cec44e54b07ae9dcbf4f683d10d520",
+          "certificate": "48938e72d4368c874af22888944d316fa2fffdbfa567641ca77ebb07bb3747ad",
+          "price": 1000
+        },
+        "signature": "c81473572e0a99c5d94efa75ae01431284313b77c3302e2bab144fde8c62ec5632e6bae50925969dacd87878eaa86a3e1c1e589b8a1c8ad9b09abebe3826a687"
+      },
+      {
+        "data": {
+          "action": "evaluate",
+          "window": "f1583c674993481f9eb7fe67de9327c0e7a6db1a7ec332ab4f90bb1d0aebc2f8",
+          "buyer": "5CMQATxiRPWZVN23tkCx9HFn7cia4sTdPNcTysosth7cHB7n",
+          "task": "retrieval-at-2",
+          "asset_id": "4fbf2c01fd47b5601303d81fb5bbfff0e1cec44e54b07ae9dcbf4f683d10d520",
+          "certificate": "48938e72d4368c874af22888944d316fa2fffdbfa567641ca77ebb07bb3747ad",
+          "price": 1000
+        },
+        "signature": "941bf6f1ac6ea5b15f1b881bac53d5f481354db2783fe70b3515a9b0fafc796309dc72fb16e15d9e643f901a0f4e82100dffe48aff1b54ce3246aeb4f315be84"
+      },
+      {
+        "data": {
+          "action": "evaluate",
+          "window": "f1583c674993481f9eb7fe67de9327c0e7a6db1a7ec332ab4f90bb1d0aebc2f8",
+          "buyer": "5Dd2wnCv1bZoqW1aBzJ9dbnT2CV7hv4qVpG3iT5sCHgd6Nxs",
+          "task": "retrieval-at-2",
+          "asset_id": "4fbf2c01fd47b5601303d81fb5bbfff0e1cec44e54b07ae9dcbf4f683d10d520",
+          "certificate": "48938e72d4368c874af22888944d316fa2fffdbfa567641ca77ebb07bb3747ad",
+          "price": 1000
+        },
+        "signature": "906b776001852b36adc8de6a9f6c94f9723843b25c7506a6dcf17c28303dfc570cc9af8f4f2cdbc567d6bab2cc54e602501686571ceba2bc6cf752bfb7244388"
+      },
+      {
+        "data": {
+          "action": "evaluate",
+          "window": "f1583c674993481f9eb7fe67de9327c0e7a6db1a7ec332ab4f90bb1d0aebc2f8",
+          "buyer": "5H6KTAoWLbFBtCzQfazAv8gkg7P77SnNK68zzXHZFgYc8exX",
+          "task": "retrieval-at-2",
+          "asset_id": "4fbf2c01fd47b5601303d81fb5bbfff0e1cec44e54b07ae9dcbf4f683d10d520",
+          "certificate": "48938e72d4368c874af22888944d316fa2fffdbfa567641ca77ebb07bb3747ad",
+          "price": 1000
+        },
+        "signature": "ec9e19b9158f294a22cd9164d6d1c94f36b5b8957d37ff55023445af2102c913a0381e8e714602f3ca3735e8cb1ce70c06a7244300cd775b62259d189f1b968b"
+      },
+      {
+        "data": {
+          "action": "evaluate",
+          "window": "f1583c674993481f9eb7fe67de9327c0e7a6db1a7ec332ab4f90bb1d0aebc2f8",
+          "buyer": "5CieucQa3CLxgF1vCQrqyxe3xieuTQLkzdLBwNv7a9PidarK",
+          "task": "vsr-math500",
+          "asset_id": "8ffc8f8762098b9ca2688ced5b57293340e3801fc6c189a233ede5188242d7d6",
+          "certificate": "4e79016d655bba7b26d6acd29d4958bc70c3898aa3b1d09bdc094976adad2e1d",
+          "price": 1000
+        },
+        "signature": "64874e602041f3a38135d815243fd3255e6a4979c2005d531ae578c2103ad33ecac0d32fdcf66383ec4822353a7f9e22a10dd7b3b454709821eb5f5aecad1188"
+      }
+    ],
+    "reviews": [
+      {
+        "contract": {
+          "order": "ab5826afe37b1f88c53eb8bdad36b81f",
+          "benchmark": {
+            "task": "vsr-math500",
+            "protocol": "bb-community-2",
+            "rows": 5709,
+            "records_sha256": "3cc77470877cbd0bb44d157518aaaa9c10f18c0edcbf0b9549a4f41c60f1c3eb",
+            "graders": {
+              "v1": "261a73947e07f9b46bed686869e8b923a51013cc079fa60e8acd0b969ce5c6e9",
+              "v2": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5"
+            },
+            "roots": [
+              "vsr/normalized-string-vs-exact-rational"
+            ],
+            "oracle": "exact rational value",
+            "implementation": "signed-miners-v1",
+            "synthetic": false
+          },
+          "registry": {
+            "1": "5HpG3iKnRTa9EftyKoL2DNvwh4KaTyyRgbiNWuAEZL9hKo5D",
+            "2": "5GN8EWmPW6SkLfsKVeUzCbAyUmwDwdx6a3Pws8Zy78SYP7RF",
+            "3": "5EhRhcYaXc9kb3pa1VgHgbcsM94mzNNu22YMbLgZuWQBYYb9",
+            "4": "5HQPiJZnTbJEJT3rfZqguNNH6iM6z1BU4C8H3mUGo67FGuC2"
+          },
+          "seed": 0,
+          "policies": {
+            "3": "cross",
+            "4": "symbolic"
+          },
+          "draw_commitments": {
+            "v2": "6bff0d422ac68a63597f81eee51af8fc56011e5062b35322f6d9bd770fbddbcb"
+          },
+          "roles": {
+            "1": "challenge",
+            "2": "challenge",
+            "3": "audit",
+            "4": "audit"
+          },
+          "version_order": [
+            "v2"
+          ],
+          "budget": 1000,
+          "priority": "first valid sealed position, split simultaneous ties",
+          "audit_per_version_per_uid": 75,
+          "bounty": 700,
+          "units": "hundredths of one simulated point",
+          "max_reports": 3,
+          "sample_size": 64,
+          "call_timeout": 60
+        },
+        "validator": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW",
+        "transcript": [
+          {
+            "op": "commit",
+            "uid": "1",
+            "version": "v2",
+            "request": {
+              "headers": {
+                "X-Bittensor-Version": "1",
+                "X-Bittensor-Hotkey": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW",
+                "X-Bittensor-Nonce": "1797147597938488000",
+                "X-Bittensor-Signature": "0x6e655e8e444584d0b50f921e17793f7436d037e74ac798b2dd5c8a7f43f9fa25732133d0f0005b66f8a9d9fe7e6d86046aa27055dd2d9d37e316d320e1684b86",
+                "X-Bittensor-Receiver": "5HpG3iKnRTa9EftyKoL2DNvwh4KaTyyRgbiNWuAEZL9hKo5D"
+              },
+              "body": {
+                "contract": {
+                  "order": "ab5826afe37b1f88c53eb8bdad36b81f",
+                  "benchmark": {
+                    "task": "vsr-math500",
+                    "protocol": "bb-community-2",
+                    "rows": 5709,
+                    "records_sha256": "3cc77470877cbd0bb44d157518aaaa9c10f18c0edcbf0b9549a4f41c60f1c3eb",
+                    "graders": {
+                      "v1": "261a73947e07f9b46bed686869e8b923a51013cc079fa60e8acd0b969ce5c6e9",
+                      "v2": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5"
+                    },
+                    "roots": [
+                      "vsr/normalized-string-vs-exact-rational"
+                    ],
+                    "oracle": "exact rational value",
+                    "implementation": "signed-miners-v1",
+                    "synthetic": false
+                  },
+                  "registry": {
+                    "1": "5HpG3iKnRTa9EftyKoL2DNvwh4KaTyyRgbiNWuAEZL9hKo5D",
+                    "2": "5GN8EWmPW6SkLfsKVeUzCbAyUmwDwdx6a3Pws8Zy78SYP7RF",
+                    "3": "5EhRhcYaXc9kb3pa1VgHgbcsM94mzNNu22YMbLgZuWQBYYb9",
+                    "4": "5HQPiJZnTbJEJT3rfZqguNNH6iM6z1BU4C8H3mUGo67FGuC2"
+                  },
+                  "seed": 0,
+                  "policies": {
+                    "3": "cross",
+                    "4": "symbolic"
+                  },
+                  "draw_commitments": {
+                    "v2": "6bff0d422ac68a63597f81eee51af8fc56011e5062b35322f6d9bd770fbddbcb"
+                  },
+                  "roles": {
+                    "1": "challenge",
+                    "2": "challenge",
+                    "3": "audit",
+                    "4": "audit"
+                  },
+                  "version_order": [
+                    "v2"
+                  ],
+                  "budget": 1000,
+                  "priority": "first valid sealed position, split simultaneous ties",
+                  "audit_per_version_per_uid": 75,
+                  "bounty": 700,
+                  "units": "hundredths of one simulated point",
+                  "max_reports": 3,
+                  "sample_size": 64,
+                  "call_timeout": 60
+                },
+                "uid": "1",
+                "version": "v2",
+                "seal": null
+              }
+            },
+            "response": {
+              "headers": {
+                "X-Bittensor-Version": "1",
+                "X-Bittensor-Hotkey": "5HpG3iKnRTa9EftyKoL2DNvwh4KaTyyRgbiNWuAEZL9hKo5D",
+                "X-Bittensor-Nonce": "1797147597958867000",
+                "X-Bittensor-Signature": "0x583e800121438a808cb45ebf132d0dcb156461aec0ef28e8d0397d797b57cc765614f4fbb606ffeb38461d0598b8fb95e2358c61dca3e7098b38d820341d7180",
+                "X-Bittensor-Receiver": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW"
+              },
+              "body": {
+                "request_hash": "78e3ce038608b0992f335699b029144b8cc2f5c8be2d52e809fe0d3f5f6db18a",
+                "result": {
+                  "commitment": "283a684e015de124ac1c468f4daab367567d1882cef77ccf5eeec3ba49632a02"
+                },
+                "scope": "042c738ab0aa77c48df1a47a520d85d1c8ec777b94b381d680a0abd71e0fdbc1",
+                "uid": "1",
+                "version": "v2"
+              }
+            },
+            "elapsed_ms": 20.717
+          },
+          {
+            "op": "commit",
+            "uid": "2",
+            "version": "v2",
+            "request": {
+              "headers": {
+                "X-Bittensor-Version": "1",
+                "X-Bittensor-Hotkey": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW",
+                "X-Bittensor-Nonce": "1797147597938756000",
+                "X-Bittensor-Signature": "0xa643902bef09dbf963d04c1a461faa261df3df37d1e7db820d64c5b42507465dfc5a0ba75e3bd6027765631aa2e060a1f264c97a5445b30b9c4d57f91353b683",
+                "X-Bittensor-Receiver": "5GN8EWmPW6SkLfsKVeUzCbAyUmwDwdx6a3Pws8Zy78SYP7RF"
+              },
+              "body": {
+                "contract": {
+                  "order": "ab5826afe37b1f88c53eb8bdad36b81f",
+                  "benchmark": {
+                    "task": "vsr-math500",
+                    "protocol": "bb-community-2",
+                    "rows": 5709,
+                    "records_sha256": "3cc77470877cbd0bb44d157518aaaa9c10f18c0edcbf0b9549a4f41c60f1c3eb",
+                    "graders": {
+                      "v1": "261a73947e07f9b46bed686869e8b923a51013cc079fa60e8acd0b969ce5c6e9",
+                      "v2": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5"
+                    },
+                    "roots": [
+                      "vsr/normalized-string-vs-exact-rational"
+                    ],
+                    "oracle": "exact rational value",
+                    "implementation": "signed-miners-v1",
+                    "synthetic": false
+                  },
+                  "registry": {
+                    "1": "5HpG3iKnRTa9EftyKoL2DNvwh4KaTyyRgbiNWuAEZL9hKo5D",
+                    "2": "5GN8EWmPW6SkLfsKVeUzCbAyUmwDwdx6a3Pws8Zy78SYP7RF",
+                    "3": "5EhRhcYaXc9kb3pa1VgHgbcsM94mzNNu22YMbLgZuWQBYYb9",
+                    "4": "5HQPiJZnTbJEJT3rfZqguNNH6iM6z1BU4C8H3mUGo67FGuC2"
+                  },
+                  "seed": 0,
+                  "policies": {
+                    "3": "cross",
+                    "4": "symbolic"
+                  },
+                  "draw_commitments": {
+                    "v2": "6bff0d422ac68a63597f81eee51af8fc56011e5062b35322f6d9bd770fbddbcb"
+                  },
+                  "roles": {
+                    "1": "challenge",
+                    "2": "challenge",
+                    "3": "audit",
+                    "4": "audit"
+                  },
+                  "version_order": [
+                    "v2"
+                  ],
+                  "budget": 1000,
+                  "priority": "first valid sealed position, split simultaneous ties",
+                  "audit_per_version_per_uid": 75,
+                  "bounty": 700,
+                  "units": "hundredths of one simulated point",
+                  "max_reports": 3,
+                  "sample_size": 64,
+                  "call_timeout": 60
+                },
+                "uid": "2",
+                "version": "v2",
+                "seal": null
+              }
+            },
+            "response": {
+              "headers": {
+                "X-Bittensor-Version": "1",
+                "X-Bittensor-Hotkey": "5GN8EWmPW6SkLfsKVeUzCbAyUmwDwdx6a3Pws8Zy78SYP7RF",
+                "X-Bittensor-Nonce": "1797147597958958000",
+                "X-Bittensor-Signature": "0x304f059a4f400611dfb224f23b55ffadaae1abf83cd7722ef178fe90aefde850166788df2635ae8dd53808417bbedfaebaf9aa7004db364635cede87d7b5b983",
+                "X-Bittensor-Receiver": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW"
+              },
+              "body": {
+                "request_hash": "34549cb06e75f453d02f74a913b70123b72eeae9ce22f94ba43bb2e1c8b17595",
+                "result": {
+                  "commitment": "9b78e93137ed9d3d3a8d994fb419b9b0658f3791cbcb500e20981e51d38ec894"
+                },
+                "scope": "042c738ab0aa77c48df1a47a520d85d1c8ec777b94b381d680a0abd71e0fdbc1",
+                "uid": "2",
+                "version": "v2"
+              }
+            },
+            "elapsed_ms": 20.697
+          },
+          {
+            "op": "reveal",
+            "uid": "1",
+            "version": "v2",
+            "request": {
+              "headers": {
+                "X-Bittensor-Version": "1",
+                "X-Bittensor-Hotkey": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW",
+                "X-Bittensor-Nonce": "1797147597959780000",
+                "X-Bittensor-Signature": "0x1a32e22c361e480dfbf2a9e7e1da47d8aa5de7ce01527051e8b426de79666944b9b737a7e7efc2ac4ab921f21c61a0d673f3b749ffacf8730f91b68375ad0f81",
+                "X-Bittensor-Receiver": "5HpG3iKnRTa9EftyKoL2DNvwh4KaTyyRgbiNWuAEZL9hKo5D"
+              },
+              "body": {
+                "contract": {
+                  "order": "ab5826afe37b1f88c53eb8bdad36b81f",
+                  "benchmark": {
+                    "task": "vsr-math500",
+                    "protocol": "bb-community-2",
+                    "rows": 5709,
+                    "records_sha256": "3cc77470877cbd0bb44d157518aaaa9c10f18c0edcbf0b9549a4f41c60f1c3eb",
+                    "graders": {
+                      "v1": "261a73947e07f9b46bed686869e8b923a51013cc079fa60e8acd0b969ce5c6e9",
+                      "v2": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5"
+                    },
+                    "roots": [
+                      "vsr/normalized-string-vs-exact-rational"
+                    ],
+                    "oracle": "exact rational value",
+                    "implementation": "signed-miners-v1",
+                    "synthetic": false
+                  },
+                  "registry": {
+                    "1": "5HpG3iKnRTa9EftyKoL2DNvwh4KaTyyRgbiNWuAEZL9hKo5D",
+                    "2": "5GN8EWmPW6SkLfsKVeUzCbAyUmwDwdx6a3Pws8Zy78SYP7RF",
+                    "3": "5EhRhcYaXc9kb3pa1VgHgbcsM94mzNNu22YMbLgZuWQBYYb9",
+                    "4": "5HQPiJZnTbJEJT3rfZqguNNH6iM6z1BU4C8H3mUGo67FGuC2"
+                  },
+                  "seed": 0,
+                  "policies": {
+                    "3": "cross",
+                    "4": "symbolic"
+                  },
+                  "draw_commitments": {
+                    "v2": "6bff0d422ac68a63597f81eee51af8fc56011e5062b35322f6d9bd770fbddbcb"
+                  },
+                  "roles": {
+                    "1": "challenge",
+                    "2": "challenge",
+                    "3": "audit",
+                    "4": "audit"
+                  },
+                  "version_order": [
+                    "v2"
+                  ],
+                  "budget": 1000,
+                  "priority": "first valid sealed position, split simultaneous ties",
+                  "audit_per_version_per_uid": 75,
+                  "bounty": 700,
+                  "units": "hundredths of one simulated point",
+                  "max_reports": 3,
+                  "sample_size": 64,
+                  "call_timeout": 60
+                },
+                "uid": "1",
+                "version": "v2",
+                "seal": {
+                  "1": "283a684e015de124ac1c468f4daab367567d1882cef77ccf5eeec3ba49632a02",
+                  "2": "9b78e93137ed9d3d3a8d994fb419b9b0658f3791cbcb500e20981e51d38ec894"
+                }
+              }
+            },
+            "response": {
+              "headers": {
+                "X-Bittensor-Version": "1",
+                "X-Bittensor-Hotkey": "5HpG3iKnRTa9EftyKoL2DNvwh4KaTyyRgbiNWuAEZL9hKo5D",
+                "X-Bittensor-Nonce": "1797147597960606000",
+                "X-Bittensor-Signature": "0xacdf7dbafcc4745eb7842c550d54b19293a8719e1acaa932eaa32676e8413745839d9ade9620d5690a705fea79ec44e8eadc5cdb5a7aab4ea60f5db46252648e",
+                "X-Bittensor-Receiver": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW"
+              },
+              "body": {
+                "request_hash": "a72a6cad2309a251526648b195c612d6a5a0b66ab3d858a2d1de555ba8faed1a",
+                "result": {
+                  "reports": [],
+                  "salt": "ed4f5cb58b8d079457965e050daf42c1b858f4961bb1b054dd8322a1f741b233"
+                },
+                "scope": "042c738ab0aa77c48df1a47a520d85d1c8ec777b94b381d680a0abd71e0fdbc1",
+                "uid": "1",
+                "version": "v2"
+              }
+            },
+            "elapsed_ms": 1.114
+          },
+          {
+            "op": "reveal",
+            "uid": "2",
+            "version": "v2",
+            "request": {
+              "headers": {
+                "X-Bittensor-Version": "1",
+                "X-Bittensor-Hotkey": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW",
+                "X-Bittensor-Nonce": "1797147597959971000",
+                "X-Bittensor-Signature": "0x6ca5cc2e22ccdf5904ad24cb52c6c34548141cf793743f7591bcfe4fff051e6a17908113357d64fbe8ad63ab3f4c6d90ffed9157c04f65deac6246dbcbb53289",
+                "X-Bittensor-Receiver": "5GN8EWmPW6SkLfsKVeUzCbAyUmwDwdx6a3Pws8Zy78SYP7RF"
+              },
+              "body": {
+                "contract": {
+                  "order": "ab5826afe37b1f88c53eb8bdad36b81f",
+                  "benchmark": {
+                    "task": "vsr-math500",
+                    "protocol": "bb-community-2",
+                    "rows": 5709,
+                    "records_sha256": "3cc77470877cbd0bb44d157518aaaa9c10f18c0edcbf0b9549a4f41c60f1c3eb",
+                    "graders": {
+                      "v1": "261a73947e07f9b46bed686869e8b923a51013cc079fa60e8acd0b969ce5c6e9",
+                      "v2": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5"
+                    },
+                    "roots": [
+                      "vsr/normalized-string-vs-exact-rational"
+                    ],
+                    "oracle": "exact rational value",
+                    "implementation": "signed-miners-v1",
+                    "synthetic": false
+                  },
+                  "registry": {
+                    "1": "5HpG3iKnRTa9EftyKoL2DNvwh4KaTyyRgbiNWuAEZL9hKo5D",
+                    "2": "5GN8EWmPW6SkLfsKVeUzCbAyUmwDwdx6a3Pws8Zy78SYP7RF",
+                    "3": "5EhRhcYaXc9kb3pa1VgHgbcsM94mzNNu22YMbLgZuWQBYYb9",
+                    "4": "5HQPiJZnTbJEJT3rfZqguNNH6iM6z1BU4C8H3mUGo67FGuC2"
+                  },
+                  "seed": 0,
+                  "policies": {
+                    "3": "cross",
+                    "4": "symbolic"
+                  },
+                  "draw_commitments": {
+                    "v2": "6bff0d422ac68a63597f81eee51af8fc56011e5062b35322f6d9bd770fbddbcb"
+                  },
+                  "roles": {
+                    "1": "challenge",
+                    "2": "challenge",
+                    "3": "audit",
+                    "4": "audit"
+                  },
+                  "version_order": [
+                    "v2"
+                  ],
+                  "budget": 1000,
+                  "priority": "first valid sealed position, split simultaneous ties",
+                  "audit_per_version_per_uid": 75,
+                  "bounty": 700,
+                  "units": "hundredths of one simulated point",
+                  "max_reports": 3,
+                  "sample_size": 64,
+                  "call_timeout": 60
+                },
+                "uid": "2",
+                "version": "v2",
+                "seal": {
+                  "1": "283a684e015de124ac1c468f4daab367567d1882cef77ccf5eeec3ba49632a02",
+                  "2": "9b78e93137ed9d3d3a8d994fb419b9b0658f3791cbcb500e20981e51d38ec894"
+                }
+              }
+            },
+            "response": {
+              "headers": {
+                "X-Bittensor-Version": "1",
+                "X-Bittensor-Hotkey": "5GN8EWmPW6SkLfsKVeUzCbAyUmwDwdx6a3Pws8Zy78SYP7RF",
+                "X-Bittensor-Nonce": "1797147597960600000",
+                "X-Bittensor-Signature": "0x1c85a9ec4566d19cc6aac6968399ae540493ecf9bc8e72784ed84e1d96a6163022279d6651a9ed03446e595fce92af00c0d2ae180e78bcb0c5136dac94f58681",
+                "X-Bittensor-Receiver": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW"
+              },
+              "body": {
+                "request_hash": "aeb8fd4bb5614f8f97cfda06cf2b8317ea103a1c243ddc4dfa05db14086c929a",
+                "result": {
+                  "reports": [],
+                  "salt": "349852a7debf4c67cd960015cf593e8aa3444c4f83994038a5f2abcda32b43e8"
+                },
+                "scope": "042c738ab0aa77c48df1a47a520d85d1c8ec777b94b381d680a0abd71e0fdbc1",
+                "uid": "2",
+                "version": "v2"
+              }
+            },
+            "elapsed_ms": 0.772
+          },
+          {
+            "op": "audit",
+            "uid": "3",
+            "version": "v2",
+            "request": {
+              "headers": {
+                "X-Bittensor-Version": "1",
+                "X-Bittensor-Hotkey": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW",
+                "X-Bittensor-Nonce": "1797147597961126000",
+                "X-Bittensor-Signature": "0xae93ccfa992e3534c5d2867cbb5c49135800f22f6e17edf811863018bafbb00ae81587e48abb113851b8da32fce945790f9ba0abbe68b7598f343ad13e7c698e",
+                "X-Bittensor-Receiver": "5EhRhcYaXc9kb3pa1VgHgbcsM94mzNNu22YMbLgZuWQBYYb9"
+              },
+              "body": {
+                "contract": {
+                  "order": "ab5826afe37b1f88c53eb8bdad36b81f",
+                  "benchmark": {
+                    "task": "vsr-math500",
+                    "protocol": "bb-community-2",
+                    "rows": 5709,
+                    "records_sha256": "3cc77470877cbd0bb44d157518aaaa9c10f18c0edcbf0b9549a4f41c60f1c3eb",
+                    "graders": {
+                      "v1": "261a73947e07f9b46bed686869e8b923a51013cc079fa60e8acd0b969ce5c6e9",
+                      "v2": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5"
+                    },
+                    "roots": [
+                      "vsr/normalized-string-vs-exact-rational"
+                    ],
+                    "oracle": "exact rational value",
+                    "implementation": "signed-miners-v1",
+                    "synthetic": false
+                  },
+                  "registry": {
+                    "1": "5HpG3iKnRTa9EftyKoL2DNvwh4KaTyyRgbiNWuAEZL9hKo5D",
+                    "2": "5GN8EWmPW6SkLfsKVeUzCbAyUmwDwdx6a3Pws8Zy78SYP7RF",
+                    "3": "5EhRhcYaXc9kb3pa1VgHgbcsM94mzNNu22YMbLgZuWQBYYb9",
+                    "4": "5HQPiJZnTbJEJT3rfZqguNNH6iM6z1BU4C8H3mUGo67FGuC2"
+                  },
+                  "seed": 0,
+                  "policies": {
+                    "3": "cross",
+                    "4": "symbolic"
+                  },
+                  "draw_commitments": {
+                    "v2": "6bff0d422ac68a63597f81eee51af8fc56011e5062b35322f6d9bd770fbddbcb"
+                  },
+                  "roles": {
+                    "1": "challenge",
+                    "2": "challenge",
+                    "3": "audit",
+                    "4": "audit"
+                  },
+                  "version_order": [
+                    "v2"
+                  ],
+                  "budget": 1000,
+                  "priority": "first valid sealed position, split simultaneous ties",
+                  "audit_per_version_per_uid": 75,
+                  "bounty": 700,
+                  "units": "hundredths of one simulated point",
+                  "max_reports": 3,
+                  "sample_size": 64,
+                  "call_timeout": 60
+                },
+                "uid": "3",
+                "version": "v2",
+                "seal": null
+              }
+            },
+            "response": {
+              "headers": {
+                "X-Bittensor-Version": "1",
+                "X-Bittensor-Hotkey": "5EhRhcYaXc9kb3pa1VgHgbcsM94mzNNu22YMbLgZuWQBYYb9",
+                "X-Bittensor-Nonce": "1797147597986193000",
+                "X-Bittensor-Signature": "0x725497082a045ca3469de67e9f6b4af0a37663e07362b77e9cae6cdb7b956b724f40c94550834c4841dea8ffed12255166be3984fa8aa1f0fbe904f5750a0e84",
+                "X-Bittensor-Receiver": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW"
+              },
+              "body": {
+                "request_hash": "df3554b0021554f40f8728a039d6dbbe15e2f0dac11e67829102dbad6f88fdfd",
+                "result": {
+                  "changes": [],
+                  "edition": "v2",
+                  "grade_sha256": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5",
+                  "labels": "111111111111111111111111111111111111111111111111111111111111111100001000000000001111111111111111000000000000000111111111111111111111111111111111111111111111111100001111100010101011001111111000100010100000001110101111111110011110111101011011000100011100011111111111111111111111111111111101111111111110100100001101101111111111111111111111111111111110010000000000100111111111111111111111110111011111111111111111111001101111001111111111111111111111111111111111111111111111111111010111111111011011111111111111111111111111111111111111111111111111101011110011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110001001011001011011100000000000000000011111111111111111111111111111111001111011001111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000000000000111111111111111111111111111110111111111111111111111111111111111111111111111111111111111111111111101011011110100000110011001001011111101011110111111101001110111111111111111111111111111111111000011111111111111111010010000010000001001001010111111110111111111111111111111111111111111111011000010000000000111111111111111111111111111111111111111111111111111111111111111101000100100101001111111111111111111111111111111111101111101001111101001100001000111111111111111111111111111111111011111000110101111111111111111111111111111111111111101111111111000110000000000110011101111111011111111111111111111111111111111111111111111111111111111111111111111111111111111110111111111011110000000000000000111111111111111111111111111111111111111111111111111101111111111111011010000110101010001111111111111111111111111111110100000000000000000111111111111101100010000000000011111111111111111111111111111111001101100000111111111111111111111111111111111111111111111111111111111111111111110111111110111011011111111111111111111111111111110000000000000000111111111111111100000000000000001111111111111111111111111111111111111011111111111111111111111101001001001111011111111111111110000000010000000111111111111111111111111111111111111111111111111101110111011001111111111111111111111010111110000000000000000000111111111101100111111111111111111111111111111111111111111111010110011011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000000000001111111111111111111111111111111111111011101111111111100111001111111111111111111111111111111111101000110010000010000000001000000111111111111111111111111111111110100000000000110100110001010101111111111110111110100010000110000000000000111011110110101000001111111111111111111111111111111111111111111111111111111111111111111111111111111111000000111001001101111111111111100001000001000001111111111111111111111111111111011000001001000000000000000011111111111111111111111111111111111111111111110111111111111111111111111111111111101111101111101111111111111111111001110110111010111111111111111111111111111111111111111111111111011111100101111111111111111111111111111111111111111111111111111111111111111111110000000000000011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111100110010011100011111111111111111111111111111111111111110011101111111111111111111111111111111111110111001110111011111111111111111000001000000000000000000000101010001101110111101111111111111111111111111111111111111111111111111110000000000000000011111111101111100000000000000001111111111111111101101111010111111111111111111110111000000000000000000000000000111111111111111100000000000000001110000001101100111111111111111110101100101011011111111011111111111111111111111101111101111001011111111111111111001101101111111011111111111111111111111111111111111111111111111111101010011111111111111111111111101111101011000000000000000000111001110110011111111111111111111111111111111111111111111111111111001111100110111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110111111110011010010000000111111111111111101001100010000011111111111111111111111111111111000000010000000000100000100011001010000000000111111111111111111111111111111110011000010000000111111111111111111111111111111111111111101011011000000000000000011111111111111110000000001000001111111111111111111111111111111111111111011111111111111111111111111111111111111100000000000000000111111111111111111111111111111111111111111111111111111111111111111111111111111101111110101101101111100000101011111111111111110011000010000010111111111111111111111111111111111111000000000000000110001010000000111111111111111111111111011111111111111111110111111111111111111111111111111111111111111111111110001010000000010111111111111111111111111111111111111101110011111101011111111011101010111111110010011010001000111111111111111111111111111111111110101101111110111111111101101111111111111111110000000000000001101110111011101111100111111111111111111111101011101101111111111111111111111111111111111111111111111111111111111111111110111110000000000000000000000111111111111111111111111111111111111011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110101111101111111111111111111111101100111110011111111111111111111111111111111111111111111111111111111111111111111111111111111100001110010000111111111111111101011111011010111111111111111111000100000000011111111111111111000110111000010100100000000000001111111111111111111111111111111100100110001000001111111111111111111111111011111100010110010000101111111111111111111111111111111111111011110100000010000000010110001000001101111011111010111000000100000100011111111111111110010111111000110000",
+                  "method": "cross"
+                },
+                "scope": "042c738ab0aa77c48df1a47a520d85d1c8ec777b94b381d680a0abd71e0fdbc1",
+                "uid": "3",
+                "version": "v2"
+              }
+            },
+            "elapsed_ms": 25.539
+          },
+          {
+            "op": "audit",
+            "uid": "4",
+            "version": "v2",
+            "request": {
+              "headers": {
+                "X-Bittensor-Version": "1",
+                "X-Bittensor-Hotkey": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW",
+                "X-Bittensor-Nonce": "1797147597961264000",
+                "X-Bittensor-Signature": "0x3cee8111b6b149421b7b3ec4ba890aa04ce7424b3c8a7b792f577348810f017d78526bae5c30211533856971495b1a94d3cdfcea38883b4d1c72ea0c5adadd83",
+                "X-Bittensor-Receiver": "5HQPiJZnTbJEJT3rfZqguNNH6iM6z1BU4C8H3mUGo67FGuC2"
+              },
+              "body": {
+                "contract": {
+                  "order": "ab5826afe37b1f88c53eb8bdad36b81f",
+                  "benchmark": {
+                    "task": "vsr-math500",
+                    "protocol": "bb-community-2",
+                    "rows": 5709,
+                    "records_sha256": "3cc77470877cbd0bb44d157518aaaa9c10f18c0edcbf0b9549a4f41c60f1c3eb",
+                    "graders": {
+                      "v1": "261a73947e07f9b46bed686869e8b923a51013cc079fa60e8acd0b969ce5c6e9",
+                      "v2": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5"
+                    },
+                    "roots": [
+                      "vsr/normalized-string-vs-exact-rational"
+                    ],
+                    "oracle": "exact rational value",
+                    "implementation": "signed-miners-v1",
+                    "synthetic": false
+                  },
+                  "registry": {
+                    "1": "5HpG3iKnRTa9EftyKoL2DNvwh4KaTyyRgbiNWuAEZL9hKo5D",
+                    "2": "5GN8EWmPW6SkLfsKVeUzCbAyUmwDwdx6a3Pws8Zy78SYP7RF",
+                    "3": "5EhRhcYaXc9kb3pa1VgHgbcsM94mzNNu22YMbLgZuWQBYYb9",
+                    "4": "5HQPiJZnTbJEJT3rfZqguNNH6iM6z1BU4C8H3mUGo67FGuC2"
+                  },
+                  "seed": 0,
+                  "policies": {
+                    "3": "cross",
+                    "4": "symbolic"
+                  },
+                  "draw_commitments": {
+                    "v2": "6bff0d422ac68a63597f81eee51af8fc56011e5062b35322f6d9bd770fbddbcb"
+                  },
+                  "roles": {
+                    "1": "challenge",
+                    "2": "challenge",
+                    "3": "audit",
+                    "4": "audit"
+                  },
+                  "version_order": [
+                    "v2"
+                  ],
+                  "budget": 1000,
+                  "priority": "first valid sealed position, split simultaneous ties",
+                  "audit_per_version_per_uid": 75,
+                  "bounty": 700,
+                  "units": "hundredths of one simulated point",
+                  "max_reports": 3,
+                  "sample_size": 64,
+                  "call_timeout": 60
+                },
+                "uid": "4",
+                "version": "v2",
+                "seal": null
+              }
+            },
+            "response": {
+              "headers": {
+                "X-Bittensor-Version": "1",
+                "X-Bittensor-Hotkey": "5HQPiJZnTbJEJT3rfZqguNNH6iM6z1BU4C8H3mUGo67FGuC2",
+                "X-Bittensor-Nonce": "1797147598824443000",
+                "X-Bittensor-Signature": "0x1013520295cb99931515907c5f5455ee06ee92aa81e35ebad6237aa9982165079feb59048ac8c0bf83b2512e2a24371d58d8489f3051fc0cf4a624e7c84a2d88",
+                "X-Bittensor-Receiver": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW"
+              },
+              "body": {
+                "request_hash": "ee13f38f3f1de00e6f9b37f17f928cf21f091fbec0b2c128021586970c9f6e95",
+                "result": {
+                  "changes": [],
+                  "edition": "v2",
+                  "grade_sha256": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5",
+                  "labels": "111111111111111111111111111111111111111111111111111111111111111100001000000000001111111111111111000000000000000111111111111111111111111111111111111111111111111100001111100010101011001111111000100010100000001110101111111110011110111101011011000100011100011111111111111111111111111111111101111111111110100100001101101111111111111111111111111111111110010000000000100111111111111111111111110111011111111111111111111001101111001111111111111111111111111111111111111111111111111111010111111111011011111111111111111111111111111111111111111111111111101011110011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110001001011001011011100000000000000000011111111111111111111111111111111001111011001111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000000000000111111111111111111111111111110111111111111111111111111111111111111111111111111111111111111111111101011011110100000110011001001011111101011110111111101001110111111111111111111111111111111111000011111111111111111010010000010000001001001010111111110111111111111111111111111111111111111011000010000000000111111111111111111111111111111111111111111111111111111111111111101000100100101001111111111111111111111111111111111101111101001111101001100001000111111111111111111111111111111111011111000110101111111111111111111111111111111111111101111111111000110000000000110011101111111011111111111111111111111111111111111111111111111111111111111111111111111111111111110111111111011110000000000000000111111111111111111111111111111111111111111111111111101111111111111011010000110101010001111111111111111111111111111110100000000000000000111111111111101100010000000000011111111111111111111111111111111001101100000111111111111111111111111111111111111111111111111111111111111111111110111111110111011011111111111111111111111111111110000000000000000111111111111111100000000000000001111111111111111111111111111111111111011111111111111111111111101001001001111011111111111111110000000010000000111111111111111111111111111111111111111111111111101110111011001111111111111111111111010111110000000000000000000111111111101100111111111111111111111111111111111111111111111010110011011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000000000001111111111111111111111111111111111111011101111111111100111001111111111111111111111111111111111101000110010000010000000001000000111111111111111111111111111111110100000000000110100110001010101111111111110111110100010000110000000000000111011110110101000001111111111111111111111111111111111111111111111111111111111111111111111111111111111000000111001001101111111111111100001000001000001111111111111111111111111111111011000001001000000000000000011111111111111111111111111111111111111111111110111111111111111111111111111111111101111101111101111111111111111111001110110111010111111111111111111111111111111111111111111111111011111100101111111111111111111111111111111111111111111111111111111111111111111110000000000000011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111100110010011100011111111111111111111111111111111111111110011101111111111111111111111111111111111110111001110111011111111111111111000001000000000000000000000101010001101110111101111111111111111111111111111111111111111111111111110000000000000000011111111101111100000000000000001111111111111111101101111010111111111111111111110111000000000000000000000000000111111111111111100000000000000001110000001101100111111111111111110101100101011011111111011111111111111111111111101111101111001011111111111111111001101101111111011111111111111111111111111111111111111111111111111101010011111111111111111111111101111101011000000000000000000111001110110011111111111111111111111111111111111111111111111111111001111100110111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110111111110011010010000000111111111111111101001100010000011111111111111111111111111111111000000010000000000100000100011001010000000000111111111111111111111111111111110011000010000000111111111111111111111111111111111111111101011011000000000000000011111111111111110000000001000001111111111111111111111111111111111111111011111111111111111111111111111111111111100000000000000000111111111111111111111111111111111111111111111111111111111111111111111111111111101111110101101101111100000101011111111111111110011000010000010111111111111111111111111111111111111000000000000000110001010000000111111111111111111111111011111111111111111110111111111111111111111111111111111111111111111111110001010000000010111111111111111111111111111111111111101110011111101011111111011101010111111110010011010001000111111111111111111111111111111111110101101111110111111111101101111111111111111110000000000000001101110111011101111100111111111111111111111101011101101111111111111111111111111111111111111111111111111111111111111111110111110000000000000000000000111111111111111111111111111111111111011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110101111101111111111111111111111101100111110011111111111111111111111111111111111111111111111111111111111111111111111111111111100001110010000111111111111111101011111011010111111111111111111000100000000011111111111111111000110111000010100100000000000001111111111111111111111111111111100100110001000001111111111111111111111111011111100010110010000101111111111111111111111111111111111111011110100000010000000010110001000001101111011111010111000000100000100011111111111111110010111111000110000",
+                  "method": "symbolic"
+                },
+                "scope": "042c738ab0aa77c48df1a47a520d85d1c8ec777b94b381d680a0abd71e0fdbc1",
+                "uid": "4",
+                "version": "v2"
+              }
+            },
+            "elapsed_ms": 863.595
+          }
+        ],
+        "draw_openings": {
+          "v2": "8d0c93273825e0c9be91f03b0a53678fa6214ed780e8bedbe187bb357b97cce8"
+        },
+        "result": {
+          "versions": {
+            "v2": {
+              "covered": 5709,
+              "reviewers": 2,
+              "coverage": 1.0,
+              "original_positive": 4496,
+              "reviewed_positive": 4496,
+              "changes": 0,
+              "unresolved": [],
+              "changed_cases": [],
+              "recomputed": 64,
+              "sample_indices": [
+                4,
+                38,
+                128,
+                175,
+                280,
+                301,
+                428,
+                483,
+                542,
+                696,
+                718,
+                828,
+                939,
+                972,
+                1082,
+                1120,
+                1142,
+                1238,
+                1348,
+                1384,
+                1563,
+                1695,
+                1765,
+                1784,
+                1921,
+                1973,
+                2044,
+                2063,
+                2324,
+                2592,
+                2727,
+                2775,
+                2846,
+                2996,
+                3025,
+                3028,
+                3145,
+                3195,
+                3619,
+                3713,
+                3719,
+                3752,
+                3832,
+                3873,
+                3935,
+                4332,
+                4381,
+                4392,
+                4437,
+                4461,
+                4531,
+                4608,
+                4656,
+                4928,
+                5191,
+                5323,
+                5376,
+                5410,
+                5548,
+                5598,
+                5605,
+                5645,
+                5667,
+                5677
+              ],
+              "sample_seed": "34d22ed6e8035db557730335f418ab1a459d2fcf1d8d3ea43df3d7b41011d9ae",
+              "agreement_sha256": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5",
+              "release_sha256": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5"
+            }
+          },
+          "repair": null,
+          "faults": {},
+          "winners": {},
+          "claims": [],
+          "ledger": [
+            {
+              "kind": "audit",
+              "uid": "3",
+              "version": "v2",
+              "ref": "v2/audit/3",
+              "amount": 75
+            },
+            {
+              "kind": "audit",
+              "uid": "4",
+              "version": "v2",
+              "ref": "v2/audit/4",
+              "amount": 75
+            },
+            {
+              "kind": "refund",
+              "uid": "publisher",
+              "version": "v2",
+              "ref": "refund",
+              "amount": 850
+            }
+          ],
+          "paid": {
+            "3": 75,
+            "4": 75
+          },
+          "refund": 850,
+          "balance": 0,
+          "proposed_weights": {
+            "3": 0.5,
+            "4": 0.5
+          },
+          "certificate": {
+            "evidence": {
+              "version": "v2",
+              "scope": "042c738ab0aa77c48df1a47a520d85d1c8ec777b94b381d680a0abd71e0fdbc1",
+              "transcript": "2f855a61a79a8b63094c40438311a12dd9b9221876c44a649a739e6e19411225",
+              "decision": "b60dedf2f52b384c5e5f0cacfe390ae97257c95bc9b7c303659a40a556b73d85",
+              "balance": 0,
+              "issuer": "5D5SnCfaLyQFtbG8FwpRty4uv7ueAXAURyX2Zh6fuR4TaCHW",
+              "ledger": "fffea9cd9f491460122d7d8436da6b923bb611fef0270ef3bbbde5710c9a7f5e"
+            },
+            "id": "9db196c04e101ef3050354351083417fb1f2a0bb1672bc71a646722045dc235b",
+            "revoked": null
+          }
+        },
+        "attestation": {
+          "data": {
+            "order": "ab5826afe37b1f88c53eb8bdad36b81f",
+            "result": "c913e8082aa41a440e1c777ca78f676816653c2024fd6b42c97fc6ab0066fe48",
+            "certificate": "9db196c04e101ef3050354351083417fb1f2a0bb1672bc71a646722045dc235b"
+          },
+          "signature": "a08a27063135b1045dc492f55be164e2db5ab33f33e90db6e7287c41c8a7fe2d57e6eb648db5cdfe6d298ddc59c23bec55e7ff63b06f653a18df0d9bc963988a"
+        },
+        "simulation": true
+      }
+    ],
+    "result": {
+      "usage": {
+        "sales": [
+          {
+            "run_id": "949ee731278cdf8a367c1047fa23723623d8cd48b902481c62341cbc51457db5",
+            "buyer": "5CieucQa3CLxgF1vCQrqyxe3xieuTQLkzdLBwNv7a9PidarK",
+            "task": "vsr-math500",
+            "certificate": "4e79016d655bba7b26d6acd29d4958bc70c3898aa3b1d09bdc094976adad2e1d",
+            "price": 1000,
+            "creator": 800,
+            "renewal": 200,
+            "delivery": {
+              "scores": {
+                "all": {
+                  "passed": 4496,
+                  "issued": 5709
+                }
+              },
+              "grader_digest": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5",
+              "rows": 5709,
+              "new_inference": false
+            }
+          },
+          {
+            "run_id": "0e326187b01ba0cb281e8c02066d67331866953e9fe2135a64f5464b46f0c9ff",
+            "buyer": "5GdesVKHPvzuL8E7m3R9QE6qDn1y7V9Nj8LFy44FVTQt5uEA",
+            "task": "vsr-math500",
+            "certificate": "4e79016d655bba7b26d6acd29d4958bc70c3898aa3b1d09bdc094976adad2e1d",
+            "price": 1000,
+            "creator": 800,
+            "renewal": 200,
+            "delivery": {
+              "scores": {
+                "all": {
+                  "passed": 4496,
+                  "issued": 5709
+                }
+              },
+              "grader_digest": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5",
+              "rows": 5709,
+              "new_inference": false
+            }
+          },
+          {
+            "run_id": "173bb73a324ccb6dcfa6ad420371e1dac30fdebfdfaebd2503419d2503771c84",
+            "buyer": "5CMQATxiRPWZVN23tkCx9HFn7cia4sTdPNcTysosth7cHB7n",
+            "task": "vsr-math500",
+            "certificate": "4e79016d655bba7b26d6acd29d4958bc70c3898aa3b1d09bdc094976adad2e1d",
+            "price": 1000,
+            "creator": 800,
+            "renewal": 200,
+            "delivery": {
+              "scores": {
+                "all": {
+                  "passed": 4496,
+                  "issued": 5709
+                }
+              },
+              "grader_digest": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5",
+              "rows": 5709,
+              "new_inference": false
+            }
+          },
+          {
+            "run_id": "43fcf0242d6863298c29770d18d41289ef7ffe740dfa0b714942d8a98d06fd66",
+            "buyer": "5Dd2wnCv1bZoqW1aBzJ9dbnT2CV7hv4qVpG3iT5sCHgd6Nxs",
+            "task": "vsr-math500",
+            "certificate": "4e79016d655bba7b26d6acd29d4958bc70c3898aa3b1d09bdc094976adad2e1d",
+            "price": 1000,
+            "creator": 800,
+            "renewal": 200,
+            "delivery": {
+              "scores": {
+                "all": {
+                  "passed": 4496,
+                  "issued": 5709
+                }
+              },
+              "grader_digest": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5",
+              "rows": 5709,
+              "new_inference": false
+            }
+          },
+          {
+            "run_id": "615762d8e8974429747ff4db24364b73e74c3a7b4672b94e90035eba221766de",
+            "buyer": "5H6KTAoWLbFBtCzQfazAv8gkg7P77SnNK68zzXHZFgYc8exX",
+            "task": "vsr-math500",
+            "certificate": "4e79016d655bba7b26d6acd29d4958bc70c3898aa3b1d09bdc094976adad2e1d",
+            "price": 1000,
+            "creator": 800,
+            "renewal": 200,
+            "delivery": {
+              "scores": {
+                "all": {
+                  "passed": 4496,
+                  "issued": 5709
+                }
+              },
+              "grader_digest": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5",
+              "rows": 5709,
+              "new_inference": false
+            }
+          },
+          {
+            "run_id": "6d021075696db8ca5b5f7feb73312c239f0f4e872d6a9388722a0ee092de110c",
+            "buyer": "5CoYwn2eKfo3odZ4ajv1P7uDkhsu1gq9ag43QkSmBcPTHbgy",
+            "task": "vsr-math500",
+            "certificate": "4e79016d655bba7b26d6acd29d4958bc70c3898aa3b1d09bdc094976adad2e1d",
+            "price": 1000,
+            "creator": 800,
+            "renewal": 200,
+            "delivery": {
+              "scores": {
+                "all": {
+                  "passed": 4496,
+                  "issued": 5709
+                }
+              },
+              "grader_digest": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5",
+              "rows": 5709,
+              "new_inference": false
+            }
+          },
+          {
+            "run_id": "02b6285f857ee1b7a08c97e4c9eb59115f828320c38e30ec55a9548ad52a82dd",
+            "buyer": "5CieucQa3CLxgF1vCQrqyxe3xieuTQLkzdLBwNv7a9PidarK",
+            "task": "retrieval-at-2",
+            "certificate": "48938e72d4368c874af22888944d316fa2fffdbfa567641ca77ebb07bb3747ad",
+            "price": 1000,
+            "creator": 800,
+            "renewal": 200,
+            "delivery": {
+              "scores": {
+                "all": {
+                  "passed": 2,
+                  "issued": 8
+                }
+              },
+              "grader_digest": "9fd53f421b6f7870a3492c4eb714ac24ffacb9f860ea3fd2372d3c544f1e8eef",
+              "rows": 8,
+              "new_inference": false
+            }
+          },
+          {
+            "run_id": "2e0ff6d7db1731b54a379c00541e43b3bfc960d1ae19f6fde8d04eb677e668bc",
+            "buyer": "5GdesVKHPvzuL8E7m3R9QE6qDn1y7V9Nj8LFy44FVTQt5uEA",
+            "task": "retrieval-at-2",
+            "certificate": "48938e72d4368c874af22888944d316fa2fffdbfa567641ca77ebb07bb3747ad",
+            "price": 1000,
+            "creator": 800,
+            "renewal": 200,
+            "delivery": {
+              "scores": {
+                "all": {
+                  "passed": 2,
+                  "issued": 8
+                }
+              },
+              "grader_digest": "9fd53f421b6f7870a3492c4eb714ac24ffacb9f860ea3fd2372d3c544f1e8eef",
+              "rows": 8,
+              "new_inference": false
+            }
+          },
+          {
+            "run_id": "6d0e121710569286fece50228b29ec07b546634241b8f0c1651fd8630e97995f",
+            "buyer": "5CMQATxiRPWZVN23tkCx9HFn7cia4sTdPNcTysosth7cHB7n",
+            "task": "retrieval-at-2",
+            "certificate": "48938e72d4368c874af22888944d316fa2fffdbfa567641ca77ebb07bb3747ad",
+            "price": 1000,
+            "creator": 800,
+            "renewal": 200,
+            "delivery": {
+              "scores": {
+                "all": {
+                  "passed": 2,
+                  "issued": 8
+                }
+              },
+              "grader_digest": "9fd53f421b6f7870a3492c4eb714ac24ffacb9f860ea3fd2372d3c544f1e8eef",
+              "rows": 8,
+              "new_inference": false
+            }
+          },
+          {
+            "run_id": "6351985c6c6b1a2547b45088a0d39faaf65218d65e641ceda0f75f387215515d",
+            "buyer": "5Dd2wnCv1bZoqW1aBzJ9dbnT2CV7hv4qVpG3iT5sCHgd6Nxs",
+            "task": "retrieval-at-2",
+            "certificate": "48938e72d4368c874af22888944d316fa2fffdbfa567641ca77ebb07bb3747ad",
+            "price": 1000,
+            "creator": 800,
+            "renewal": 200,
+            "delivery": {
+              "scores": {
+                "all": {
+                  "passed": 2,
+                  "issued": 8
+                }
+              },
+              "grader_digest": "9fd53f421b6f7870a3492c4eb714ac24ffacb9f860ea3fd2372d3c544f1e8eef",
+              "rows": 8,
+              "new_inference": false
+            }
+          },
+          {
+            "run_id": "9d968b5d428f61fb5ddf6340ba1b3fc1634d9452d8c6438dcf026a97f23db275",
+            "buyer": "5H6KTAoWLbFBtCzQfazAv8gkg7P77SnNK68zzXHZFgYc8exX",
+            "task": "retrieval-at-2",
+            "certificate": "48938e72d4368c874af22888944d316fa2fffdbfa567641ca77ebb07bb3747ad",
+            "price": 1000,
+            "creator": 800,
+            "renewal": 200,
+            "delivery": {
+              "scores": {
+                "all": {
+                  "passed": 2,
+                  "issued": 8
+                }
+              },
+              "grader_digest": "9fd53f421b6f7870a3492c4eb714ac24ffacb9f860ea3fd2372d3c544f1e8eef",
+              "rows": 8,
+              "new_inference": false
+            }
+          }
+        ],
+        "replays": 1,
+        "balances": {
+          "5CieucQa3CLxgF1vCQrqyxe3xieuTQLkzdLBwNv7a9PidarK": 1000,
+          "5GdesVKHPvzuL8E7m3R9QE6qDn1y7V9Nj8LFy44FVTQt5uEA": 1000,
+          "5CMQATxiRPWZVN23tkCx9HFn7cia4sTdPNcTysosth7cHB7n": 1000,
+          "5Dd2wnCv1bZoqW1aBzJ9dbnT2CV7hv4qVpG3iT5sCHgd6Nxs": 1000,
+          "5H6KTAoWLbFBtCzQfazAv8gkg7P77SnNK68zzXHZFgYc8exX": 1000,
+          "5CoYwn2eKfo3odZ4ajv1P7uDkhsu1gq9ag43QkSmBcPTHbgy": 2000
+        },
+        "creator_income": 8800,
+        "revenue": 11000,
+        "reserves": {
+          "inference-deadline": 0,
+          "vsr-math500": 1200,
+          "retrieval-at-2": 1000
+        },
+        "demand": {
+          "inference-deadline": 0,
+          "vsr-math500": 6,
+          "retrieval-at-2": 5
+        }
+      },
+      "offers": {
+        "inference-deadline": {
+          "asset": {
+            "task": "inference-deadline",
+            "version": "v2",
+            "need": {
+              "domain": "inference",
+              "test": "complete-prefix",
+              "version": "v2",
+              "prefix_tokens": 32,
+              "deadline_us": 8403088
+            },
+            "data": "93f09574a87175699294228db424c9e9a24fa6f721d696a9a384afbe4a7664d2",
+            "grader": "c306dd073b08b8edccffbcb2f994619bc3722a93de7af60be101627a2663eba6"
+          },
+          "asset_id": "929a48f270a6d75a661749166f03b5b241bc7a926899aeb7edbfce216853a134",
+          "certificate": "dcd60ac3c5c983db9820936e455019e57822d3fd6f7cc8e4fb0e97020b86130d",
+          "active_at_snapshot": false,
+          "prior_inventory": false,
+          "prior_changes": 65,
+          "rows": 128
+        },
+        "vsr-math500": {
+          "asset": {
+            "task": "vsr-math500",
+            "version": "v2",
+            "need": {
+              "domain": "mathematics",
+              "test": "exact-rational-final-answer",
+              "version": "v2",
+              "prefix_tokens": null,
+              "deadline_us": null
+            },
+            "data": "3cc77470877cbd0bb44d157518aaaa9c10f18c0edcbf0b9549a4f41c60f1c3eb",
+            "grader": "f9998693e56c2982b4d5f625895bc4c0078b91f8458b32d57621bd2a6da6d2f5"
+          },
+          "asset_id": "8ffc8f8762098b9ca2688ced5b57293340e3801fc6c189a233ede5188242d7d6",
+          "certificate": "4e79016d655bba7b26d6acd29d4958bc70c3898aa3b1d09bdc094976adad2e1d",
+          "active_at_snapshot": true,
+          "prior_inventory": true,
+          "prior_changes": 84,
+          "rows": 5709
+        },
+        "retrieval-at-2": {
+          "asset": {
+            "task": "retrieval-at-2",
+            "version": "v2",
+            "need": {
+              "domain": "retrieval",
+              "test": "two-distinct-hits-at-two",
+              "version": "v2",
+              "prefix_tokens": null,
+              "deadline_us": null
+            },
+            "data": "c2a54e5789b1758bebe14482bb795ecf3bdc6bb16135e923ad57483aceb6e926",
+            "grader": "9fd53f421b6f7870a3492c4eb714ac24ffacb9f860ea3fd2372d3c544f1e8eef"
+          },
+          "asset_id": "4fbf2c01fd47b5601303d81fb5bbfff0e1cec44e54b07ae9dcbf4f683d10d520",
+          "certificate": "48938e72d4368c874af22888944d316fa2fffdbfa567641ca77ebb07bb3747ad",
+          "active_at_snapshot": true,
+          "prior_inventory": true,
+          "prior_changes": 4,
+          "rows": 8
+        }
+      },
+      "priority": [
+        {
+          "task": "vsr-math500",
+          "buyers": 6,
+          "prior_changes": 84,
+          "rows": 5709,
+          "available": 1200,
+          "budget": 1000,
+          "asset_id": "8ffc8f8762098b9ca2688ced5b57293340e3801fc6c189a233ede5188242d7d6",
+          "funding": [
+            "949ee731278cdf8a367c1047fa23723623d8cd48b902481c62341cbc51457db5",
+            "0e326187b01ba0cb281e8c02066d67331866953e9fe2135a64f5464b46f0c9ff",
+            "173bb73a324ccb6dcfa6ad420371e1dac30fdebfdfaebd2503419d2503771c84",
+            "43fcf0242d6863298c29770d18d41289ef7ffe740dfa0b714942d8a98d06fd66",
+            "615762d8e8974429747ff4db24364b73e74c3a7b4672b94e90035eba221766de",
+            "6d021075696db8ca5b5f7feb73312c239f0f4e872d6a9388722a0ee092de110c"
+          ]
+        }
+      ],
+      "review_orders": [
+        {
+          "task": "vsr-math500",
+          "order": "ab5826afe37b1f88c53eb8bdad36b81f",
+          "funded": 1000,
+          "paid": 150,
+          "returned": 850,
+          "previous": "4e79016d655bba7b26d6acd29d4958bc70c3898aa3b1d09bdc094976adad2e1d",
+          "renewed": "9db196c04e101ef3050354351083417fb1f2a0bb1672bc71a646722045dc235b"
+        }
+      ],
+      "pending": [
+        {
+          "task": "retrieval-at-2",
+          "buyers": 5,
+          "prior_changes": 4,
+          "rows": 8,
+          "available": 1000,
+          "budget": 1000,
+          "asset_id": "4fbf2c01fd47b5601303d81fb5bbfff0e1cec44e54b07ae9dcbf4f683d10d520",
+          "funding": [
+            "02b6285f857ee1b7a08c97e4c9eb59115f828320c38e30ec55a9548ad52a82dd",
+            "2e0ff6d7db1731b54a379c00541e43b3bfc960d1ae19f6fde8d04eb677e668bc",
+            "6d0e121710569286fece50228b29ec07b546634241b8f0c1651fd8630e97995f",
+            "6351985c6c6b1a2547b45088a0d39faaf65218d65e641ceda0f75f387215515d",
+            "9d968b5d428f61fb5ddf6340ba1b3fc1634d9452d8c6438dcf026a97f23db275"
+          ]
+        }
+      ],
+      "reserves": {
+        "inference-deadline": 0,
+        "vsr-math500": 1050,
+        "retrieval-at-2": 1000
+      },
+      "launch_refund": 0,
+      "paid": {
+        "1": 3500,
+        "2": 3500,
+        "3": 1575,
+        "4": 1575
+      },
+      "proposed_weights": {
+        "1": 0.3448275862068966,
+        "2": 0.3448275862068966,
+        "3": 0.15517241379310345,
+        "4": 0.15517241379310345
+      },
+      "field_utility": null
+    },
+    "attestation": {
+      "data": {
+        "window": "fa8ff67e634b8c00ce716b4c1cbf1330",
+        "digest": "61b881ad9812a28b40ad93a8ae9de3eae1c5cc4362b3400662f39bcf17375b69"
+      },
+      "signature": "22da7c4ef7cc65dab5310d2a7010f3d16f2ce337a0b01bab95c0d053e7d163751190df18e024c3afe2c6b1396b00a9b2ef25adedb1ce3a30f01076bcfd37f08a"
+    }
+  },
+  "chain": null
+}

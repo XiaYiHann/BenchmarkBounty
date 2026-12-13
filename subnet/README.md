@@ -7,6 +7,8 @@ A buyer specifies what the score should mean. Two challenge miners compete to fi
 
 [Measured results and original receipts](../evidence/subnet/README.md) · [Scheduling study](../evidence/infra/README.md) · [Local chain adapter](localchain.py) · [Read-only verifier](proof.py)
 
+**Who funds the next review?** [A signed market window](../evidence/economy/README.md) connects a sponsor, five simulated consumers and three evaluation products. Eleven metered runs fund a fresh MATH review. A single weight row on local NetUID 8 pools 101.5 points of accepted work. [Separate orders](../evidence/settlement/README.md) demonstrate a failed release, a clean release and a detached withdrawal.
+
 ## Run the evidence first
 
 Use Python 3.12 in the root of the repository. The GPU measurement is saved. Verification, peer processes and localnet execution run on CPU.
@@ -16,10 +18,11 @@ uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -r requirements-dev.txt
 . .venv/bin/activate
 python -m subnet.audit
+python -m subnet.economy --check
 python -m subnet --verify evidence/subnet/localnet.json
 python -m subnet --verify evidence/infra/localnet.json
 python -m subnet.infra.analysis --check evidence/infra/report.json
-python -m pytest -q tests/test_subnet.py tests/test_infra.py
+python -m pytest -q tests/test_subnet.py tests/test_infra.py tests/test_economy.py tests/test_epoch_boundary.py
 ```
 
 The offline checker replays the signed exchanges, the sealed draw, the version-specific spot checks and the payment rule. It compares the issuer's signed snapshots to the included reader logs. A live comparison with the original chain offers stronger evidence. A different node started from the same genesis produces a different history.
@@ -42,9 +45,12 @@ The [JSON snapshot](../evidence/subnet/summary.json) includes keyed orders (`inf
 python -m subnet.api --check
 python -m subnet.api --case infra
 python -m subnet.api --rows
+python -m subnet.api --economy
 ```
 
 Python callers can import `snapshot()`, `case_detail("infra")` and `infra_rows()` from [subnet.api](api.py). An optional `python -m subnet.api --serve 8521` serves immutable, read-only JSON on loopback. Stop it with Ctrl+C. Available routes include `/v1/summary`, `/v1/cases/infra`, `/v1/cases/math`, `/v1/cases/retrieval`, `/v1/infra/rows` and `/v1/discover/infra?field=1`. Omitting the field flag requests an audit-only match. The endpoint cannot write transactions.
+
+The additional `GET /v1/economy` route and `economic_summary()` expose the [settlement view](../evidence/economy/summary.json). It keeps the separate orders, the funded window and two offline controls distinct. The original `/v1/summary` schema is unchanged.
 
 ## Run four real miner processes with no chain
 
@@ -54,6 +60,8 @@ python -m subnet --task vsr-math500 --out .scratch/math.json
 python -m subnet --task retrieval-at-2 --out .scratch/retrieval.json
 python -m subnet --task inference-deadline --out .scratch/infra.json
 python -m subnet --verify .scratch/infra.json
+python -m subnet.exchange --demand 5 5 1 --out .scratch/market.json
+python -m subnet --verify .scratch/market.json
 ```
 
 Use a fresh output filename per run. `--seed 0` through `--seed 999` control candidate selection. Each process creates a fresh SR25519 signing key in memory. The parent launches four separate loopback HTTP servers on dynamic ports, which it discovers through private startup pipes. It waits for all four workers to exit. No wallet file, public endpoint, inference API, HTTP relay or network registration is required for this mode. The JSON contains `"chain": null`.

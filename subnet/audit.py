@@ -185,15 +185,28 @@ def audit_examples(folder=EXAMPLES):
 
 
 if __name__ == "__main__":
+    from subnet.economy import economic_summary
+
     rows = audit_examples()
     print(
-        "OFFLINE · 5 signed orders · 4 localnet snapshots · simulated customer points"
+        "OFFLINE · 5 baseline orders, 2 single releases, 1 funded window and 2 controls · simulated points"
     )
     for r in rows:
         print(
             f"{r['case']:<20} NetUID {r['netuid'] or '–'}   Δ{r['changes']} → 0   "
             f"{r['roots']} root(s)   points {r['simulated_points']}   Yuma #{r['yuma_block'] or '–'}"
         )
+    economy = economic_summary()
+    for name, order in economy["separate_orders"].items():
+        print(
+            f"Separate {name}          NetUID {order['chain']['netuid']}   {order['at_issuance']}"
+            f"   paid {order['paid']}   refund {order['refund']}"
+        )
+    batch = economy["window"]
     print(
-        "PASS · Signed receipts and saved reader logs agree. No live RPC checks were requested."
+        f"Funded window        NetUID {batch['local_netuid']}   {batch['metered_runs']} runs"
+        f"   {batch['review_cost']} review spend   Yuma #{batch['chain']['yuma_block']}"
+    )
+    print(
+        "PASS · Signed orders, two offline controls and saved reader logs agree. No live RPC checks were requested."
     )

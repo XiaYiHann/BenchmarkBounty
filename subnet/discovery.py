@@ -68,6 +68,10 @@ def inspect_offer(bundle, revocation=None):
     spec = doc["contract"]
     bench = spec["benchmark"]
     task = bench["task"]
+    require(
+        result["certificate"] is not None and "v2" in result["versions"],
+        "No eligible release certificate",
+    )
     status = result["versions"]["v2"]
     cert = result["certificate"]
     require(

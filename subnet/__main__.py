@@ -9,26 +9,51 @@ from pathlib import Path
 import bittensor as bt
 
 from subnet.localchain import LocalChain
-from subnet.market import run_market
+from subnet.market import certificate_active, certificate_id, revoke, run_market
 from subnet.proof import FORMAT, check_epoch, verify_bundle, verify_live
-from subnet.tasks import MATH, TASKS, require
+from subnet.tasks import MATH, TASKS, require, valid_budget
 from subnet.transport import fresh_key, pool
 
 
-async def compete(task, seed, port=None, strategies=None):
-    key = fresh_key()
+async def compete(
+    task,
+    seed,
+    port=None,
+    strategies=None,
+    *,
+    single_version=None,
+    signer=None,
+    budget_points=100,
+):
+    """Use a fresh signer by default, optionally keep the issuer for a withdrawal exercise."""
+    key = fresh_key() if signer is None else signer
     with pool(key.ss58_address, strategies) as peers:
         require(
             len({p["pid"] for p in peers.values()}) == 4,
             "Expected four independent workers",
         )
         if port is None:
-            market = run_market(key, peers, task, seed)
+            market = run_market(
+                key,
+                peers,
+                task,
+                seed,
+                single_version=single_version,
+                budget_points=budget_points,
+            )
             proof = None
         else:
             async with LocalChain(port, key) as chain:
                 binding = await chain.register(peers)
-                market = run_market(key, peers, task, seed, chain=binding)
+                market = run_market(
+                    key,
+                    peers,
+                    task,
+                    seed,
+                    chain=binding,
+                    single_version=single_version,
+                    budget_points=budget_points,
+                )
                 proof = await chain.publish(market, peers)
     bundle = dict(format=FORMAT, market=market, chain=proof)
     verify_bundle(bundle)
@@ -39,15 +64,24 @@ def summary(bundle):
     doc = bundle["market"]
     proof = bundle["chain"]
     result = doc["result"]
+    if "kind" in doc:
+        from subnet.exchange import window_summary
+
+        return window_summary(bundle)
     return dict(
         task=doc["contract"]["benchmark"]["task"],
         order=doc["contract"]["order"],
         verified_exchanges=sum(t["response"] is not None for t in doc["transcript"]),
         changes=[v["changes"] for v in result["versions"].values()],
         recomputed=[v["recomputed"] for v in result["versions"].values()],
+        budget_points=doc["contract"]["budget"] / 100,
         simulated_points={u: val / 100 for u, val in result["paid"].items()},
         refund=result["refund"] / 100,
-        certificate=result["certificate"]["id"],
+        versions=doc["contract"]["version_order"],
+        certificate=certificate_id(result),
+        certificate_status="issued_at_snapshot"
+        if result["certificate"]
+        else "withheld",
         scope="signed market and validator observation"
         if proof
         else "signed HTTP market only",
@@ -94,7 +128,43 @@ def main():
         action="store_true",
         help="Require both historical states and all decoded calls on the specified --live-port",
     )
+    parser.add_argument(
+        "--single-version",
+        choices=("v1", "v2"),
+        help="Audit one release only, refund unspent points",
+    )
+    parser.add_argument(
+        "--example-revocation",
+        type=Path,
+        help="Emit a signed withdrawal example for a new single v2 demo",
+    )
+    parser.add_argument(
+        "--revocation",
+        type=Path,
+        help="Check a detached signed withdrawal alongside --verify",
+    )
+    parser.add_argument(
+        "--budget",
+        type=int,
+        help="Buyer points, 10 to 10000 in steps of 10 (default 100)",
+    )
     args = parser.parse_args()
+    if args.budget is not None and (not valid_budget(args.budget) or args.verify):
+        parser.error("Use a budget of 10 to 10000 in steps of 10 with a new round only")
+    if args.verify and (args.single_version or args.example_revocation):
+        parser.error("A replay uses the version and issuer from the receipt")
+    if args.revocation and not args.verify:
+        parser.error("--revocation requires --verify")
+    if args.example_revocation and (
+        args.single_version != "v2"
+        or not args.out
+        or args.example_revocation.resolve() == args.out.resolve()
+        or args.example_revocation.exists()
+        or not args.example_revocation.parent.is_dir()
+    ):
+        parser.error(
+            "--example-revocation needs --single-version v2, --out and a distinct new withdrawal file"
+        )
     if args.archive and args.live_port is None:
         parser.error("--archive requires --verify and --live-port")
     if args.live_port is not None and args.verify is None:
@@ -113,6 +183,21 @@ def main():
         bundle = json.loads(args.verify.read_bytes())
         verify_bundle(bundle)
         info = summary(bundle)
+        if args.revocation:
+            require(
+                "kind" not in bundle["market"],
+                "Apply a withdrawal to the individual certificate",
+            )
+            require(
+                args.revocation.stat().st_size <= 16384, "Withdrawal record too large"
+            )
+            statement = json.loads(args.revocation.read_bytes())
+            require(
+                not certificate_active(bundle["market"], statement),
+                "Withdrawal not in force",
+            )
+            info["certificate_status"] = "revoked"
+            info["reason"] = statement["data"]["reason"]
         if args.live_port is not None:
             readback = asyncio.run(
                 asyncio.wait_for(
@@ -131,11 +216,35 @@ def main():
         else:
             save(args.out, info)
     else:
+        issuer = fresh_key()
         bundle = asyncio.run(
-            asyncio.wait_for(compete(args.task, args.seed, args.local_port), 360)
+            asyncio.wait_for(
+                compete(
+                    args.task,
+                    args.seed,
+                    args.local_port,
+                    single_version=args.single_version,
+                    budget_points=args.budget or 100,
+                    signer=issuer,
+                ),
+                360,
+            )
         )
         info = summary(bundle)
         save(args.out, bundle)
+        if args.example_revocation:
+            notice = revoke(
+                issuer,
+                bundle["market"],
+                "Demonstration withdrawal for a new buyer requirement",
+            )
+            require(
+                not certificate_active(bundle["market"], notice),
+                "Could not verify withdrawal",
+            )
+            save(args.example_revocation, notice)
+            info["certificate_status"] = "revoked"
+            info["reason"] = notice["data"]["reason"]
     print(json.dumps(info, ensure_ascii=False, indent=2))
 
 

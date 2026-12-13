@@ -1,0 +1,415 @@
+{
+  "schema": "benchmark-bounty/economy/v1",
+  "scope": "single validator per independent local run, simulated points and buyers",
+  "demand_observed_in_market": false,
+  "field_utility": null,
+  "real_tokens": false,
+  "separate_orders": {
+    "v1": {
+      "receipt": "evidence/settlement/v1.json",
+      "order": "cc68521cab2f2bfb453058e592aa1dcc",
+      "task": "inference-deadline",
+      "release": "v1",
+      "scope": "621ad92eb3e89ca48d7ca372a3ba67d564884907e7b27c620cec53aa3cef02da",
+      "changes": 65,
+      "covered": 128,
+      "unresolved": [
+        "serving/first-token-versus-complete-prefix"
+      ],
+      "at_issuance": "withheld",
+      "with_example_notice": "withheld",
+      "example_notice": null,
+      "certificate": null,
+      "signed_exchanges": 6,
+      "budget": 100.0,
+      "paid": 85.0,
+      "refund": 15.0,
+      "balance": 0.0,
+      "miner_points": {
+        "1": 35.0,
+        "2": 35.0,
+        "3": 7.5,
+        "4": 7.5
+      },
+      "ledger_digest": "9170d9f8ccb5f017765c83610266173f868791724ce637dd15223281f991c3f4",
+      "chain": {
+        "network": "local",
+        "instance": "B",
+        "netuid": 5,
+        "runtime": 502,
+        "weights_block": 6260,
+        "commitment_block": 6268,
+        "commitment_blake2b": "923080acaae7ac12bcd08c1223f37166a987602f72ac6efca7c09cf0c1cca7b6",
+        "yuma_block": 6302,
+        "captured_at": 6307,
+        "captured_hash": "0x21d70c15954ab86d8d4b2ab36b2b0108f7b34dacbb39e383237d5f92ec023ca5",
+        "incentive": [
+          0,
+          26985,
+          26985,
+          5782,
+          5782
+        ],
+        "emission_raw": [
+          14760082368,
+          6077697335,
+          6077697335,
+          1302343841,
+          1302343841
+        ],
+        "readers": [
+          6311
+        ],
+        "historical_states_per_read": 2,
+        "decoded_calls_per_read": 12,
+        "calls_digest": "ea07d5b58f2399350323371e551c979de0872ee96281a1cb16657d994b02876e"
+      },
+      "captured_epoch": {
+        "block": 6302,
+        "miner_incentive": {
+          "1": 0.4117709891048921,
+          "2": 0.4117709891048921,
+          "3": 0.08822901089510789,
+          "4": 0.08822901089510789
+        },
+        "miner_emission_split": {
+          "1": 0.41176581471962237,
+          "2": 0.41176581471962237,
+          "3": 0.08823418528037763,
+          "4": 0.08823418528037763
+        },
+        "validator_fraction_of_total_emission": 0.5000000002710012
+      }
+    },
+    "v2": {
+      "receipt": "evidence/settlement/v2.json",
+      "order": "20e67f397c7e698f94868b0a3fbccf59",
+      "task": "inference-deadline",
+      "release": "v2",
+      "scope": "621ad92eb3e89ca48d7ca372a3ba67d564884907e7b27c620cec53aa3cef02da",
+      "changes": 0,
+      "covered": 128,
+      "unresolved": [],
+      "at_issuance": "issued",
+      "with_example_notice": "revoked",
+      "example_notice": "evidence/settlement/revoked.json",
+      "certificate": "a5d60a1a9e97fe99a1d7951b59af10aa3ee633b7cb47958bb2d77e4385227cf0",
+      "signed_exchanges": 6,
+      "budget": 100.0,
+      "paid": 15.0,
+      "refund": 85.0,
+      "balance": 0.0,
+      "miner_points": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 7.5,
+        "4": 7.5
+      },
+      "ledger_digest": "28679e2fb4c0339ab744f75fd5851e8ff855b9f1bf4f76d3ec1e93262ac10c2d",
+      "chain": {
+        "network": "local",
+        "instance": "B",
+        "netuid": 10,
+        "runtime": 502,
+        "weights_block": 10585,
+        "commitment_block": 10593,
+        "commitment_blake2b": "f90a30848a6739627c400d5b08f4fa34aa0725dff039a1b1430f095e5c6d8f29",
+        "yuma_block": 10621,
+        "captured_at": 10632,
+        "captured_hash": "0xf94345f7d57afb342532a689006c0033b76f24d01eb24a60653124b0212684ad",
+        "incentive": [
+          0,
+          0,
+          0,
+          32767,
+          32767
+        ],
+        "emission_raw": [
+          14760082368,
+          0,
+          0,
+          7380041184,
+          7380041184
+        ],
+        "readers": [
+          10636
+        ],
+        "historical_states_per_read": 2,
+        "decoded_calls_per_read": 12,
+        "calls_digest": "01b2e0f0642d1e0a9094d3d8dcaa8ff02158fe90c8e6f691c38c3e00708c24d8"
+      },
+      "captured_epoch": {
+        "block": 10621,
+        "miner_incentive": {
+          "3": 0.5,
+          "4": 0.5
+        },
+        "miner_emission_split": {
+          "3": 0.5,
+          "4": 0.5
+        },
+        "validator_fraction_of_total_emission": 0.5
+      }
+    }
+  },
+  "window": {
+    "window": "d764768ad9dc8672fc7d84153aefe4a7",
+    "simulated": true,
+    "real_tokens": false,
+    "unit": "points",
+    "metered_runs": 11,
+    "replays_not_charged": 1,
+    "demand": {
+      "inference-deadline": 5,
+      "vsr-math500": 5,
+      "retrieval-at-2": 1
+    },
+    "withdrawn": [],
+    "sales_points": 110.0,
+    "creator_points": 88.0,
+    "retained_before_reviews": 22.0,
+    "jobs": [
+      "vsr-math500"
+    ],
+    "waitlist": [],
+    "review_cost": 1.5,
+    "reserves_after": {
+      "inference-deadline": 10.0,
+      "vsr-math500": 8.5,
+      "retrieval-at-2": 2.0
+    },
+    "initial_audit_budget": 100.0,
+    "miner_points": {
+      "1": 35.0,
+      "2": 35.0,
+      "3": 15.75,
+      "4": 15.75
+    },
+    "weights": {
+      "1": 0.3448275862068966,
+      "2": 0.3448275862068966,
+      "3": 0.15517241379310345,
+      "4": 0.15517241379310345
+    },
+    "local_netuid": 8,
+    "captured_epoch": {
+      "block": 9457,
+      "miner_incentive": {
+        "1": 0.3448286385692923,
+        "2": 0.3448286385692923,
+        "3": 0.15517136143070773,
+        "4": 0.15517136143070773
+      },
+      "miner_emission_split": {
+        "1": 0.3448266790537484,
+        "2": 0.3448266790537484,
+        "3": 0.15517332094625158,
+        "4": 0.15517332094625158
+      },
+      "validator_fraction_of_total_emission": 0.5000000002710012
+    },
+    "field_utility": null,
+    "receipt": "evidence/economy/window.json",
+    "signed_exchanges": 14,
+    "sponsor_approved_buyer_keys": 5,
+    "distinct_buyer_keys": 5,
+    "new_inference": false,
+    "price": 10.0,
+    "publisher_per_run": 8.0,
+    "reserve_per_run": 2.0,
+    "min_buyers": 5,
+    "review_slots": 1,
+    "opening_total": 250.0,
+    "closing": {
+      "buyers": 40.0,
+      "sponsor": 0.0,
+      "publisher": 88.0,
+      "reserve": 20.5,
+      "miners": 101.5
+    },
+    "portfolio": {
+      "inference-deadline": {
+        "review_state": "new_this_window",
+        "distinct_buyers": 5,
+        "v2_scores": {
+          "round_robin": {
+            "passed": 0,
+            "issued": 64
+          },
+          "serial": {
+            "passed": 31,
+            "issued": 64
+          }
+        },
+        "certificate_at_sale": "d5fb93d16b749fafcb7285c550652e6e37f509578cfdd32703797b3137ddf90d",
+        "gross": 50.0,
+        "reserve_before": 10.0,
+        "reserve_after": 10.0
+      },
+      "vsr-math500": {
+        "review_state": "reviewed",
+        "distinct_buyers": 5,
+        "v2_scores": {
+          "all": {
+            "passed": 4496,
+            "issued": 5709
+          }
+        },
+        "certificate_at_sale": "4e79016d655bba7b26d6acd29d4958bc70c3898aa3b1d09bdc094976adad2e1d",
+        "gross": 50.0,
+        "reserve_before": 10.0,
+        "reserve_after": 8.5
+      },
+      "retrieval-at-2": {
+        "review_state": "below_threshold",
+        "distinct_buyers": 1,
+        "v2_scores": {
+          "all": {
+            "passed": 2,
+            "issued": 8
+          }
+        },
+        "certificate_at_sale": "48938e72d4368c874af22888944d316fa2fffdbfa567641ca77ebb07bb3747ad",
+        "gross": 10.0,
+        "reserve_before": 2.0,
+        "reserve_after": 2.0
+      }
+    },
+    "reviews": [
+      {
+        "task": "vsr-math500",
+        "order": "1cbdb272b249897deefaf0938b6d6414",
+        "previous": "4e79016d655bba7b26d6acd29d4958bc70c3898aa3b1d09bdc094976adad2e1d",
+        "renewed": "95c663ac26e726286072a527841799f1de1ac8b90c1679090b635364e6900e74",
+        "committed": 10.0,
+        "paid": 1.5,
+        "returned": 8.5
+      }
+    ],
+    "chain": {
+      "network": "local",
+      "instance": "B",
+      "netuid": 8,
+      "runtime": 502,
+      "weights_block": 9421,
+      "commitment_block": 9430,
+      "commitment_blake2b": "0eea91b93d134b01b6e50640526e22c5f718e55ee86fef54dbfd4586458243c7",
+      "yuma_block": 9457,
+      "captured_at": 9473,
+      "captured_hash": "0x603e1806960f29078da4f7be165e0ec8b05fb30a449f5b431ac06d74f0db3e4e",
+      "incentive": [
+        0,
+        22598,
+        22598,
+        10169,
+        10169
+      ],
+      "emission_raw": [
+        14760082368,
+        5089670180,
+        5089670180,
+        2290370996,
+        2290370996
+      ],
+      "readers": [
+        9481,
+        9603
+      ],
+      "historical_states_per_read": 2,
+      "decoded_calls_per_read": 12,
+      "calls_digest": "8996193e9a0f7ff7684eaeec9a7656811ee8e97b6c474d5124e6d3533dc22460"
+    }
+  },
+  "offline_controls": {
+    "empty": {
+      "receipt": "evidence/economy/empty.json",
+      "window": "0b080dbee974966b1be4fc814ef8ee8d",
+      "simulated": true,
+      "real_tokens": false,
+      "unit": "points",
+      "metered_runs": 0,
+      "replays_not_charged": 0,
+      "demand": {
+        "inference-deadline": 0,
+        "vsr-math500": 0,
+        "retrieval-at-2": 0
+      },
+      "withdrawn": [],
+      "sales_points": 0.0,
+      "creator_points": 0.0,
+      "retained_before_reviews": 0.0,
+      "jobs": [],
+      "waitlist": [],
+      "review_cost": 0.0,
+      "reserves_after": {
+        "inference-deadline": 0.0,
+        "vsr-math500": 0.0,
+        "retrieval-at-2": 0.0
+      },
+      "initial_audit_budget": 100.0,
+      "miner_points": {
+        "1": 35.0,
+        "2": 35.0,
+        "3": 15.0,
+        "4": 15.0
+      },
+      "weights": {
+        "1": 0.35,
+        "2": 0.35,
+        "3": 0.15,
+        "4": 0.15
+      },
+      "local_netuid": null,
+      "captured_epoch": null,
+      "field_utility": null
+    },
+    "withdraw": {
+      "receipt": "evidence/economy/withdraw.json",
+      "window": "fa8ff67e634b8c00ce716b4c1cbf1330",
+      "simulated": true,
+      "real_tokens": false,
+      "unit": "points",
+      "metered_runs": 11,
+      "replays_not_charged": 1,
+      "demand": {
+        "inference-deadline": 0,
+        "vsr-math500": 6,
+        "retrieval-at-2": 5
+      },
+      "withdrawn": [
+        "inference-deadline"
+      ],
+      "sales_points": 110.0,
+      "creator_points": 88.0,
+      "retained_before_reviews": 22.0,
+      "jobs": [
+        "vsr-math500"
+      ],
+      "waitlist": [
+        "retrieval-at-2"
+      ],
+      "review_cost": 1.5,
+      "reserves_after": {
+        "inference-deadline": 0.0,
+        "vsr-math500": 10.5,
+        "retrieval-at-2": 10.0
+      },
+      "initial_audit_budget": 100.0,
+      "miner_points": {
+        "1": 35.0,
+        "2": 35.0,
+        "3": 15.75,
+        "4": 15.75
+      },
+      "weights": {
+        "1": 0.3448275862068966,
+        "2": 0.3448275862068966,
+        "3": 0.15517241379310345,
+        "4": 0.15517241379310345
+      },
+      "local_netuid": null,
+      "captured_epoch": null,
+      "field_utility": null
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "data": {
+    "certificate": "a5d60a1a9e97fe99a1d7951b59af10aa3ee633b7cb47958bb2d77e4385227cf0",
+    "revoked": true,
+    "reason": "Demonstration withdrawal for a new buyer requirement"
+  },
+  "signature": "9296275030b29d850d953848bc44611968080a7f2aede71b18fc8a73272f143ee3a593b6975d8f64513101546b8c7806ff897cf21911f305df4ec608dd35a987"
+}

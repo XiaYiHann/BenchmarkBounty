@@ -288,13 +288,21 @@ def make_proof(key, doc, before, after, tx, runtime, version):
     }
 
 
+def verify_payload(doc):
+    if "kind" in doc:
+        from subnet.exchange import verify_window
+
+        return verify_window(doc)
+    return verify_market(doc)
+
+
 def verify_bundle(bundle):
     require(
         bundle["format"] == FORMAT and set(bundle) == {"format", "market", "chain"},
         "Unsupported receipt format",
     )
     doc = bundle["market"]
-    result = verify_market(doc)
+    result = verify_payload(doc)
     proof = bundle["chain"]
     if proof is None:
         require("chain" not in doc["contract"], "Missing local chain evidence")

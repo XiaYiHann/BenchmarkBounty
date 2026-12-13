@@ -85,7 +85,7 @@ class Participant:
         v = body["version"]
         if op in ("commit", "reveal"):
             require(
-                v == "v1" and spec["roles"][uid] == "challenge",
+                v == spec["version_order"][0] and spec["roles"][uid] == "challenge",
                 "Invalid role or edition",
             )
             if op == "commit":
@@ -94,7 +94,7 @@ class Participant:
 
                 default = STRATEGIES[task][int(uid) - 1]
                 strategy = self.strategies.get(task, default)
-                reports = investigate(task, strategy, spec["seed"])
+                reports = investigate(task, strategy, spec["seed"], v)
                 reveal = dict(salt=secrets.token_hex(32), reports=reports)
                 self.pending[scope] = reveal
                 result = {"commitment": commitment(scope, uid, reveal)}
@@ -110,7 +110,7 @@ class Participant:
                 spec["roles"][uid] == "audit" and v in spec["version_order"],
                 "Review role required",
             )
-            if v == "v1":
+            if v == spec["version_order"][0]:
                 require(
                     body["seal"] is None and scope not in self.reviewed,
                     "Review already issued",
@@ -129,10 +129,11 @@ class Participant:
                 result["grade_sha256"] == spec["benchmark"]["graders"][v],
                 "Local edition mismatch",
             )
-            if v == "v1":
-                self.reviewed[scope] = digest(result)
-            else:
-                del self.reviewed[scope]
+            if len(spec["version_order"]) == 2:
+                if v == "v1":
+                    self.reviewed[scope] = digest(result)
+                else:
+                    del self.reviewed[scope]
         else:
             raise ValueError("Unknown operation")
         response = dict(

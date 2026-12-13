@@ -13,6 +13,7 @@ from pathlib import Path
 from protocol import ACTORS, ROOT, canonical, digest
 from subnet.audit import audit_examples
 from subnet.discovery import SOURCES, examples, inspect_offer, match
+from subnet.economy import economic_summary
 from subnet.infra.analysis import measurements, recorded, summarize
 from subnet.proof import check_epoch
 from subnet.tasks import INFRA, MATH, RETRIEVAL, require
@@ -169,6 +170,7 @@ def endpoints(doc):
     offers = [d["offer"] for d in doc["cases"].values()]
     routes = {
         "/v1/summary": doc,
+        "/v1/economy": economic_summary(),
         **{"/v1/cases/" + k: v for k, v in doc["cases"].items()},
         "/v1/infra/rows": infra_rows(),
     }
@@ -212,6 +214,11 @@ def main():
     group.add_argument("--case", choices=CASES)
     group.add_argument("--rows", action="store_true")
     group.add_argument(
+        "--economy",
+        action="store_true",
+        help="Check the signed batch and single-version orders",
+    )
+    group.add_argument(
         "--check", action="store_true", help="Compare the saved view with its sources"
     )
     group.add_argument(
@@ -237,6 +244,8 @@ def main():
         if args.case
         else infra_rows()
         if args.rows
+        else economic_summary()
+        if args.economy
         else snapshot()
     )
     if args.check:
