@@ -6,9 +6,8 @@ from html import escape
 
 import streamlit as st
 
-import arena_view
 import vsr
-import vsr_view
+from legacy import arena_view, vsr_view
 from certificate import metrics
 from protocol import ACTORS, ROOT, active
 from rewards import balance, weights
@@ -57,7 +56,7 @@ def switch(oid=None):
     st.rerun()
 
 
-html("<style>" + (ROOT / "style.css").read_text() + "</style>")
+html("<style>" + (ROOT / "legacy" / "style.css").read_text() + "</style>")
 html(
     '<div class="brand"><div><span class="logo">B²</span>Benchmark Bounty</div><span class="tag">BITTENSOR　/　LOCAL SIM</span></div>'
 )

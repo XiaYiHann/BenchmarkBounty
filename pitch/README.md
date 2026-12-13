@@ -1,57 +1,45 @@
 # Benchmark Bounty · 现场路演
 
-**Trusted Evaluation for Everyone.** · 让每个人都能获得值得信任的评测标准
+**Trusted Evaluation for Everyone.** · EthanXIA · Track 1 · Build a Subnet
 
-建议总时长 3 分 30 秒。开场可直接播放 [60 秒混合演示短片](../promo/Benchmark-Bounty.mp4)（真实产品实拍 + 极简排版），随后用 [七页交互演示稿](remotion/Benchmark-Bounty.html)（静态导出为 [七页 PDF](Benchmark-Bounty-Track1.pdf)）与本机工作台 [http://127.0.0.1:8519](http://127.0.0.1:8519) 完成路演。
+[七页 PDF](Benchmark-Bounty-Track1.pdf) · [60 秒视频](../promo/Benchmark-Bounty.mp4) · [现场演示](../evidence/demo/README.md) · [中文提案](../PROPOSAL.md) · [交互版构建](remotion/README.md)
 
-## 路演讲稿（对应 7 页，约 3 分 30 秒）
+七页共 210 秒。完整视频可单独播放，计时表未额外预留视频时间。
 
-### 0:00–0:35　第 1 页：对标 Bittensor 头部子网与定位
+## 01　0:00–0:15　Trusted Evaluation for Everyone
 
-在 Bittensor 生态里，Lium 把算力商品化，Chutes 把推理商品化，Affine 把模型改进商品化。但当开发者造出更好的 Agent，或者子网按评测分数分配奖励时——**谁来把「可信评测能力」商品化？**
+假设我开发了一个 AI Infra Agent，想把它作为服务出售。买家凭什么相信它比其他方案更好？
 
-这就是 **Benchmark Bounty — Trusted Evaluation for Everyone.** 四个开放原则：任何人可以构建评测、任何人可以挑战评测、任何人可以用可信评测证明 AI 能力、任何人可以选出适合自己的 AI。
+## 02　0:15–0:55　When Benchmarks Fail
 
-### 0:35–1:10　第 2 页：两组实测证明评分规则一错，结论全反
+我们在一张 A100 上让同一个模型处理同一批请求。买家要在 8.403 秒内收到 32 个 token。只看首个 token，轮转以 64 比 32 胜出。看完整交付，轮转是 0，串行是 31。相同模型、相同输出，换了评分规则，买家就会选另一家。128 条判定里有 65 条改变，指向同一个评分问题。
 
-第一组是我们在单卡 A100 上用 Qwen3-8B 跑出的真实 **AI Infra** 案例——「先开口，还是按时交付？」。同一批 64 个输入，两套调度生成的 32 个 token 哈希 100% 相同，买方合同要求在 `8.403 秒` 内交付完整 32 token。旧评分器只看首 token 时延，判轮转 `64/64` 赢串行 `32/64`；改为按时交满 32 token 后，轮转 `0/64`、串行 `31/64`，**8/8 负载组胜负全部反转**（共 65 条改判）。
+## 03　0:55–1:20　Infinite Needs, Diverse Benchmarks
 
-第二组是公开的 **MATH-500** 档案：Qwen2.5-7B 在 `M266` 题 16 次都答对 `\frac{33}{100}`，参考答案仅多一个排版字母 `d`，初筛给 `0/16`，复核给 `16/16`。5,709 条可核对回答里改判 84 条（给分率 `77.28% → 78.75%`）。两例都衡量评分口径严谨性，不指控模型作弊。
+写代码、做研究、控制机器人，需要衡量的能力各不相同。每个领域都可以建立自己的评测。可是，谁来评测这些评测？Who benchmarks the benchmarks?
 
-### 1:10–1:45　第 3 页：4 进程 Bittensor v11 子网与三任务开发链 Yuma 实证
+## 04　1:20–1:55　Benchmark Integrity Subnet
 
-这不是停留在纸面的提案。我们基于 Bittensor v11 跑通了 **1 验证者 + 4 独立 OS HTTP 矿工进程** 的完整闭环：挑战证据层先交承诺后带盐揭示、双路独立 100% 全量复核、验证者 SR25519 双向验签并做 O(k) 抽检重算。
+创建者公布评测契约、版本和悬赏。两名挑战矿工提出反例，另两名矿工完整复核。验证者重算争议、合并重复报告。修复后的版本要重新审计，通过后才能拿到绑定证据的证书。证书可以撤销，历史账本保留。
 
-在隔离的本地 Subtensor 开发链上，我们跑通了三类跨领域任务并完成终局 Yuma 读回：**AI Infra（NetUID 4，#4243 Yuma，矿工激励 35/35/15/15）**、**MATH-500（NetUID 6，#4704 Yuma，70/0/15/15）**、**合成检索双根因（NetUID 3，#752 Yuma，35/35/15/15）**。买方模拟积分与开发链排放严格分账，不含主网和真实 TAO。
+## 05　1:55–2:30　Reward Verified Contributions
 
-### 1:45–2:15　第 4 页：继承 Lium · Affine · Vanta 的激励与防作弊机制
+双版本订单预留 100 个模拟积分。70 分奖励有效根因，30 分支付两轮完整复核。挑战者先承诺再公开，同一根因只付一次，同版本禁止自审。发现问题和确认修复都能拿到审计费。客户付费也可能被拒证。
 
-机制上我们借鉴 Affine 的累积式改进母体：`Benchmark v1 → Miner 发现缺陷 → Validator 独立复现 → 修复重审 → Benchmark v2`。
+## 06　2:30–3:05　Working MVP
 
-100 模拟积分账本写死四条防作弊硬约束：**同根因只付一次 70（同位或双根因平分 35/35）、重复和无效申诉归零、两名独立复核者查错与通过同价（各 15 分）、同版禁自审且分歧即冻结**。我们也诚实披露：单机独立进程尚未解决现实世界女巫攻击。
+在准备好的项目根目录运行 `.venv/bin/python -m subnet.demo`。需要只读回放时加 `--replay`。
 
-### 2:15–2:45　第 5 页：量化门禁、留出复现与现场产品体验（按 D 切工作台）
+现场由 4 名矿工和 1 名验证者新签 Infra 订单并复审数学版本。历史数学初审覆盖 5,709 份公开回答，限定数值范围内的已知差异从 84 降到 0。幻灯片表内为三笔独立任务。终端历史区的 NetUID 8 是另一笔合并结算，Yuma 在第 9457 块执行。
 
-发证需同时满足四条量化门槛：100% 范围覆盖、2/2 双审一致、0 未解决根因、绑定当版且可撤销。在题面零重合的 256 道新分数题上用 Qwen3-8B 留出验证，176 份可核对回答中仍漏掉 16 份（`149 → 163 → 165`），AI Infra 3×/4×/5× 三档时限同样 8/8 反转。
+## 07　3:05–3:30　The Benchmark Economy
 
-（此时按 `D` 切到 [http://127.0.0.1:8519](http://127.0.0.1:8519)：展示「评测广场」按领域分类与 AI Infra 翻转对比，切「悬赏任务」演示点击「认领任务」完成举证与分账！）
+三类评测共计费 11 次，模拟收入 110 分。发布者获得 88 分，数学复审花费 1.5 分，储备还剩 20.5 分。我们希望评测收入能反哺审计，让每一种智能需求都有值得信任的评测标准。
 
-### 2:45–3:05　第 6 页：在 Bittensor 产业栈中的定位
+**Benchmark Bounty. Trusted Evaluation for Everyone.**
 
-把 Bittensor 头部六大子网（Taostats 2026-12-13 快照：Lium、Chutes、Targon、Vanta、Engy、Affine）放进五层产业栈：`Compute → Training → Inference → Evaluation → Evaluation Integrity`。
+## 复核入口
 
-Benchmark Bounty 站在评测信任层，**服务其他子网而非仅仅竞争**——算力子网需要性能评测、推理子网需要质量与时限评测、训练子网需要留出集评测。
+[模拟资金与链上权重](../evidence/economy/README.md) · [撤销与退款](../evidence/settlement/README.md) · [新请求对照](../evidence/utility/README.md)
 
-### 3:05–3:30　第 7 页：长期价值框架（D × I × U）与收尾
-
-防止泛滥刷无价值榜单的核心，是把稀缺矿工算力优先投向高价值需求：**`Economic Value ∝ D (真实需求) × I (可信程度) × U (实际效用)`**（价值分析框架）。
-
-今天 MVP 已经跑通 **I（可信度）**；下一步做多验证者共识与真实外部买方对照试点，检验 **D** 与 **U** 的商业飞轮。
-
-**Benchmark Bounty — Trusted Evaluation for Everyone.** 谢谢大家！
-
-## 投屏与复核
-
-- 打开 [http://127.0.0.1:8519](http://127.0.0.1:8519)（评测广场 / 悬赏任务 / 验证与证据）。
-- 打开 `pitch/remotion/Benchmark-Bounty.html`：方向键/空格翻页，数字键 `1–7` 跳页，`R` 重播，`F` 全屏，`D` 跳工作台。
-- 一键命令行验签：`.venv/bin/python -m subnet --verify evidence/infra/localnet.json` 与 `evidence/subnet/localnet.json`。
+第六页 132 项测试为制稿时的快照。当前测试可按[项目首页](../README.md)的命令复跑。所有实验角色由一个团队运行，客户需求与真实收入仍待验证。

@@ -1,6 +1,6 @@
 # Benchmark Bounty · Black × Electric Blue
 
-[播放 60 秒成片](Benchmark-Bounty.mp4) · [查看验收帧](qa/) · [查看音视频参数](qa/ffprobe-summary.json)
+[播放 60 秒成片](Benchmark-Bounty.mp4) · [七页 PDF](../pitch/Benchmark-Bounty-Track1.pdf) · [运行 MVP](../evidence/demo/README.md)
 
 当客户需要按时交付，评分器却只看谁先回复，排行榜就可能奖励错误的行为。Benchmark Bounty 让评测维护者发布悬赏，让矿工用反例挑战评分规则。修复后的版本要经过独立全审与验证，才能获得限定范围、可撤销的证书。
 
@@ -19,10 +19,13 @@ AI Infra 的 128 行来自两种调度各 64 条请求，64 对输出逐一相�
 
 ## 复现
 
-在 promo 目录运行。当前环境为 macOS、Chrome、Python 3（Playwright、NumPy、Pillow）与已有的 render-work/node_modules（Remotion 4.0.549）。中文使用 PingFang SC 或 Noto Sans SC。Inter 与 IBM Plex Mono 的拉丁字形及各自的 SIL OFL 许可放在 [public/fonts](public/fonts/)。
+先在项目根目录执行 `./start.sh`，等本机 8519 端口就绪。以下命令在另一个终端的 `promo/` 目录运行。当前环境为 macOS、Chrome、Python 3（Playwright、NumPy、Pillow）与已有的 render-work/node_modules（Remotion 4.0.549）。中文使用 PingFang SC 或 Noto Sans SC。重新渲染前需自行在 `public/fonts/` 准备 `Inter-latin.woff2`、`IBMPlexMono-Medium-latin.woff2` 和相应许可。字体与本机验收目录 `qa/` 未随仓库分发。观看成片无需这些文件。
 
 ```bash
 set -e
+mkdir -p render-work/src render-work/public
+cp package.json package-lock.json tsconfig.json remotion.config.ts render-work/
+(cd render-work && npm ci)
 python3 scripts/capture_ui.py
 python3 scripts/generate_audio.py
 cp -R src/. render-work/src/

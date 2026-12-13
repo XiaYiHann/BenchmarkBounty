@@ -1,6 +1,22 @@
-# 公开案例与独立回放
+# 证据索引
 
-本项目可结算的真实任务使用 [VSR 的 MATH-500 档案](vsr/README.md)。下方五份案例提供研究背景，HKUST 构造负例另有独立回放。历史榜单、构造样本和本项目生成的回答分别报告。
+[回到项目首页](../README.md) · [运行 MVP](demo/README.md) · [验证程序](../subnet/README.md)
+
+| 要核对的问题 | 证据 | 复核命令 |
+|---|---|---|
+| 为什么评测会选错调度方案？ | [64 对 A100 计时](infra/README.md) | `python -m subnet.api --check` |
+| 换成新请求，改善还在吗？ | [40 对新请求，区分负载](utility/README.md) | `python -m subnet.utility.analysis --check` |
+| 数学答案为何误判？ | [MATH-500 数值档案](vsr/README.md) | `python -m subnet --verify evidence/subnet/localnet.json` |
+| 谁得到了权重？ | [子网注册与 Yuma 回读](subnet/README.md) | `python -m subnet.audit` |
+| 为什么有费用却拿不到证书？ | [拒证、退款、撤销](settlement/README.md) | `python -m subnet.economy --check` |
+| 复审预算从哪里来？ | [11 次模拟购买与分账](economy/README.md) | `python -m subnet --verify evidence/economy/window.json` |
+| 重复回执能重复背书吗？ | [跨订单核验](community/README.md) | `python -m subnet.community --check` |
+
+以上命令在激活 Python 环境后从仓库根目录执行。GPU 计时与开发链记录为历史证据。独立密钥由同一团队运行，积分和买家均为模拟。
+
+## 外部案例与独立回放
+
+下方五份案例提供研究背景，HKUST 构造负例另有独立回放。历史榜单、构造样本和本项目生成的回答分别报告。
 
 [Hugging Face](https://huggingface.co/blog/math_verify_leaderboard) 用 Math-Verify 重评 3,751 个模型，报告 MATH-Hard 平均提升 4.66 分，前 20 名发生变化。总榜前四名保持不变。MiniMath 仅用三道合成题演示这一类现象。
 
