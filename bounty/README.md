@@ -2,7 +2,7 @@
 
 [Project](../README.md) · [Live demo](../evidence/demo/README.md) · [Subnet](../subnet/README.md)
 
-Root Python scripts are compatibility entry points. New code imports the implementation from its owning package. For example, use `from bounty.ledger.service import Store` and `from bounty.protocol import ROOT`. The old internal names such as `import protocol` have moved. Command names and receipt paths stay the same.
+Only the two UI launchers remain at the repository root. Run the seven standalone tools from the repository root with the module commands below. New code imports the implementation from its owning package. For example, use `from bounty.ledger.service import Store` and `from bounty.protocol import ROOT`. The old internal names such as `import protocol` have moved. The UI launchers, Make targets and receipt paths stay the same.
 
 | Responsibility | Implementation |
 |---|---|
@@ -22,17 +22,17 @@ The workbench uses the local ledger for saved orders. The process-based competit
 
 Use the [installation instructions](../README.md#try-it-locally) first.
 
-| Existing command | Purpose |
+| Command | Purpose |
 |---|---|
 | `./start.sh` or `python desk.py` | Start the workbench |
 | `./start.sh --legacy` or `streamlit run app.py` | Open the original Streamlit application |
-| `python example.py` | Generate a synthetic order |
-| `python vsr_data.py --help` | Show options for verifying the pinned archive |
-| `python vsr.py` | Run the symbolic grader |
-| `python vsr_trial.py` | Run a complete math audit |
-| `python competition.py` | Compare miner strategies |
-| `python verify_receipt.py evidence/vsr/receipt.json` | Verify an exported local order |
-| `python worked_examples.py` | Reconstruct nine affected reference values |
+| `python -m bounty.orders.example` | Generate a synthetic order |
+| `python -m bounty.math500.vsr_data --help` | Show options for verifying the pinned archive |
+| `python -m bounty.math500.vsr` | Run the symbolic grader |
+| `python -m bounty.orders.vsr_trial` | Run a complete math audit |
+| `python -m bounty.orders.competition` | Compare miner strategies |
+| `python -m bounty.audit.verify_receipt evidence/vsr/receipt.json` | Verify an exported local order |
+| `python -m bounty.math500.worked_examples` | Reconstruct nine affected reference values |
 | `python -m subnet.demo` | Start a fresh four-worker demonstration |
 | `make check` | Check repository links, read back signed evidence and run tests |
 

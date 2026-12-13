@@ -55,6 +55,8 @@ All operators belong to one demo team. Keys and processes alone cannot establish
 
 ## Repository guide
 
+The two root Python files launch the web and Streamlit interfaces. For the seven standalone tools, see the [module commands](bounty/README.md#run-from-the-repository-root).
+
 | Area | Start here |
 |---|---|
 | Audit results | [Evidence index and reproduction commands](evidence/README.md) |

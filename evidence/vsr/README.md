@@ -7,12 +7,12 @@ Start in the repository root with the Python environment installed as described 
 [Source revisions and SHA-256 checks](../../bounty/math500/vsr_data.py) bind each record to its original files. The script verifies all 500 question IDs, prompt text, raw references and the 8,000 preliminary text labels. Each of the 16 samples per question is unique by index. Retained records have a completed generation, an extracted boxed answer and the expected normalization.
 
 ```sh
-.venv/bin/python vsr_data.py --fetch
-.venv/bin/python vsr_trial.py
-.venv/bin/python verify_receipt.py evidence/vsr/receipt.json
-.venv/bin/python verify_receipt.py evidence/vsr/race.json
-.venv/bin/python verify_receipt.py evidence/vsr/replication-receipt.json
-.venv/bin/python worked_examples.py
+.venv/bin/python -m bounty.math500.vsr_data --fetch
+.venv/bin/python -m bounty.orders.vsr_trial
+.venv/bin/python -m bounty.audit.verify_receipt evidence/vsr/receipt.json
+.venv/bin/python -m bounty.audit.verify_receipt evidence/vsr/race.json
+.venv/bin/python -m bounty.audit.verify_receipt evidence/vsr/replication-receipt.json
+.venv/bin/python -m bounty.math500.worked_examples
 ```
 
 The first command downloads the two pinned upstream files into a local cache and compares the rebuilt projection to the supplied compressed one. All other commands work offline. The uncompressed projection SHA-256 is `f7ddc12bcf5531f4f2ceb22be7facffb43249d6dbc8e8fcf0d29b66020a488be`. Line numbers are one-based and the line hash includes the original line terminator. In M266.00, the question and sample indices are zero-based. The first record for that question is source line 4,257.
@@ -54,7 +54,7 @@ Of 256 attempts, 77 reached the generation limit and three emitted unsupported f
 To regenerate with a compatible local checkpoint, use Python 3.12 with PyArrow for sampling. Run the generation command in a GPU environment with PyTorch, Transformers and Accelerate installed. For the original versions see the timing log. Different environments can change generated tokens. The two offline checks above require neither model weights nor a GPU.
 
 ```sh
-.venv/bin/python vsr_data.py --fetch
+.venv/bin/python -m bounty.math500.vsr_data --fetch
 uv pip install --python .venv/bin/python pyarrow==26.0.1
 curl -fLsS https://huggingface.co/datasets/SevenAIGmbH/MATH-lighteval/resolve/0530c78699ea5e8eb5530600900e1f328b48acad/data/test-00000-of-00001.parquet -o .scratch/data/unseen.parquet
 .venv/bin/python experiment/sample.py .scratch/data .scratch/holdout
