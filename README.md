@@ -10,7 +10,7 @@ Bittensor · Track 1 · Build a Subnet · 数据与模型评估 · **EthanXIA**
 
 **[Watch the 60-second video](promo/Benchmark-Bounty.mp4)** · [Direct MP4](promo/Benchmark-Bounty.mp4?raw=true) · [Video timeline (English)](REVIEWER_GUIDE.md#video-timeline) · [Seven-slide deck](pitch/Benchmark-Bounty-Track1.pdf)
 
-**[Run the MVP](#try-it-locally)** · [Reviewer guide and evidence](REVIEWER_GUIDE.md) · [Saved demo replay](evidence/demo/replay.json) · [中文提案](PROPOSAL.md) · [中文讲稿](pitch/README.md)
+**[Run the MVP](#try-it-locally)** · [Demo setup](evidence/demo/README.md) · [Reviewer guide and evidence](REVIEWER_GUIDE.md) · [Saved demo replay](evidence/demo/replay.json) · [中文提案](PROPOSAL.md) · [中文讲稿](pitch/README.md)
 
 ## The problem: who benchmarks the benchmarks?
 
