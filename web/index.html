@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Benchmark Bounty · Trusted Evaluation for Everyone.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%2314212d'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23f2f1ee' font-family='monospace' font-size='15' font-weight='800'%3EB2%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-lockup" id="brand-home" role="button" tabindex="0" title="返回评测广场">
+        <span class="brand-mark">B²</span>
+        <span class="brand-name">BENCHMARK BOUNTY</span>
+      </div>
+
+      <nav class="nav-tabs" aria-label="主导航">
+        <button class="nav-tab active" data-tab="market" type="button">评测广场</button>
+        <button class="nav-tab" data-tab="bounties" type="button">
+          悬赏任务 <span class="nav-badge" id="nav-bounty-badge">5</span>
+        </button>
+        <button class="nav-tab" data-tab="verify" type="button">验证与证据</button>
+      </nav>
+
+      <div class="telemetry-strip">
+        <span class="pill pill-muted">Local Devnet · 模拟积分</span>
+        <span class="pill pill-author">EthanXIA</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div id="toast-bar" class="toast hidden" role="alert"></div>
+
+    <!-- TAB 1: BENCHMARK MARKETPLACE -->
+    <section id="view-market" class="view active"></section>
+
+    <!-- TAB 2: CLAIMABLE BOUNTY BOARD -->
+    <section id="view-bounties" class="view"></section>
+
+    <!-- TAB 3: DEEP VERIFICATION & ON-CHAIN EVIDENCE -->
+    <section id="view-verify" class="view"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span><strong>Benchmark Bounty</strong> · Trusted Evaluation for Everyone. · 让每个人都能获得值得信任的评测标准</span>
+      <span class="mono">Bittensor Track 1 · EthanXIA · Simulated Escrow &amp; Local Devnet Only · No Real TAO</span>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

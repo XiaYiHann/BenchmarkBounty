@@ -6,4 +6,7 @@ if ! test -x .venv/bin/streamlit; then
   uv venv --python 3.12 .venv
   uv pip install --python .venv/bin/python -r requirements.txt
 fi
-exec .venv/bin/python -m streamlit run app.py
+if [ "${1:-}" = "--legacy" ]; then
+  exec .venv/bin/python -m streamlit run app.py
+fi
+exec .venv/bin/python desk.py "$@"
