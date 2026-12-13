@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="222" viewBox="0 0 880 222" role="img" aria-labelledby="title desc">
+  <title id="title">Watch the Benchmark Bounty 60-second demo</title>
+  <desc id="desc">Black and electric blue title card for the project video.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#070D18"/><stop offset="1" stop-color="#101F38"/></linearGradient>
+  </defs>
+  <rect x="1" y="1" width="878" height="220" rx="13" fill="url(#bg)" stroke="#27476D"/>
+  <path d="M24 29H65M24 29V70M856 151v42h-41" fill="none" stroke="#358BFF" stroke-width="2"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="44" y="55" font-size="13" font-weight="700" letter-spacing="2.5" fill="#65ABFF">BENCHMARK BOUNTY / DEMO</text>
+    <text x="44" y="103" font-size="34" font-weight="700" fill="#F0F6FF">Who benchmarks the benchmarks?</text>
+    <text x="44" y="137" font-size="17" fill="#B9CBE3">Real evidence. Audit protocol. Working marketplace.</text>
+    <text x="44" y="179" font-size="16" font-weight="700" fill="#65ABFF">WATCH THE 60-SECOND VIDEO</text>
+    <circle cx="798" cy="111" r="37" fill="#132C50" stroke="#559FFF" stroke-width="2"/>
+    <path d="M789 94L816 111L789 128Z" fill="#65ABFF"/>
+    <text x="798" y="171" text-anchor="middle" font-size="13" fill="#B9CBE3">01:00</text>
+  </g>
+</svg>
