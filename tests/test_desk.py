@@ -49,7 +49,7 @@ def test_static_health_and_bootstrap(desk_server):
     assert status == 200 and "text/html" in ctype and b"BENCHMARK BOUNTY" in data
 
     status, _, data = _req(desk_server, "GET", "/assets/app.css")
-    assert status == 200 and b"--bg: #f3f0e8" in data
+    assert status == 200 and b"--bg: #0B0F17" in data
 
     status, _, data = _req(desk_server, "GET", "/api/infra/rows")
     assert status == 200

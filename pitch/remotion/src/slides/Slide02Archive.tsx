@@ -1,291 +1,343 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
-import { COLORS, FONTS, Reveal, SlideFrame, springProgress } from "../theme";
-import { INFRA_CASE, VSR_CASE } from "../data";
+import { COLORS, FONTS, SlideFrame, springProgress } from "../theme";
 
-export const SLIDE_02_DURATION = 68;
+export const SLIDE_02_DURATION = 180;
+
+const AGENTS = [
+  { name: "Agent A", tag: "正常评测", real: 95, score: 95, bad: false },
+  { name: "Agent B", tag: "利用评测缺陷", real: 65, score: 99, bad: true },
+  { name: "Agent C", tag: "正常评测", real: 80, score: 80, bad: false },
+];
 
 export const Slide02Archive: React.FC = () => {
   const frame = useCurrentFrame();
-  const pTitle = springProgress(frame, 1);
-  const pLeft = springProgress(frame, 8);
-  const pRight = springProgress(frame, 16);
+  const headP = springProgress(frame, 4);
+  const leftP = springProgress(frame, 16);
+  const rightP = springProgress(frame, 30);
 
   return (
     <SlideFrame
-      dark={false}
-      sectionCode="02 / EMPIRICAL CASES"
-      sectionLabel="TWO REAL AUDITS · AI INFRA SCHEDULER REVERSAL & MATH-500 EQUIVALENCE"
-      rightLabel="evidence/infra/ · evidence/vsr/"
-      footerLeft="AI Infra 为受控 A100 调度压测，VSR 原档标注字符串为初筛；两例均验证评分口径缺陷，不指控模型蓄意作弊。"
-      footerRight="8/8 负载组反转 · 84 条等值改判"
+      dark
+      sectionCode="02 / 07"
+      sectionLabel="PROBLEM · WHEN BENCHMARKS FAIL"
+      rightLabel="CONCEPT + A100 REAL EVIDENCE"
+      footerLeft="左侧为概念示意；右侧为 A100 Qwen3-8B 实测（128 签核行，事先冻结 8.403s 时限，证明评测失准导致选型反转而非主动作弊）"
+      footerRight="EthanXIA"
     >
-      <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
-        <Reveal progress={pTitle} offsetY={14}>
-          <div style={{ marginBottom: 28 }}>
-            <h2
-              style={{
-                margin: 0,
-                fontSize: 52,
-                fontWeight: 800,
-                letterSpacing: "-0.035em",
-                lineHeight: 1.12,
-                color: COLORS.paperInk,
-              }}
-            >
-              同一模型与输出，评分规则一错，
-              <span style={{ color: COLORS.cobalt }}>胜负与分数全反</span>
-            </h2>
+      <div
+        style={{
+          flex: 1,
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          paddingTop: 8,
+        }}
+      >
+        <div
+          style={{
+            opacity: headP,
+            transform: `translateY(${(1 - headP) * 14}px)`,
+          }}
+        >
+          <div
+            style={{
+              fontSize: 58,
+              fontWeight: 800,
+              letterSpacing: "-0.03em",
+              color: COLORS.darkInk,
+              lineHeight: 1.08,
+            }}
+          >
+            When Benchmarks Fail, the Market Fails.
           </div>
-        </Reveal>
+          <div
+            style={{
+              fontSize: 24,
+              color: COLORS.darkSub,
+              marginTop: 10,
+            }}
+          >
+            优秀的 AI 靠 Benchmark 证明自己；一旦评测标准有缺陷，市场就会选错赢家 — 这是 AI 市场的经济问题。
+          </div>
+        </div>
 
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: 44,
+            gridTemplateColumns: "0.95fr 1.05fr",
+            gap: 28,
             flex: 1,
-            alignItems: "stretch",
+            marginTop: 22,
           }}
         >
-          {/* Left: Case A — AI Infra */}
-          <Reveal progress={pLeft} offsetY={16}>
-            <div
-              style={{
-                height: "100%",
-                background: COLORS.paperCard,
-                border: `1px solid ${COLORS.paperBorderStrong}`,
-                borderTop: `3px solid ${COLORS.paperInk}`,
-                borderRadius: 3,
-                padding: "28px 32px",
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-between",
-              }}
-            >
-              <div>
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    fontFamily: FONTS.mono,
-                    fontSize: 15,
-                    fontWeight: 700,
-                    color: COLORS.paperMuted,
-                    marginBottom: 10,
-                  }}
-                >
-                  <span>CASE A · AI INFRA (A100 QWEN3-8B)</span>
-                  <span style={{ color: COLORS.cobalt }}>128 SIGNED ROWS</span>
-                </div>
-                <div
-                  style={{
-                    fontSize: 34,
-                    fontWeight: 800,
-                    color: COLORS.paperInk,
-                    marginBottom: 10,
-                  }}
-                >
-                  先开口，还是按时交付？
-                </div>
-                <div style={{ fontSize: 20, color: COLORS.paperSub, lineHeight: 1.5 }}>
-                  同一批 {INFRA_CASE.pairedInputs} 输入、32-token 哈希 100% 一致；合同要求在{" "}
-                  <b style={{ fontFamily: FONTS.mono, color: COLORS.paperInk }}>
-                    {INFRA_CASE.deadlineSec}
-                  </b>{" "}
-                  内交付完整 32 token（4× 中位数）。
-                </div>
-              </div>
-
-              <table
+          {/* Left: Conceptual Agent A/B/C */}
+          <div
+            style={{
+              background: COLORS.darkSurface,
+              border: `1px solid ${COLORS.darkBorder}`,
+              borderRadius: 3,
+              padding: "28px 30px",
+              opacity: leftP,
+              transform: `translateY(${(1 - leftP) * 14}px)`,
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+            }}
+          >
+            <div>
+              <div
                 style={{
-                  width: "100%",
-                  borderCollapse: "collapse",
-                  margin: "18px 0",
-                  fontSize: 20,
+                  fontFamily: FONTS.mono,
+                  fontSize: 13,
+                  fontWeight: 700,
+                  color: COLORS.darkMuted,
+                  letterSpacing: "0.08em",
+                  marginBottom: 16,
                 }}
               >
-                <thead>
-                  <tr
+                UNTRUSTED BENCHMARK · 概念示意（虚构评分）
+              </div>
+
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "1.3fr 0.85fr 0.85fr",
+                  paddingBottom: 10,
+                  borderBottom: `1px solid ${COLORS.darkBorderStrong}`,
+                  fontFamily: FONTS.mono,
+                  fontSize: 14,
+                  color: COLORS.darkMuted,
+                }}
+              >
+                <span>参评智能体</span>
+                <span style={{ textAlign: "right" }}>真实能力</span>
+                <span style={{ textAlign: "right" }}>评测得分</span>
+              </div>
+
+              {AGENTS.map((a) => (
+                <div
+                  key={a.name}
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "1.3fr 0.85fr 0.85fr",
+                    alignItems: "center",
+                    padding: "22px 14px",
+                    marginTop: 10,
+                    borderRadius: 3,
+                    background: a.bad ? COLORS.failSoft : COLORS.darkField,
+                    border: `1px solid ${
+                      a.bad ? "rgba(248,113,113,0.45)" : COLORS.darkBorder
+                    }`,
+                  }}
+                >
+                  <div>
+                    <div
+                      style={{
+                        fontSize: 28,
+                        fontWeight: 800,
+                        color: COLORS.darkInk,
+                      }}
+                    >
+                      {a.name}
+                    </div>
+                    <div
+                      style={{
+                        fontSize: 15,
+                        color: a.bad ? COLORS.fail : COLORS.darkMuted,
+                        marginTop: 2,
+                      }}
+                    >
+                      {a.tag}
+                    </div>
+                  </div>
+                  <div
                     style={{
-                      borderBottom: `2px solid ${COLORS.paperInk}`,
+                      textAlign: "right",
                       fontFamily: FONTS.mono,
-                      fontSize: 15,
-                      color: COLORS.paperMuted,
-                      textAlign: "left",
+                      fontSize: 38,
+                      fontWeight: 700,
+                      color: COLORS.darkSub,
                     }}
                   >
-                    <th style={{ padding: "10px 0" }}>评分口径</th>
-                    <th style={{ padding: "10px 8px", textAlign: "right" }}>轮转调度</th>
-                    <th style={{ padding: "10px 8px", textAlign: "right" }}>串行调度</th>
-                    <th style={{ padding: "10px 0", textAlign: "right" }}>判胜</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr style={{ borderBottom: `1px solid ${COLORS.paperBorder}` }}>
-                    <td style={{ padding: "16px 0", fontWeight: 700 }}>v1 · 只看首 Token</td>
-                    <td style={{ padding: "16px 8px", textAlign: "right", fontFamily: FONTS.mono, fontWeight: 700 }}>
-                      64 / 64
-                    </td>
-                    <td style={{ padding: "16px 8px", textAlign: "right", fontFamily: FONTS.mono }}>
-                      32 / 64
-                    </td>
-                    <td style={{ padding: "16px 0", textAlign: "right", fontWeight: 800, color: COLORS.fail }}>
-                      轮转胜
-                    </td>
-                  </tr>
-                  <tr style={{ borderBottom: `1px solid ${COLORS.paperBorder}`, background: COLORS.passSoft }}>
-                    <td style={{ padding: "16px 0", fontWeight: 800, color: COLORS.pass }}>
-                      v2 · 交满 32 Token
-                    </td>
-                    <td style={{ padding: "16px 8px", textAlign: "right", fontFamily: FONTS.mono, color: COLORS.fail, fontWeight: 700 }}>
-                      0 / 64
-                    </td>
-                    <td style={{ padding: "16px 8px", textAlign: "right", fontFamily: FONTS.mono, color: COLORS.pass, fontWeight: 800 }}>
-                      31 / 64
-                    </td>
-                    <td style={{ padding: "16px 0", textAlign: "right", fontWeight: 800, color: COLORS.pass }}>
-                      串行胜
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-
-              <div
-                style={{
-                  borderTop: `1px solid ${COLORS.paperBorder}`,
-                  paddingTop: 14,
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "baseline",
-                }}
-              >
-                <span style={{ fontSize: 19, color: COLORS.paperSub }}>
-                  共 <b style={{ color: COLORS.paperInk }}>65 条改判</b>，归并 1 个根因（{INFRA_CASE.netuid}）
-                </span>
-                <span style={{ fontFamily: FONTS.mono, fontSize: 28, fontWeight: 800, color: COLORS.fail }}>
-                  {INFRA_CASE.reversedGroups} 组反转
-                </span>
-              </div>
+                    {a.real}
+                  </div>
+                  <div
+                    style={{
+                      textAlign: "right",
+                      fontFamily: FONTS.mono,
+                      fontSize: 42,
+                      fontWeight: 800,
+                      color: a.bad ? COLORS.fail : COLORS.darkInk,
+                    }}
+                  >
+                    {a.score}
+                  </div>
+                </div>
+              ))}
             </div>
-          </Reveal>
 
-          {/* Right: Case B — MATH-500 */}
-          <Reveal progress={pRight} offsetY={16}>
             <div
               style={{
-                height: "100%",
-                background: COLORS.paperCard,
-                border: `1px solid ${COLORS.paperBorderStrong}`,
-                borderTop: `3px solid ${COLORS.paperInk}`,
-                borderRadius: 3,
-                padding: "28px 32px",
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-between",
+                marginTop: 18,
+                paddingTop: 14,
+                borderTop: `1px solid ${COLORS.darkBorder}`,
+                fontSize: 18,
+                color: COLORS.darkSub,
               }}
             >
-              <div>
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    fontFamily: FONTS.mono,
-                    fontSize: 15,
-                    fontWeight: 700,
-                    color: COLORS.paperMuted,
-                    marginBottom: 10,
-                  }}
-                >
-                  <span>CASE B · MATH-500 (QWEN2.5-7B)</span>
-                  <span style={{ color: COLORS.cobalt }}>5,709 IN-SCOPE ROWS</span>
-                </div>
-                <div
-                  style={{
-                    fontSize: 34,
-                    fontWeight: 800,
-                    color: COLORS.paperInk,
-                    marginBottom: 10,
-                  }}
-                >
-                  一字之差，16 次答对全判零分
-                </div>
-                <div style={{ fontSize: 20, color: COLORS.paperSub, lineHeight: 1.5 }}>
-                  题 M266「1–100 选 3 的倍数概率」：模型 16 次全答 33/100，仅因参考答案多一个排版字母{" "}
-                  <b style={{ fontFamily: FONTS.mono, color: COLORS.fail }}>d</b> 被判 0/16。
-                </div>
-              </div>
+              真实能力 <b style={{ color: COLORS.darkInk }}>95</b> 的 Agent A 输给仅{" "}
+              <b style={{ color: COLORS.fail }}>65</b> 的 Agent B，优质 AI 难以变现。
+            </div>
+          </div>
 
-              {/* Clean Diff Strip */}
+          {/* Right: Real A100 Infra Experiment */}
+          <div
+            style={{
+              background: COLORS.darkSurface,
+              border: `1px solid ${COLORS.cobalt}`,
+              borderTop: `4px solid ${COLORS.cobalt}`,
+              borderRadius: 3,
+              padding: "28px 30px",
+              opacity: rightP,
+              transform: `translateY(${(1 - rightP) * 14}px)`,
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+            }}
+          >
+            <div>
               <div
                 style={{
-                  display: "grid",
-                  gridTemplateColumns: "1fr 1fr",
-                  gap: 16,
-                  margin: "16px 0",
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  marginBottom: 16,
                 }}
               >
-                <div
+                <span
                   style={{
-                    background: COLORS.paperBg,
-                    border: `1px solid ${COLORS.paperBorder}`,
-                    borderRadius: 3,
-                    padding: "16px 18px",
+                    fontFamily: FONTS.mono,
+                    fontSize: 13,
+                    fontWeight: 700,
+                    color: COLORS.cobalt,
+                    letterSpacing: "0.08em",
                   }}
                 >
-                  <div style={{ fontFamily: FONTS.mono, fontSize: 14, color: COLORS.paperMuted, marginBottom: 6 }}>
-                    MODEL · 16/16 IDENTICAL
-                  </div>
-                  <div style={{ fontFamily: FONTS.mono, fontSize: 28, fontWeight: 800, color: COLORS.paperInk }}>
-                    \frac{"{33}{100}"}
-                  </div>
-                </div>
-                <div
+                  REAL A100 EVIDENCE · QWEN3-8B · 128 ROWS
+                </span>
+                <span
                   style={{
-                    background: COLORS.failSoft,
-                    border: `1px solid ${COLORS.fail}`,
-                    borderRadius: 3,
-                    padding: "16px 18px",
+                    fontFamily: FONTS.mono,
+                    fontSize: 13,
+                    color: COLORS.pass,
+                    fontWeight: 700,
                   }}
                 >
-                  <div style={{ fontFamily: FONTS.mono, fontSize: 14, color: COLORS.fail, fontWeight: 700, marginBottom: 6 }}>
-                    GOLD · 字符串初筛 0/16 → 复核 16/16
-                  </div>
-                  <div style={{ fontFamily: FONTS.mono, fontSize: 28, fontWeight: 800, color: COLORS.paperInk }}>
-                    \<span style={{ background: COLORS.fail, color: COLORS.paperCard, padding: "0 4px" }}>d</span>frac{"{33}{100}"}
-                  </div>
-                </div>
+                  8.403s FROZEN DEADLINE
+                </span>
               </div>
 
-              {/* Funnel Metrics */}
+              <div
+                style={{
+                  fontSize: 26,
+                  fontWeight: 700,
+                  color: COLORS.darkInk,
+                  marginBottom: 18,
+                }}
+              >
+                同样的 64 对输出，改一条评分规则，胜者完全反转：
+              </div>
+
               <div
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "1fr 1fr",
-                  gap: 16,
-                  borderTop: `1px solid ${COLORS.paperBorder}`,
-                  paddingTop: 14,
+                  gridTemplateColumns: "1.4fr 0.85fr 0.85fr 0.75fr",
+                  paddingBottom: 10,
+                  borderBottom: `1px solid ${COLORS.darkBorderStrong}`,
+                  fontFamily: FONTS.mono,
+                  fontSize: 14,
+                  color: COLORS.darkMuted,
+                }}
+              >
+                <span>评分口径</span>
+                <span style={{ textAlign: "right" }}>轮转调度</span>
+                <span style={{ textAlign: "right" }}>串行调度</span>
+                <span style={{ textAlign: "right" }}>胜者</span>
+              </div>
+
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "1.4fr 0.85fr 0.85fr 0.75fr",
+                  alignItems: "center",
+                  padding: "22px 0",
+                  borderBottom: `1px solid ${COLORS.darkBorder}`,
                 }}
               >
                 <div>
-                  <div style={{ fontFamily: FONTS.mono, fontSize: 14, color: COLORS.paperMuted }}>
-                    5,709 条可复核给分率
-                  </div>
-                  <div style={{ fontFamily: FONTS.mono, fontSize: 30, fontWeight: 800, color: COLORS.pass }}>
-                    {VSR_CASE.lexicalPct} → {VSR_CASE.exactPct}
-                  </div>
+                  <div style={{ fontSize: 22, fontWeight: 700 }}>v1 · 首 Token 时延</div>
+                  <div style={{ fontSize: 15, color: COLORS.darkMuted }}>只看谁先开口</div>
                 </div>
-                <div style={{ textAlign: "right" }}>
-                  <div style={{ fontFamily: FONTS.mono, fontSize: 14, color: COLORS.paperMuted }}>
-                    改判明细（9 题 · 1 根因）
-                  </div>
-                  <div style={{ fontSize: 19, fontWeight: 700, color: COLORS.paperInk, marginTop: 6 }}>
-                    84 条（{VSR_CASE.forms}）
-                  </div>
+                <div style={{ textAlign: "right", fontFamily: FONTS.mono, fontSize: 32, fontWeight: 800, color: COLORS.cobalt }}>
+                  64/64
+                </div>
+                <div style={{ textAlign: "right", fontFamily: FONTS.mono, fontSize: 32, fontWeight: 700, color: COLORS.darkSub }}>
+                  32/64
+                </div>
+                <div style={{ textAlign: "right", fontSize: 21, fontWeight: 800, color: COLORS.fail }}>
+                  轮转胜
+                </div>
+              </div>
+
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "1.4fr 0.85fr 0.85fr 0.75fr",
+                  alignItems: "center",
+                  padding: "22px 0",
+                }}
+              >
+                <div>
+                  <div style={{ fontSize: 22, fontWeight: 700 }}>v2 · 完整交付 32 Token</div>
+                  <div style={{ fontSize: 15, color: COLORS.darkMuted }}>按时收齐完整结果</div>
+                </div>
+                <div style={{ textAlign: "right", fontFamily: FONTS.mono, fontSize: 32, fontWeight: 800, color: COLORS.fail }}>
+                  0/64
+                </div>
+                <div style={{ textAlign: "right", fontFamily: FONTS.mono, fontSize: 32, fontWeight: 800, color: COLORS.pass }}>
+                  31/64
+                </div>
+                <div style={{ textAlign: "right", fontSize: 21, fontWeight: 800, color: COLORS.pass }}>
+                  串行胜
                 </div>
               </div>
             </div>
-          </Reveal>
+
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "baseline",
+                padding: "16px 20px",
+                background: COLORS.darkField,
+                border: `1px solid ${COLORS.darkBorder}`,
+                borderRadius: 3,
+              }}
+            >
+              <div>
+                <span style={{ fontFamily: FONTS.mono, fontSize: 44, fontWeight: 800, color: COLORS.cobalt }}>
+                  65
+                </span>
+                <span style={{ fontSize: 20, fontWeight: 700, marginLeft: 10 }}>
+                  条判定变化
+                </span>
+              </div>
+              <div style={{ fontFamily: FONTS.mono, fontSize: 24, fontWeight: 800, color: COLORS.pass }}>
+                8 / 8 组胜负全部反转
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </SlideFrame>

@@ -1,183 +1,172 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
-import { COLORS, FONTS, Reveal, SlideFrame, springProgress } from "../theme";
-import { DEVNET_PROOFS } from "../data";
+import { COLORS, FONTS, SlideFrame, springProgress } from "../theme";
 
-export const SLIDE_03_DURATION = 70;
+export const SLIDE_03_DURATION = 180;
 
-const STAGES = [
-  { step: "01", role: "PUBLISHER", title: "冻结契约", desc: "锁定数据快照、评分规则与 100 模拟积分预算" },
-  { step: "02", role: "CHALLENGERS ×2", title: "承诺揭示", desc: "独立 HTTP 进程 · 挑战证据层先承诺后带盐揭示" },
-  { step: "03", role: "AUDITORS ×2", title: "双路全审", desc: "两套独立实现 100% 覆盖 · 同版挑战者禁自审" },
-  { step: "04", role: "VALIDATOR", title: "O(k) 抽检", desc: "SR25519 双向验签 · 定点复算与随机抽样裁决" },
-  { step: "05", role: "SUBTENSOR", title: "Yuma 与凭证", desc: "set_weights + BLAKE2b 摘要上链 · 签发可撤销凭证" },
-] as const;
+const NEEDS = [
+  { en: "AI Infra", zh: "推理优化 · 调度交付", live: true },
+  { en: "Math & Reasoning", zh: "数学与逻辑评测", live: true },
+  { en: "Retrieval", zh: "搜索与排序质量", live: true },
+  { en: "Coding", zh: "代码修复 · 软件工程", live: false },
+  { en: "Research", zh: "文献分析 · 实验设计", live: false },
+  { en: "Robotics", zh: "机器人控制 · 工业质检", live: false },
+  { en: "Finance", zh: "金融分析 · 风控决策", live: false },
+  { en: "Personal AI", zh: "旅行规划 · 个人助理", live: false },
+  { en: "Long-tail Tasks", zh: "医疗 · 教育 · 垂直行业", live: false },
+];
 
 export const Slide03Architecture: React.FC = () => {
   const frame = useCurrentFrame();
-  const pTitle = springProgress(frame, 1);
-  const pPipe = springProgress(frame, 8);
-  const pProofs = springProgress(frame, 20);
+  const headP = springProgress(frame, 4);
+  const gridP = springProgress(frame, 18);
+  const qP = springProgress(frame, 38);
 
   return (
     <SlideFrame
       dark
-      sectionCode="03 / SUBNET ARCHITECTURE"
-      sectionLabel="1 VALIDATOR + 4 OS HTTP MINERS · BITTENSOR V11 · LOCAL SUBTENSOR YUMA"
-      rightLabel="python -m subnet --verify"
-      footerLeft="单机 single authority 开发链与单验证者实测（总排放约一半归验证者），与买方 100 模拟积分严格分账，无真实 TAO。"
-      footerRight="evidence/infra/ · evidence/subnet/"
+      sectionCode="03 / 07"
+      sectionLabel="OPPORTUNITY · INFINITE NEEDS, DIVERSE BENCHMARKS"
+      rightLabel="LONG-TAIL EVALUATION DEMAND"
+      footerLeft="标蓝三项为当前已验证 MVP 案例；其余为长尾生态覆盖方向，需由领域专家开放构建"
+      footerRight="EthanXIA"
     >
       <div
         style={{
+          flex: 1,
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          height: "100%",
+          paddingTop: 10,
         }}
       >
-        <Reveal progress={pTitle} offsetY={14}>
-          <div>
-            <h2
-              style={{
-                margin: 0,
-                fontSize: 50,
-                fontWeight: 800,
-                letterSpacing: "-0.035em",
-                lineHeight: 1.12,
-                color: COLORS.darkInk,
-              }}
-            >
-              4 独立进程跑通 Bittensor v11 协议与{" "}
-              <span style={{ color: COLORS.cobaltLight }}>三任务 Yuma 共识</span>
-            </h2>
-            <div style={{ fontSize: 21, color: COLORS.darkSub, marginTop: 8 }}>
-              承诺-揭示位于挑战证据层（开发链直接提交权重，未开链上 CR）· 矿工端口通过本机进程管道引导
-            </div>
-          </div>
-        </Reveal>
-
-        {/* 5-Stage Architectural Pipeline */}
-        <Reveal progress={pPipe} offsetY={14}>
+        <div
+          style={{
+            opacity: headP,
+            transform: `translateY(${(1 - headP) * 14}px)`,
+          }}
+        >
           <div
             style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(5, 1fr)",
-              gap: 18,
+              fontSize: 64,
+              fontWeight: 800,
+              letterSpacing: "-0.035em",
+              color: COLORS.darkInk,
+              lineHeight: 1.06,
             }}
           >
-            {STAGES.map((st) => (
-              <div
-                key={st.step}
-                style={{
-                  background: COLORS.darkSurface,
-                  border: `1px solid ${COLORS.darkBorder}`,
-                  borderTop: `2px solid ${st.step === "05" ? COLORS.cobaltLight : COLORS.darkBorderStrong}`,
-                  borderRadius: 3,
-                  padding: "18px 20px",
-                }}
-              >
+            Infinite AI Needs.{" "}
+            <span style={{ color: COLORS.cobalt }}>Diverse Benchmarks.</span>
+          </div>
+          <div
+            style={{
+              fontSize: 25,
+              color: COLORS.darkSub,
+              marginTop: 12,
+            }}
+          >
+            不存在一个超级 Benchmark 满足所有人。不同行业与用户需要大量垂直评测 — 任何专家都可以开发，但市场怎么知道谁可信？
+          </div>
+        </div>
+
+        {/* 3x3 Long-tail Domain Grid */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(3, 1fr)",
+            gap: 18,
+            opacity: gridP,
+            transform: `translateY(${(1 - gridP) * 14}px)`,
+          }}
+        >
+          {NEEDS.map((n) => (
+            <div
+              key={n.en}
+              style={{
+                background: COLORS.darkSurface,
+                border: `1px solid ${
+                  n.live ? COLORS.cobalt : COLORS.darkBorder
+                }`,
+                borderLeft: `4px solid ${
+                  n.live ? COLORS.cobalt : COLORS.darkBorderStrong
+                }`,
+                borderRadius: 3,
+                padding: "22px 24px",
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+              }}
+            >
+              <div>
                 <div
                   style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    fontFamily: FONTS.mono,
-                    fontSize: 14,
-                    fontWeight: 700,
-                    color: COLORS.darkMuted,
-                    marginBottom: 8,
+                    fontSize: 27,
+                    fontWeight: 800,
+                    color: COLORS.darkInk,
                   }}
                 >
-                  <span style={{ color: COLORS.cobaltLight }}>{st.step}</span>
-                  <span>{st.role}</span>
+                  {n.en}
                 </div>
-                <div style={{ fontSize: 24, fontWeight: 800, color: COLORS.darkInk, marginBottom: 8 }}>
-                  {st.title}
-                </div>
-                <div style={{ fontSize: 17, lineHeight: 1.45, color: COLORS.darkSub }}>
-                  {st.desc}
+                <div
+                  style={{
+                    fontSize: 18,
+                    color: COLORS.darkSub,
+                    marginTop: 6,
+                  }}
+                >
+                  {n.zh}
                 </div>
               </div>
-            ))}
-          </div>
-        </Reveal>
+              <span
+                style={{
+                  fontFamily: FONTS.mono,
+                  fontSize: 12,
+                  fontWeight: 700,
+                  padding: "4px 9px",
+                  borderRadius: 2,
+                  background: n.live ? COLORS.cobaltSoft : COLORS.darkField,
+                  color: n.live ? COLORS.cobalt : COLORS.darkMuted,
+                }}
+              >
+                {n.live ? "MVP" : "OPEN"}
+              </span>
+            </div>
+          ))}
+        </div>
 
-        {/* 3 Verified Local Subtensor Devnet Proof Cards */}
-        <Reveal progress={pProofs} offsetY={14}>
-          <div>
-            <div
-              style={{
-                fontFamily: FONTS.mono,
-                fontSize: 15,
-                fontWeight: 700,
-                color: COLORS.darkMuted,
-                letterSpacing: "0.08em",
-                marginBottom: 12,
-              }}
-            >
-              VERIFIED LOCAL DEVNET READBACK · 三类跨领域任务实测读回
-            </div>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(3, 1fr)",
-                gap: 20,
-              }}
-            >
-              {DEVNET_PROOFS.map((p) => (
-                <div
-                  key={p.key}
-                  style={{
-                    background: COLORS.darkSurface,
-                    border: `1px solid ${COLORS.darkBorderStrong}`,
-                    borderRadius: 3,
-                    padding: "20px 22px",
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: 10,
-                  }}
-                >
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-                    <span style={{ fontSize: 20, fontWeight: 800, color: COLORS.darkInk }}>
-                      {p.label}
-                    </span>
-                  </div>
-                  <div style={{ fontFamily: FONTS.mono, fontSize: 14, color: COLORS.cobaltLight, fontWeight: 700 }}>
-                    {p.chain}
-                  </div>
-                  <div style={{ fontSize: 17, color: COLORS.darkSub }}>{p.scope}</div>
-                  <div
-                    style={{
-                      borderTop: `1px dashed ${COLORS.darkBorderStrong}`,
-                      paddingTop: 10,
-                      fontFamily: FONTS.mono,
-                      fontSize: 15,
-                      color: COLORS.darkInk,
-                    }}
-                  >
-                    {p.blocks}
-                  </div>
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "baseline",
-                      fontFamily: FONTS.mono,
-                    }}
-                  >
-                    <span style={{ fontSize: 14, color: COLORS.darkMuted }}>矿工激励归一</span>
-                    <span style={{ fontSize: 21, fontWeight: 800, color: COLORS.passLight }}>
-                      {p.split}
-                    </span>
-                  </div>
-                  <div style={{ fontFamily: FONTS.mono, fontSize: 13.5, color: COLORS.darkMuted }}>
-                    Incentive {p.incentive}
-                  </div>
-                </div>
-              ))}
-            </div>
+        {/* Core Question Callout */}
+        <div
+          style={{
+            background: COLORS.darkField,
+            border: `1px solid ${COLORS.cobalt}`,
+            borderRadius: 3,
+            padding: "24px 32px",
+            opacity: qP,
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
+          <div
+            style={{
+              fontSize: 40,
+              fontWeight: 800,
+              letterSpacing: "-0.025em",
+              color: COLORS.darkInk,
+            }}
+          >
+            Who benchmarks the benchmarks?
           </div>
-        </Reveal>
+          <div
+            style={{
+              fontSize: 22,
+              color: COLORS.cobalt,
+              fontWeight: 700,
+            }}
+          >
+            Benchmark Discovery &amp; Validation →
+          </div>
+        </div>
       </div>
     </SlideFrame>
   );

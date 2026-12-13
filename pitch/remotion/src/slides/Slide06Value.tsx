@@ -1,141 +1,257 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
-import { COLORS, FONTS, Reveal, SlideFrame, springProgress } from "../theme";
-import { TOP_SUBNETS } from "../data";
+import { COLORS, FONTS, SlideFrame, springProgress } from "../theme";
 
-export const SLIDE_06_DURATION = 68;
+export const SLIDE_06_DURATION = 180;
 
-const STACK_LAYERS = [
-  { num: "01", name: "Compute", sub: "让 AI 能运行", examples: "Lium · Targon", focus: false },
-  { num: "02", name: "Training", sub: "让 AI 能力提升", examples: "Affine", focus: false },
-  { num: "03", name: "Inference", sub: "让 AI 提供服务", examples: "Chutes · Engy", focus: false },
-  { num: "04", name: "Evaluation", sub: "让 AI 能力被衡量", examples: "Benchmark 生态", focus: false },
-  { num: "05", name: "Evaluation Integrity", sub: "让衡量结果值得信任", examples: "Benchmark Bounty", focus: true },
-] as const;
+const MVP_KPI = [
+  {
+    value: "65",
+    label: "AI Infra 判定变化",
+    sub: "8/8 组胜负反转（A100 Qwen3-8B）",
+  },
+  {
+    value: "5,709",
+    label: "真实模型回答",
+    sub: "MATH-500 公开可核对样本",
+  },
+  {
+    value: "84 → 0",
+    label: "已知判定差异",
+    sub: "限定数值评分范围内差异清零",
+  },
+  {
+    value: "4 + 1",
+    label: "Miner + Validator",
+    sub: "多进程 SR25519 HTTP + 本地开发链",
+  },
+];
+
+const DEVNET_ROWS = [
+  {
+    task: "AI Infra · inference-deadline",
+    net: "NetUID 4 · 链 B",
+    block: "#4243",
+    split: "35% / 35% / 15% / 15%",
+    evidence: "128 签核行 · 65→0",
+  },
+  {
+    task: "MATH-500 · vsr-math500",
+    net: "NetUID 6 · 链 A",
+    block: "#4704",
+    split: "70% / 0% / 15% / 15%",
+    evidence: "5,709 可核对 · 84→0",
+  },
+  {
+    task: "Retrieval · retrieval-at-2",
+    net: "NetUID 3 · 链 B",
+    block: "#752",
+    split: "35% / 35% / 15% / 15%",
+    evidence: "双根因适配 · 4→0",
+  },
+];
 
 export const Slide06Value: React.FC = () => {
   const frame = useCurrentFrame();
-  const pTitle = springProgress(frame, 1);
-  const pStack = springProgress(frame, 8);
-  const pTable = springProgress(frame, 16);
+  const headP = springProgress(frame, 4);
+  const kpiP = springProgress(frame, 18);
+  const tableP = springProgress(frame, 36);
 
   return (
     <SlideFrame
-      dark={false}
-      sectionCode="06 / BITTENSOR POSITIONING"
-      sectionLabel="TOP-6 SUBNET BENCHMARKING · 5-LAYER AI INDUSTRY STACK"
-      rightLabel="TAOSTATS 2026-12-13"
-      footerLeft="来源：2026-12-13 Taostats 市值快照（市值不等于商业收入或盈利能力），未穷举生态，不主张为唯一评测项目。"
-      footerRight="服务其他子网，而非仅仅竞争"
+      dark
+      sectionCode="06 / 07"
+      sectionLabel="WORKING MVP · REAL EVIDENCE & DEVNET DEMO"
+      rightLabel="132/132 TESTS · LIVE AT 127.0.0.1:8519"
+      footerLeft="严谨边界：本地单验证者开发链与两名本地复核进程为机制原型（非独立社区共识，不含真实 TAO 转账）"
+      footerRight="EthanXIA"
     >
       <div
         style={{
+          flex: 1,
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          height: "100%",
+          paddingTop: 10,
         }}
       >
-        <Reveal progress={pTitle} offsetY={14}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-            <h2
-              style={{
-                margin: 0,
-                fontSize: 48,
-                fontWeight: 800,
-                letterSpacing: "-0.035em",
-                lineHeight: 1.12,
-                color: COLORS.paperInk,
-              }}
-            >
-              在 Bittensor 头部生态中的位置：
-              <span style={{ color: COLORS.cobalt }}>把可信评测商品化</span>
-            </h2>
-            <span style={{ fontFamily: FONTS.mono, fontSize: 16, fontWeight: 700, color: COLORS.paperMuted }}>
-              Lium (算力) · Chutes (推理) · Affine (训练) · Benchmark Bounty (评测信任)
-            </span>
-          </div>
-        </Reveal>
-
-        {/* 5-Layer AI Industry Stack */}
-        <Reveal progress={pStack} offsetY={12}>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 14 }}>
-            {STACK_LAYERS.map((l) => (
-              <div
-                key={l.num}
-                style={{
-                  background: l.focus ? COLORS.inkAction : COLORS.paperCard,
-                  color: l.focus ? COLORS.inkActionFg : COLORS.paperInk,
-                  border: l.focus ? `2px solid ${COLORS.inkAction}` : `1px solid ${COLORS.paperBorderStrong}`,
-                  borderRadius: 3,
-                  padding: "16px 18px",
-                }}
-              >
-                <div style={{ fontFamily: FONTS.mono, fontSize: 13, fontWeight: 700, color: l.focus ? COLORS.cobaltLight : COLORS.paperMuted, marginBottom: 4 }}>
-                  LAYER {l.num}
-                </div>
-                <div style={{ fontSize: 21, fontWeight: 800, marginBottom: 4 }}>{l.name}</div>
-                <div style={{ fontSize: 15.5, color: l.focus ? "#cbd4dc" : COLORS.paperSub, marginBottom: 8 }}>
-                  {l.sub}
-                </div>
-                <div style={{ fontFamily: FONTS.mono, fontSize: 14.5, fontWeight: 700, color: l.focus ? "#ffffff" : COLORS.cobalt }}>
-                  {l.examples}
-                </div>
-              </div>
-            ))}
-          </div>
-        </Reveal>
-
-        {/* Clean Top-6 Subnet Benchmarking Table */}
-        <Reveal progress={pTable} offsetY={14}>
+        <div
+          style={{
+            opacity: headP,
+            transform: `translateY(${(1 - headP) * 14}px)`,
+          }}
+        >
           <div
             style={{
-              background: COLORS.paperCard,
-              border: `1px solid ${COLORS.paperBorderStrong}`,
-              borderTop: `2px solid ${COLORS.paperInk}`,
-              borderRadius: 3,
-              padding: "16px 24px",
+              fontSize: 60,
+              fontWeight: 800,
+              letterSpacing: "-0.03em",
+              color: COLORS.darkInk,
+              lineHeight: 1.08,
             }}
           >
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 17.5 }}>
-              <thead>
-                <tr style={{ borderBottom: `2px solid ${COLORS.paperInk}`, fontFamily: FONTS.mono, fontSize: 14, color: COLORS.paperMuted, textAlign: "left" }}>
-                  <th style={{ padding: "8px 0", width: 220 }}>子网 / 项目</th>
-                  <th style={{ padding: "8px 10px", textAlign: "right", width: 150 }}>市值 (Taostats)</th>
-                  <th style={{ padding: "8px 14px", width: 220 }}>核心商品</th>
-                  <th style={{ padding: "8px 14px" }}>商业收入参考</th>
-                  <th style={{ padding: "8px 0", textAlign: "right", width: 230 }}>对我们的借鉴</th>
-                </tr>
-              </thead>
-              <tbody>
-                {TOP_SUBNETS.map((s) => (
-                  <tr
-                    key={s.name}
-                    style={{
-                      borderBottom: `1px solid ${COLORS.paperBorder}`,
-                      background: s.focus ? COLORS.cobaltSoft : "transparent",
-                      fontWeight: s.focus ? 800 : 500,
-                    }}
-                  >
-                    <td style={{ padding: "11px 0", fontFamily: FONTS.mono, fontWeight: 700, color: s.focus ? COLORS.cobalt : COLORS.paperInk }}>
-                      {s.name}
-                    </td>
-                    <td style={{ padding: "11px 10px", textAlign: "right", fontFamily: FONTS.mono, color: s.focus ? COLORS.paperMuted : COLORS.paperInk }}>
-                      {s.mcap}
-                    </td>
-                    <td style={{ padding: "11px 14px", fontFamily: FONTS.mono, color: s.focus ? COLORS.cobalt : COLORS.paperSub }}>
-                      {s.commodity}
-                    </td>
-                    <td style={{ padding: "11px 14px", color: COLORS.paperSub }}>{s.revenue}</td>
-                    <td style={{ padding: "11px 0", textAlign: "right", color: s.focus ? COLORS.cobalt : COLORS.paperInk, fontWeight: 700 }}>
-                      {s.lesson}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            Working MVP: From Evidence to Certification
           </div>
-        </Reveal>
+          <div
+            style={{
+              fontSize: 24,
+              color: COLORS.darkSub,
+              marginTop: 10,
+            }}
+          >
+            已完成从缺陷发现、证据验证、修复复审、奖励分配到版本认证的最小技术闭环，支持现场离线复验。
+          </div>
+        </div>
+
+        {/* 4 Big KPI Cards */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(4, 1fr)",
+            gap: 18,
+            opacity: kpiP,
+            transform: `translateY(${(1 - kpiP) * 14}px)`,
+          }}
+        >
+          {MVP_KPI.map((k) => (
+            <div
+              key={k.label}
+              style={{
+                background: COLORS.darkSurface,
+                border: `1px solid ${COLORS.darkBorder}`,
+                borderTop: `3px solid ${COLORS.cobalt}`,
+                borderRadius: 3,
+                padding: "24px 22px",
+              }}
+            >
+              <div
+                style={{
+                  fontFamily: FONTS.mono,
+                  fontSize: 52,
+                  fontWeight: 800,
+                  color: COLORS.darkInk,
+                  letterSpacing: "-0.03em",
+                  lineHeight: 1,
+                }}
+              >
+                {k.value}
+              </div>
+              <div
+                style={{
+                  fontSize: 21,
+                  fontWeight: 700,
+                  color: COLORS.cobalt,
+                  marginTop: 12,
+                }}
+              >
+                {k.label}
+              </div>
+              <div
+                style={{
+                  fontSize: 16,
+                  color: COLORS.darkSub,
+                  marginTop: 6,
+                  lineHeight: 1.4,
+                }}
+              >
+                {k.sub}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Devnet Yuma Readback Table */}
+        <div
+          style={{
+            background: COLORS.darkSurface,
+            border: `1px solid ${COLORS.darkBorder}`,
+            borderRadius: 3,
+            padding: "22px 28px",
+            opacity: tableP,
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              marginBottom: 14,
+            }}
+          >
+            <span
+              style={{
+                fontFamily: FONTS.mono,
+                fontSize: 14,
+                fontWeight: 700,
+                color: COLORS.cobalt,
+                letterSpacing: "0.08em",
+              }}
+            >
+              LOCAL SUBTENSOR DEVNET · YUMA CONSENSUS READBACK
+            </span>
+            <span
+              style={{
+                fontFamily: FONTS.mono,
+                fontSize: 14,
+                color: COLORS.pass,
+                fontWeight: 700,
+              }}
+            >
+              python -m subnet --verify · OFFLINE REPRODUCIBLE
+            </span>
+          </div>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1.35fr 0.85fr 0.55fr 1.15fr 1.1fr",
+              padding: "10px 0",
+              borderBottom: `1px solid ${COLORS.darkBorderStrong}`,
+              fontFamily: FONTS.mono,
+              fontSize: 14,
+              color: COLORS.darkMuted,
+              fontWeight: 700,
+            }}
+          >
+            <span>任务适配器</span>
+            <span>开发链 NetUID</span>
+            <span>Yuma 块</span>
+            <span>矿工侧归一激励</span>
+            <span style={{ textAlign: "right" }}>证据结果</span>
+          </div>
+
+          {DEVNET_ROWS.map((r, i) => (
+            <div
+              key={r.task}
+              style={{
+                display: "grid",
+                gridTemplateColumns: "1.35fr 0.85fr 0.55fr 1.15fr 1.1fr",
+                padding: "16px 0",
+                borderBottom:
+                  i < DEVNET_ROWS.length - 1
+                    ? `1px solid ${COLORS.darkBorder}`
+                    : "none",
+                alignItems: "center",
+                fontFamily: FONTS.mono,
+                fontSize: 18,
+              }}
+            >
+              <span style={{ color: COLORS.darkInk, fontWeight: 700 }}>
+                {r.task}
+              </span>
+              <span style={{ color: COLORS.cobalt, fontWeight: 700 }}>
+                {r.net}
+              </span>
+              <span style={{ color: COLORS.darkSub }}>{r.block}</span>
+              <span style={{ color: COLORS.pass, fontWeight: 700 }}>
+                {r.split}
+              </span>
+              <span style={{ textAlign: "right", color: COLORS.darkSub }}>
+                {r.evidence}
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
     </SlideFrame>
   );

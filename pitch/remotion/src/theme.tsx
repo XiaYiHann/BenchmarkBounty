@@ -5,43 +5,42 @@ export const FPS = 30;
 export const WIDTH = 1920;
 export const HEIGHT = 1080;
 
-// Scheme A: Chutes SN64 Editorial Paper × Bittensor Official Monochrome
+// Unified Swiss Technical Minimalism: Black × Electric Blue (100% Dark Mode)
 export const COLORS = {
-  // Editorial Paper Polarity (Default for Evidence / Mechanism / Market Slides)
-  paperBg: "#f3f0e8",
-  paperCard: "#faf9f5",
-  paperField: "#eae8df",
-  paperBorder: "#c9c7bf",
-  paperBorderStrong: "#9e9c93",
-  paperInk: "#0e1621",
-  paperSub: "#34414e",
-  paperMuted: "#57616b",
+  // Unified Dark Surfaces (paper* aliases preserved for compatibility, all dark)
+  paperBg: "#0B0F17",
+  paperCard: "#111827",
+  paperField: "#161F30",
+  paperBorder: "#283344",
+  paperBorderStrong: "#37455B",
+  paperInk: "#F8FAFC",
+  paperSub: "#CBD5E1",
+  paperMuted: "#94A3B8",
 
-  // Bittensor Official Monochrome Dark (Cover / Architecture / Arena / Finale)
-  darkBg: "#111111",
-  darkSurface: "#171717",
-  darkField: "#1e1e1e",
-  darkBorder: "#292929",
-  darkBorderStrong: "#404040",
-  darkInk: "#f2f2f2",
-  darkSub: "#b0b0b0",
-  darkMuted: "#7a7a7a",
+  darkBg: "#0B0F17",
+  darkSurface: "#111827",
+  darkField: "#161F30",
+  darkBorder: "#283344",
+  darkBorderStrong: "#37455B",
+  darkInk: "#F8FAFC",
+  darkSub: "#CBD5E1",
+  darkMuted: "#94A3B8",
 
-  // Restrained Mineral & Single Cobalt Accents (Zero Neon, Zero Glow)
-  inkAction: "#14212d",
-  inkActionFg: "#f2f1ee",
-  cobalt: "#204bda",
-  cobaltLight: "#6f92ff",
-  cobaltSoft: "#e4eafb",
-  pass: "#256144",
-  passLight: "#58b588",
-  passSoft: "#e0ebe0",
-  fail: "#9b362f",
-  failLight: "#e36d64",
-  failSoft: "#f8e8df",
-  copper: "#895024",
-  copperLight: "#d89c6a",
-  copperSoft: "#f3eadb",
+  // Electric Blue Brand Accent & Restrained Status Semantics
+  inkAction: "#111827",
+  inkActionFg: "#F8FAFC",
+  cobalt: "#4D7CFF",
+  cobaltLight: "#4D7CFF",
+  cobaltSoft: "rgba(77, 124, 255, 0.14)",
+  pass: "#34D399",
+  passLight: "#34D399",
+  passSoft: "rgba(52, 211, 153, 0.12)",
+  fail: "#F87171",
+  failLight: "#F87171",
+  failSoft: "rgba(248, 113, 113, 0.12)",
+  copper: "#FBBF24",
+  copperLight: "#FBBF24",
+  copperSoft: "rgba(251, 191, 36, 0.12)",
 } as const;
 
 export const FONTS = {
@@ -85,14 +84,14 @@ export function springProgress(
 export const BrandMark: React.FC<{
   size?: number;
   inverted?: boolean;
-}> = ({ size = 44, inverted = false }) => (
+}> = ({ size = 44 }) => (
   <div
     style={{
       width: size,
       height: size,
       borderRadius: Math.max(2, Math.round(size * 0.08)),
-      background: inverted ? COLORS.darkInk : COLORS.inkAction,
-      color: inverted ? COLORS.darkBg : COLORS.inkActionFg,
+      background: COLORS.cobalt,
+      color: COLORS.darkInk,
       display: "flex",
       alignItems: "center",
       justifyContent: "center",
@@ -229,6 +228,8 @@ export const SlideFrame: React.FC<{
           left: 84,
           right: 84,
           bottom: 84,
+          display: "flex",
+          flexDirection: "column",
           overflow: "hidden",
           zIndex: 3,
         }}

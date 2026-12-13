@@ -1,55 +1,55 @@
-/* Benchmark Bounty — Scheme A: Chutes SN64 Editorial Paper × Bittensor Monochrome Audit System */
+/* Benchmark Bounty — Swiss Technical Minimalism (Black × Electric Blue, All Dark Mode) */
 
 :root {
-  --bg: #f3f0e8;
-  --surface-1: #faf9f5;
-  --surface-2: #eae8df;
-  --surface-3: #e1dfd5;
+  --bg: #0B0F17;
+  --surface-1: #111827;
+  --surface-2: #161F30;
+  --surface-3: #1E293B;
 
-  --border: #d2d0c8;
-  --border-strong: #b4b2a9;
-  --border-ink: #0e1621;
-  --border-hover: #0e1621;
+  --border: #283344;
+  --border-strong: #37455B;
+  --border-ink: #4D7CFF;
+  --border-hover: #4D7CFF;
 
-  --text-1: #0e1621;
-  --text-2: #34414e;
-  --text-3: #57616b;
+  --text-1: #F8FAFC;
+  --text-2: #CBD5E1;
+  --text-3: #94A3B8;
 
-  /* Primary Action = Ink Black (Zero Neon) */
-  --action-bg: #14212d;
-  --action-fg: #f2f1ee;
-  --action-hover: #263748;
+  /* Primary Action = Electric Blue */
+  --action-bg: #4D7CFF;
+  --action-fg: #F8FAFC;
+  --action-hover: #3B6AF0;
 
-  /* Single Interactive Accent (Chutes Cobalt) */
-  --blue: #204bda;
-  --blue-strong: #1a3fb8;
-  --blue-bg: rgba(32, 75, 218, 0.08);
+  /* Brand Electric Blue */
+  --blue: #4D7CFF;
+  --blue-strong: #7098FF;
+  --blue-bg: rgba(77, 124, 255, 0.14);
 
-  /* Mineral Semantic Colors (Low Saturation, Text/Badge Only) */
-  --emerald: #256144;
-  --emerald-strong: #1e4f37;
-  --emerald-bg: #e0ebe0;
+  /* Restrained Semantic Status Colors (Dark Surfaces Only) */
+  --emerald: #34D399;
+  --emerald-strong: #6EE7B7;
+  --emerald-bg: rgba(52, 211, 153, 0.12);
 
-  --cyan: #34414e;
-  --cyan-bg: #e5e8eb;
+  --cyan: #94A3B8;
+  --cyan-bg: rgba(148, 163, 184, 0.12);
 
-  --rose: #9b362f;
-  --rose-strong: #842b25;
-  --rose-bg: #f8e8df;
+  --rose: #F87171;
+  --rose-strong: #FCA5A5;
+  --rose-bg: rgba(248, 113, 113, 0.12);
 
-  --amber: #895024;
-  --amber-bg: #f3eadb;
+  --amber: #FBBF24;
+  --amber-bg: rgba(251, 191, 36, 0.12);
 
-  /* Bittensor Official Monochrome Dark Accent (CLI / Cryptographic Trace Only) */
-  --term-bg: #111111;
-  --term-surface: #171717;
-  --term-border: #292929;
-  --term-fg: #e8e8e8;
-  --term-muted: #8a8a8a;
+  /* Terminal / Cryptographic Trace Surface */
+  --term-bg: #070A10;
+  --term-surface: #0F1522;
+  --term-border: #283344;
+  --term-fg: #F8FAFC;
+  --term-muted: #94A3B8;
 
   --radius: 3px;
   --radius-sm: 2px;
-  --sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", sans-serif;
+  --sans: "Inter", "Noto Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, "Hiragino Sans GB", "Helvetica Neue", sans-serif;
   --mono: "IBM Plex Mono", "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, ui-monospace, monospace;
 }
 
@@ -1022,18 +1022,18 @@ details.tech-drawer[open] summary {
 }
 
 .btn-emerald:hover:not(:disabled) {
-  background: #d2e4d3;
+  background: rgba(52, 211, 153, 0.22);
   border-color: var(--emerald);
 }
 
 .btn-danger {
   background: var(--rose-bg);
-  border-color: rgba(155, 54, 47, 0.42);
+  border-color: rgba(248, 113, 113, 0.42);
   color: var(--rose);
 }
 
 .btn-danger:hover:not(:disabled) {
-  background: #f1d8cb;
+  background: rgba(248, 113, 113, 0.22);
   border-color: var(--rose);
 }
 
@@ -1227,23 +1227,23 @@ input:focus, select:focus {
   font-family: var(--mono);
   font-size: 11px;
   font-weight: 700;
-  color: #faf9f5;
+  color: #F8FAFC;
   white-space: nowrap;
   overflow: hidden;
   padding: 0 6px;
   transition: width 0.25s ease;
 }
 
-.seg-bounty { background: var(--action-bg); }
-.seg-bounty-2 { background: var(--blue); }
-.seg-audit-1 { background: var(--emerald); }
-.seg-audit-2 { background: #57616b; }
-.seg-refund { background: #c9c7bf; color: var(--text-1); }
+.seg-bounty { background: var(--blue); }
+.seg-bounty-2 { background: #3B6AF0; }
+.seg-audit-1 { background: #1E7E5B; }
+.seg-audit-2 { background: #334155; }
+.seg-refund { background: #1E293B; color: var(--text-2); }
 .seg-pending { background: transparent; color: var(--text-3); }
 
-.seg-form-1 { background: var(--action-bg); color: #faf9f5; }
-.seg-form-2 { background: var(--amber); color: #faf9f5; }
-.seg-form-3 { background: var(--emerald); color: #faf9f5; }
+.seg-form-1 { background: var(--blue); color: #F8FAFC; }
+.seg-form-2 { background: #92600A; color: #F8FAFC; }
+.seg-form-3 { background: #1E7E5B; color: #F8FAFC; }
 
 /* Metric Line & Editorial Tables */
 .kv-line {

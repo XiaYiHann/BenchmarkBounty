@@ -1,225 +1,218 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
-import { COLORS, FONTS, Reveal, SlideFrame, springProgress } from "../theme";
+import { COLORS, FONTS, SlideFrame, springProgress } from "../theme";
 
-export const SLIDE_04_DURATION = 68;
+export const SLIDE_04_DURATION = 180;
 
-const RULES = [
+const STEPS = [
   {
     num: "01",
-    title: "同根因不重奖，多根因 / 同位平分",
-    desc: "MATH-500 84 条归并 1 根因只付一次 70；AI Infra 同位命中与 Retrieval 双根因均平分为 35 / 35。",
+    en: "Publish",
+    zh: "开放发布",
+    desc: "任何人发布 Benchmark、评测契约与悬赏预算",
   },
   {
     num: "02",
-    title: "查出缺陷与复核通过同价",
-    desc: "两名独立复核者每版各 7.5（两版共 15），彻底消除「乱报缺陷」或「放水过审」偏向。",
+    en: "Challenge",
+    zh: "竞争挑战",
+    desc: "全球 Miner 竞争发现有效评测缺陷与反例",
   },
   {
     num: "03",
-    title: "同版禁自审 + 挑战层承诺揭示",
-    desc: "抑制抄袭抢跑与自我背书；无效申诉占掉 1/3 配额且得 0，防垃圾提交。",
+    en: "Verify",
+    zh: "验证仲裁",
+    desc: "Validator 复算证据、根因去重与账本结算",
   },
   {
     num: "04",
-    title: "分歧即冻结，无挑战退还赏金",
-    desc: "双路复核分歧立刻冻结结算；全程无有效挑战退还 70 积分，恒满足 预算 = 已付 + 已退 + 余额。",
+    en: "Improve",
+    zh: "迭代修复",
+    desc: "开发者修复评分问题并发布新版本 v2",
   },
-] as const;
+  {
+    num: "05",
+    en: "Certify",
+    zh: "版本认证",
+    desc: "通过独立双审全量复核，签发可撤销版本认证",
+  },
+  {
+    num: "06",
+    en: "Use & Trade",
+    zh: "使用与商业化",
+    desc: "AI 开发者与买家采用评测，Creator 获得商业收入",
+  },
+];
 
 export const Slide04Incentives: React.FC = () => {
   const frame = useCurrentFrame();
-  const pTitle = springProgress(frame, 1);
-  const pLoop = springProgress(frame, 8);
-  const pBody = springProgress(frame, 18);
+  const headP = springProgress(frame, 4);
+  const gridP = springProgress(frame, 18);
+  const noteP = springProgress(frame, 40);
 
   return (
     <SlideFrame
-      dark={false}
-      sectionCode="04 / INCENTIVE MECHANISM"
-      sectionLabel="INHERITING LIUM (MARKET) · AFFINE (CUMULATIVE LOOP) · VANTA (PROOF)"
-      rightLabel="100 SIMULATED POINTS"
-      footerLeft="70 / 30 为首版机制参数（尚未做博弈均衡证明）；单机独立进程与密钥尚不解决现实世界女巫攻击。"
-      footerRight="rewards.py · subnet/market.py"
+      dark
+      sectionCode="04 / 07"
+      sectionLabel="SOLUTION · BENCHMARK INTEGRITY SUBNET"
+      rightLabel="CHALLENGE · AUDIT · CERTIFICATION"
+      footerLeft="认证基于可验证的审计证据而非“长期无人报错”；证书严格限定于版本与范围，不意味着不存在其他缺陷"
+      footerRight="EthanXIA"
     >
       <div
         style={{
+          flex: 1,
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          height: "100%",
+          paddingTop: 10,
         }}
       >
-        <Reveal progress={pTitle} offsetY={14}>
-          <div>
-            <h2
-              style={{
-                margin: 0,
-                fontSize: 50,
-                fontWeight: 800,
-                letterSpacing: "-0.035em",
-                lineHeight: 1.12,
-                color: COLORS.paperInk,
-              }}
-            >
-              继承 Affine 式累积改进：
-              <span style={{ color: COLORS.cobalt }}>去重悬赏 + 双审同价</span>
-            </h2>
-          </div>
-        </Reveal>
-
-        {/* Affine vs Benchmark Bounty Cumulative Loop Comparison */}
-        <Reveal progress={pLoop} offsetY={14}>
+        <div
+          style={{
+            opacity: headP,
+            transform: `translateY(${(1 - headP) * 14}px)`,
+          }}
+        >
           <div
             style={{
-              background: COLORS.paperCard,
-              border: `1px solid ${COLORS.paperBorderStrong}`,
-              borderTop: `2px solid ${COLORS.paperInk}`,
-              borderRadius: 3,
-              padding: "18px 24px",
-              display: "grid",
-              gridTemplateColumns: "220px 1fr",
-              gap: 16,
-              alignItems: "center",
+              fontSize: 60,
+              fontWeight: 800,
+              letterSpacing: "-0.03em",
+              color: COLORS.darkInk,
+              lineHeight: 1.08,
             }}
           >
-            <div style={{ fontFamily: FONTS.mono, fontSize: 15, fontWeight: 800, color: COLORS.paperMuted }}>
-              CUMULATIVE ENGINE
-              <div style={{ fontSize: 17, color: COLORS.paperInk, marginTop: 4 }}>技术母体对标</div>
-            </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 12, fontFamily: FONTS.mono, fontSize: 17, color: COLORS.paperSub }}>
-                <span style={{ width: 170, fontWeight: 700, color: COLORS.paperMuted }}>Affine (SN120)</span>
-                <span>Model v1 → Miner 发现训练改进 → Validator 验证改善 → 接受更新 → Model v2</span>
-              </div>
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 12,
-                  fontFamily: FONTS.mono,
-                  fontSize: 18,
-                  fontWeight: 700,
-                  color: COLORS.paperInk,
-                  borderTop: `1px dashed ${COLORS.paperBorder}`,
-                  paddingTop: 10,
-                }}
-              >
-                <span style={{ width: 170, color: COLORS.cobalt }}>Benchmark Bounty</span>
-                <span>Benchmark v1 → Miner 发现评测缺陷 → Validator 独立复现 → 修复重审 → Benchmark v2</span>
-              </div>
-            </div>
+            Benchmark Integrity Subnet
           </div>
-        </Reveal>
-
-        {/* Lower Split: 100-Point Ribbon + Table | 4 Anti-Gaming Invariants */}
-        <Reveal progress={pBody} offsetY={14}>
           <div
             style={{
-              display: "grid",
-              gridTemplateColumns: "1.12fr 0.88fr",
-              gap: 44,
-              alignItems: "start",
+              fontSize: 24,
+              color: COLORS.darkSub,
+              marginTop: 10,
             }}
           >
-            <div>
-              <div style={{ fontFamily: FONTS.mono, fontSize: 15, fontWeight: 800, color: COLORS.paperMuted, marginBottom: 10 }}>
-                100-POINT ESCROW SPLIT · 初审 85 + 复审 15（买方积分与链上排放独立记账）
-              </div>
-              {/* Crisp Ink & Mineral Ribbon */}
-              <div
-                style={{
-                  display: "flex",
-                  height: 46,
-                  borderRadius: 3,
-                  overflow: "hidden",
-                  border: `1px solid ${COLORS.paperInk}`,
-                  marginBottom: 16,
-                  fontFamily: FONTS.mono,
-                  fontWeight: 800,
-                  fontSize: 18,
-                }}
-              >
-                <div style={{ width: "70%", background: COLORS.inkAction, color: COLORS.inkActionFg, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 18px" }}>
-                  <span>新根因发现赏金（单根因 70 / 双根因 35+35）</span>
-                  <span>70</span>
-                </div>
-                <div style={{ width: "15%", background: COLORS.pass, color: COLORS.paperCard, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  Iris 15
-                </div>
-                <div style={{ width: "15%", background: COLORS.paperMuted, color: COLORS.paperCard, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  Orion 15
-                </div>
-              </div>
+            开放的 6 步质量保障闭环 — 将“发现漏洞、独立审计、修复复核、版本认证”做成持续运转的 Bittensor 子网。
+          </div>
+        </div>
 
-              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 19 }}>
-                <thead>
-                  <tr style={{ borderBottom: `2px solid ${COLORS.paperInk}`, fontFamily: FONTS.mono, fontSize: 14, color: COLORS.paperMuted, textAlign: "left" }}>
-                    <th style={{ padding: "10px 0" }}>角色 / 贡献</th>
-                    <th style={{ padding: "10px 8px", textAlign: "right" }}>MATH-500</th>
-                    <th style={{ padding: "10px 8px", textAlign: "right" }}>AI Infra / 检索</th>
-                    <th style={{ padding: "10px 0", textAlign: "right" }}>说明</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr style={{ borderBottom: `1px solid ${COLORS.paperBorder}` }}>
-                    <td style={{ padding: "13px 0", fontWeight: 700 }}>挑战矿工 1 (Nova)</td>
-                    <td style={{ padding: "13px 8px", textAlign: "right", fontFamily: FONTS.mono, fontWeight: 800 }}>70</td>
-                    <td style={{ padding: "13px 8px", textAlign: "right", fontFamily: FONTS.mono, fontWeight: 800, color: COLORS.cobalt }}>35</td>
-                    <td style={{ padding: "13px 0", textAlign: "right", color: COLORS.paperSub, fontSize: 16 }}>首发现 / 同位平分</td>
-                  </tr>
-                  <tr style={{ borderBottom: `1px solid ${COLORS.paperBorder}` }}>
-                    <td style={{ padding: "13px 0", fontWeight: 700 }}>挑战矿工 2 (Atlas)</td>
-                    <td style={{ padding: "13px 8px", textAlign: "right", fontFamily: FONTS.mono, color: COLORS.fail }}>0</td>
-                    <td style={{ padding: "13px 8px", textAlign: "right", fontFamily: FONTS.mono, fontWeight: 800, color: COLORS.cobalt }}>35</td>
-                    <td style={{ padding: "13px 0", textAlign: "right", color: COLORS.paperSub, fontSize: 16 }}>重复归零 / 独立根因</td>
-                  </tr>
-                  <tr style={{ borderBottom: `1px solid ${COLORS.paperBorder}` }}>
-                    <td style={{ padding: "13px 0", fontWeight: 700 }}>独立复核者 1 (Iris)</td>
-                    <td style={{ padding: "13px 8px", textAlign: "right", fontFamily: FONTS.mono, color: COLORS.pass, fontWeight: 700 }}>15</td>
-                    <td style={{ padding: "13px 8px", textAlign: "right", fontFamily: FONTS.mono, color: COLORS.pass, fontWeight: 700 }}>15</td>
-                    <td style={{ padding: "13px 0", textAlign: "right", color: COLORS.paperSub, fontSize: 16 }}>v1 7.5 + v2 7.5</td>
-                  </tr>
-                  <tr style={{ borderBottom: `1px solid ${COLORS.paperBorder}` }}>
-                    <td style={{ padding: "13px 0", fontWeight: 700 }}>独立复核者 2 (Orion)</td>
-                    <td style={{ padding: "13px 8px", textAlign: "right", fontFamily: FONTS.mono, color: COLORS.pass, fontWeight: 700 }}>15</td>
-                    <td style={{ padding: "13px 8px", textAlign: "right", fontFamily: FONTS.mono, color: COLORS.pass, fontWeight: 700 }}>15</td>
-                    <td style={{ padding: "13px 0", textAlign: "right", color: COLORS.paperSub, fontSize: 16 }}>查错与通过同价</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
+        {/* 2x3 Lifecycle Grid */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(3, 1fr)",
+            gap: 20,
+            opacity: gridP,
+            transform: `translateY(${(1 - gridP) * 14}px)`,
+          }}
+        >
+          {STEPS.map((st, idx) => (
             <div
+              key={st.num}
               style={{
-                borderLeft: `1px solid ${COLORS.paperBorderStrong}`,
-                paddingLeft: 38,
+                background: COLORS.darkSurface,
+                border: `1px solid ${
+                  idx >= 4 ? COLORS.cobalt : COLORS.darkBorder
+                }`,
+                borderTop: `3px solid ${
+                  idx === 5
+                    ? COLORS.pass
+                    : idx >= 4
+                    ? COLORS.cobalt
+                    : COLORS.darkBorderStrong
+                }`,
+                borderRadius: 3,
+                padding: "26px 26px",
+                minHeight: 220,
                 display: "flex",
                 flexDirection: "column",
-                gap: 18,
+                justifyContent: "space-between",
               }}
             >
-              <div style={{ fontFamily: FONTS.mono, fontSize: 15, fontWeight: 800, color: COLORS.paperMuted }}>
-                ANTI-GAMING INVARIANTS · 四条硬约束
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "baseline",
+                }}
+              >
+                <span
+                  style={{
+                    fontFamily: FONTS.mono,
+                    fontSize: 34,
+                    fontWeight: 800,
+                    color: COLORS.cobalt,
+                  }}
+                >
+                  {st.num}
+                </span>
+                <span
+                  style={{
+                    fontFamily: FONTS.mono,
+                    fontSize: 15,
+                    fontWeight: 700,
+                    color: COLORS.darkMuted,
+                    textTransform: "uppercase",
+                  }}
+                >
+                  {st.en}
+                </span>
               </div>
-              {RULES.map((r) => (
-                <div key={r.num} style={{ display: "flex", gap: 14 }}>
-                  <span style={{ fontFamily: FONTS.mono, fontSize: 19, fontWeight: 800, color: COLORS.cobalt }}>
-                    {r.num}
-                  </span>
-                  <div>
-                    <div style={{ fontSize: 21, fontWeight: 800, color: COLORS.paperInk, marginBottom: 3 }}>
-                      {r.title}
-                    </div>
-                    <div style={{ fontSize: 17.5, color: COLORS.paperSub, lineHeight: 1.45 }}>
-                      {r.desc}
-                    </div>
-                  </div>
+
+              <div>
+                <div
+                  style={{
+                    fontSize: 30,
+                    fontWeight: 800,
+                    color: COLORS.darkInk,
+                    marginTop: 10,
+                  }}
+                >
+                  {st.zh}
                 </div>
-              ))}
+                <div
+                  style={{
+                    fontSize: 19,
+                    color: COLORS.darkSub,
+                    lineHeight: 1.48,
+                    marginTop: 8,
+                  }}
+                >
+                  {st.desc}
+                </div>
+              </div>
             </div>
-          </div>
-        </Reveal>
+          ))}
+        </div>
+
+        <div
+          style={{
+            background: COLORS.darkField,
+            border: `1px solid ${COLORS.darkBorder}`,
+            borderRadius: 3,
+            padding: "18px 26px",
+            opacity: noteP,
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            fontSize: 20,
+          }}
+        >
+          <span style={{ color: COLORS.darkInk, fontWeight: 700 }}>
+            两层竞争：AI 在 Benchmark 上竞争真实智能，Benchmark 在可信度与实用价值上竞争采用。
+          </span>
+          <span
+            style={{
+              fontFamily: FONTS.mono,
+              fontSize: 15,
+              color: COLORS.cobalt,
+              fontWeight: 700,
+              whiteSpace: "nowrap",
+              marginLeft: 20,
+            }}
+          >
+            V1 → V2 AFFINE-STYLE LOOP
+          </span>
+        </div>
       </div>
     </SlideFrame>
   );
