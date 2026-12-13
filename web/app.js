@@ -346,10 +346,10 @@ function renderMarket() {
 
   const cardsHtml = list.length
     ? list
-        .map((bm) => {
+        .map((bm, idx) => {
           const isCert = bm.status === "certified";
           return `
-            <article class="bench-card ${isCert ? "is-certified" : "is-gap"}">
+            <article class="bench-card ${isCert ? "is-certified" : "is-gap"}" style="--stagger:${idx}">
               <div>
                 <div class="row-between" style="margin-bottom:10px">
                   <span class="mono tiny" style="font-weight:700;letter-spacing:0.06em">${esc(bm.catLabel)}</span>
@@ -379,15 +379,38 @@ function renderMarket() {
   root.innerHTML = `
     <div class="page-head">
       <div>
-        <span class="eyebrow">BENCHMARK DIRECTORY · BITTENSOR TRACK 1</span>
+        <span class="eyebrow">THE INTEGRITY SUBNET FOR THE BENCHMARK ECONOMY · BITTENSOR TRACK 1</span>
         <h1 class="page-title">Trusted Evaluation for <span class="accent">Everyone.</span></h1>
         <p class="page-desc">
-          按领域浏览社区验证过的可信 Benchmark，直观对比评分规则修复前后的真实变化；或者直接去悬赏板认领找错与复核任务。
+          让每一种智能需求，都有值得信任的评测标准 — <strong>Anyone can build · challenge · prove · evaluate.</strong>
         </p>
       </div>
       <div class="row-wrap">
         <button class="btn btn-primary" id="mk-goto-bounties" type="button">去认领悬赏任务 →</button>
         <button class="btn" id="mk-goto-publish" type="button">+ 发布新评测悬赏</button>
+      </div>
+    </div>
+
+    <div class="hero-kpi-grid">
+      <div class="hero-kpi-card" style="--stagger:0">
+        <div class="hero-kpi-val mono" data-count-to="65">65</div>
+        <div class="hero-kpi-label">AI Infra 判定变化</div>
+        <div class="hero-kpi-sub">A100 Qwen3-8B · 8/8 组胜负反转</div>
+      </div>
+      <div class="hero-kpi-card" style="--stagger:1">
+        <div class="hero-kpi-val mono" data-count-to="5709">5,709</div>
+        <div class="hero-kpi-label">MATH-500 可核对回答</div>
+        <div class="hero-kpi-sub">双人独立全量复核 · 公开档案</div>
+      </div>
+      <div class="hero-kpi-card" style="--stagger:2">
+        <div class="hero-kpi-val mono">84 → <span class="accent">0</span></div>
+        <div class="hero-kpi-label">已知判定差异清零</div>
+        <div class="hero-kpi-sub">限定数值范围内 70/30 模拟激励</div>
+      </div>
+      <div class="hero-kpi-card" style="--stagger:3">
+        <div class="hero-kpi-val mono">4 + 1</div>
+        <div class="hero-kpi-label">Miner + Validator</div>
+        <div class="hero-kpi-sub">SR25519 验签 · 本地开发链 Yuma</div>
       </div>
     </div>
 
@@ -454,6 +477,32 @@ function renderMarket() {
       switchTab("bounties");
     };
   });
+
+  animateHeroCounters(root);
+}
+
+let heroCountersAnimated = false;
+function animateHeroCounters(root) {
+  if (heroCountersAnimated) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    heroCountersAnimated = true;
+    return;
+  }
+  const els = root.querySelectorAll("[data-count-to]");
+  if (!els.length) return;
+  heroCountersAnimated = true;
+  const start = performance.now();
+  const dur = 680;
+  function tick(now) {
+    const p = Math.min(1, (now - start) / dur);
+    const eased = 1 - Math.pow(1 - p, 3);
+    els.forEach((el) => {
+      const target = Number(el.dataset.countTo || 0);
+      el.textContent = Math.round(target * eased).toLocaleString("en-US");
+    });
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
 }
 
 function renderBenchmarkDetail(root, bmId) {
