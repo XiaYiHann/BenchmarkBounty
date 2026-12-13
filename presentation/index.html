@@ -1,0 +1,2201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benchmark Bounty · Trusted Evaluation for Everyone.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%234D7CFF'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23F8FAFC' font-family='monospace' font-size='15' font-weight='800'%3EB2%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #070A12;
+      --bg-elev: #0B0F17;
+      --surface-1: #111827;
+      --surface-2: #161F30;
+      --surface-3: #1E293B;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text-1: #F8FAFC;
+      --text-2: #CBD5E1;
+      --text-3: #94A3B8;
+      --blue: #4D7CFF;
+      --blue-strong: #749BFF;
+      --blue-glow: rgba(77, 124, 255, 0.35);
+      --blue-bg: rgba(77, 124, 255, 0.12);
+      --cyan: #38BDF8;
+      --emerald: #34D399;
+      --emerald-bg: rgba(52, 211, 153, 0.12);
+      --rose: #F87171;
+      --rose-bg: rgba(248, 113, 113, 0.14);
+      --amber: #FBBF24;
+      --amber-bg: rgba(251, 191, 36, 0.12);
+      --sans: "Inter", "Noto Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "IBM Plex Mono", "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text-1);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    /* Ambient Swiss Grid Background */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(77, 124, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(77, 124, 255, 0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-vignette {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(77, 124, 255, 0.18), transparent 65%),
+        radial-gradient(ellipse 60% 45% at 85% 95%, rgba(56, 189, 248, 0.08), transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Top Chrome (Aligned with BenchmarkBounty Web UI) */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(7, 10, 18, 0.78);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      z-index: 50;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #4D7CFF 0%, #2563EB 100%);
+      color: #fff;
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(77, 124, 255, 0.45);
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.09em;
+    }
+
+    .brand-sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-3);
+      padding-left: 10px;
+      border-left: 1px solid var(--border-strong);
+    }
+
+    .slide-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .slide-dot {
+      height: 6px;
+      width: 22px;
+      border-radius: 99px;
+      background: rgba(148, 163, 184, 0.22);
+      border: none;
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide-dot:hover {
+      background: rgba(148, 163, 184, 0.5);
+    }
+
+    .slide-dot.active {
+      width: 42px;
+      background: var(--blue);
+      box-shadow: 0 0 12px var(--blue-glow);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 11px;
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+      animation: pulse 2s infinite;
+    }
+
+    .icon-btn {
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 5px 11px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .icon-btn:hover, .icon-btn.active {
+      border-color: var(--blue);
+      color: var(--text-1);
+      background: var(--blue-bg);
+    }
+
+    /* Progress Bar */
+    .progress-bar {
+      position: fixed;
+      top: 54px;
+      left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      box-shadow: 0 0 12px var(--blue);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 51;
+    }
+
+    /* Deck Viewport */
+    .deck {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 54px 0 46px 0;
+      padding: 28px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(22px) scale(0.985);
+      transition:
+        opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.5s;
+      overflow: hidden;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      z-index: 5;
+    }
+
+    .slide.exit-left {
+      opacity: 0;
+      transform: translateY(-20px) scale(0.98);
+    }
+
+    .slide-inner {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Stagger Animations */
+    .slide .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.active .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slide.active .d1 { transition-delay: 0.08s; }
+    .slide.active .d2 { transition-delay: 0.16s; }
+    .slide.active .d3 { transition-delay: 0.24s; }
+    .slide.active .d4 { transition-delay: 0.32s; }
+    .slide.active .d5 { transition-delay: 0.40s; }
+    .slide.active .d6 { transition-delay: 0.48s; }
+
+    /* Typography */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blue-strong);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--blue);
+      box-shadow: 0 0 8px var(--blue);
+    }
+
+    h1 {
+      font-size: clamp(42px, 5.4vw, 76px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    h2 {
+      font-size: clamp(28px, 3.3vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .lead {
+      font-size: clamp(15px, 1.35vw, 19px);
+      color: var(--text-2);
+      line-height: 1.6;
+    }
+
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .accent { color: var(--blue-strong); }
+    .emerald { color: var(--emerald); }
+    .rose { color: var(--rose); }
+    .amber { color: var(--amber); }
+
+    /* ============================================================
+       SLIDE 1: HERO WITH KINETIC CANVAS & HOLOGRAPHIC GLOW
+    ============================================================ */
+    #hero-canvas {
+      position: absolute;
+      inset: -54px 0 -46px 0;
+      width: 100%;
+      height: calc(100% + 100px);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 99px;
+      border: 1px solid rgba(77, 124, 255, 0.45);
+      background: rgba(77, 124, 255, 0.12);
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: var(--blue-strong);
+      margin-bottom: 22px;
+      box-shadow: 0 0 28px rgba(77, 124, 255, 0.22);
+    }
+
+    .hero-title {
+      font-size: clamp(46px, 5.8vw, 80px);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      margin-bottom: 18px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(95deg, #FFFFFF 0%, #CBD5E1 35%, #749BFF 72%, #38BDF8 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 5s linear infinite;
+    }
+
+    .hero-cn {
+      font-size: clamp(19px, 1.9vw, 26px);
+      font-weight: 500;
+      color: var(--text-2);
+      margin-bottom: 28px;
+    }
+
+    .hero-pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .hero-pillar {
+      padding: 8px 14px;
+      border-radius: 4px;
+      background: rgba(17, 24, 39, 0.78);
+      border: 1px solid var(--border-strong);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--text-1);
+      backdrop-filter: blur(8px);
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .hero-pillar:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue);
+      box-shadow: 0 0 18px rgba(77, 124, 255, 0.25);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      border-radius: 5px;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 0 28px rgba(77, 124, 255, 0.48);
+      transition: all 0.25s;
+    }
+
+    .btn-primary:hover {
+      background: #3B6AF0;
+      transform: translateY(-1px);
+      box-shadow: 0 0 36px rgba(77, 124, 255, 0.72);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 5px;
+      background: rgba(17, 24, 39, 0.7);
+      border: 1px solid var(--border-strong);
+      color: var(--text-2);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--blue);
+      color: var(--text-1);
+    }
+
+    /* 3D Holographic Integrity Core on Right of Slide 1 */
+    .holo-core {
+      position: relative;
+      height: 390px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(77, 124, 255, 0.28);
+    }
+
+    .orbit-1 {
+      width: 340px; height: 340px;
+      border-style: dashed;
+      animation: spin 26s linear infinite;
+    }
+
+    .orbit-2 {
+      width: 262px; height: 262px;
+      border-color: rgba(56, 189, 248, 0.35);
+      animation: spinReverse 18s linear infinite;
+    }
+
+    .orbit-3 {
+      width: 192px; height: 192px;
+      border-color: rgba(77, 124, 255, 0.55);
+      box-shadow: inset 0 0 40px rgba(77, 124, 255, 0.16), 0 0 40px rgba(77, 124, 255, 0.16);
+      animation: pulseRing 3.6s ease-in-out infinite;
+    }
+
+    .orbit-dot {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 14px var(--cyan);
+      top: -4.5px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .core-card {
+      position: relative;
+      z-index: 4;
+      width: 158px;
+      height: 158px;
+      border-radius: 16px;
+      background: linear-gradient(160deg, rgba(22, 31, 48, 0.92), rgba(7, 10, 18, 0.96));
+      border: 1px solid rgba(77, 124, 255, 0.6);
+      box-shadow: 0 0 60px rgba(77, 124, 255, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    .core-card::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      box-shadow: 0 0 14px var(--cyan);
+      animation: scanline 2.8s ease-in-out infinite;
+    }
+
+    .core-b2 {
+      font-family: var(--mono);
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #fff;
+      text-shadow: 0 0 24px rgba(77, 124, 255, 0.8);
+    }
+
+    .core-sub {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: var(--blue-strong);
+    }
+
+    .float-tag {
+      position: absolute;
+      padding: 6px 10px;
+      border-radius: 4px;
+      background: rgba(11, 15, 23, 0.92);
+      border: 1px solid var(--border-strong);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-2);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      z-index: 5;
+      white-space: nowrap;
+    }
+
+    .ft-1 { top: 22px; right: 8px; border-color: rgba(52, 211, 153, 0.5); color: var(--emerald); animation: floatY 4s ease-in-out infinite; }
+    .ft-2 { bottom: 32px; left: -6px; border-color: rgba(77, 124, 255, 0.55); color: var(--blue-strong); animation: floatY 4.4s ease-in-out infinite 0.6s; }
+    .ft-3 { bottom: 18px; right: 16px; border-color: rgba(251, 191, 36, 0.45); color: var(--amber); animation: floatY 3.8s ease-in-out infinite 1.2s; }
+
+    /* ============================================================
+       SLIDE 2: BITTENSOR SUBNET COMPARISON (DIRECTLY MATCHES USER REF)
+    ============================================================ */
+    .subnet-layout {
+      display: grid;
+      grid-template-columns: 1.22fr 0.78fr;
+      gap: 28px;
+      margin-top: 22px;
+      align-items: stretch;
+    }
+
+    .stack-panel {
+      background: linear-gradient(180deg, #101624 0%, #0A0E18 100%);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      position: relative;
+    }
+
+    .stack-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 28px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      transition: background 0.25s, transform 0.25s;
+      position: relative;
+    }
+
+    .stack-row:last-child { border-bottom: none; }
+
+    .stack-row:hover {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .stack-row.featured {
+      background: linear-gradient(90deg, rgba(77, 124, 255, 0.16) 0%, rgba(77, 124, 255, 0.05) 65%, rgba(56, 189, 248, 0.12) 100%);
+      border-top: 1px solid rgba(77, 124, 255, 0.45);
+      box-shadow: inset 3px 0 0 var(--blue);
+    }
+
+    .stack-name {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-1);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stack-row.featured .stack-name {
+      color: var(--blue-strong);
+      text-shadow: 0 0 22px rgba(77, 124, 255, 0.45);
+    }
+
+    .stack-desc {
+      font-size: 14.5px;
+      color: var(--text-3);
+      margin-top: 4px;
+    }
+
+    .stack-row.featured .stack-desc {
+      color: var(--text-2);
+    }
+
+    .stack-tag {
+      font-family: var(--mono);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-3);
+      letter-spacing: 0.02em;
+      text-align: right;
+    }
+
+    .stack-row.featured .stack-tag {
+      color: var(--blue-strong);
+      font-weight: 700;
+    }
+
+    .badge-new {
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 3px;
+      background: var(--blue);
+      color: #fff;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .fit-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .fit-card {
+      flex: 1;
+      padding: 18px 20px;
+      border-radius: 8px;
+      background: rgba(17, 24, 39, 0.78);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .fit-card:hover {
+      border-color: var(--blue);
+      transform: translateX(3px);
+    }
+
+    .fit-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--blue-strong);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .fit-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .fit-body {
+      font-size: 13px;
+      color: var(--text-3);
+      line-height: 1.5;
+    }
+
+    .question-strip {
+      margin-top: 18px;
+      padding: 14px 20px;
+      border-radius: 6px;
+      background: rgba(77, 124, 255, 0.08);
+      border: 1px solid rgba(77, 124, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       SLIDE 3: PROBLEM — INTERACTIVE REWARD HACKING SIMULATOR
+    ============================================================ */
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 28px;
+      margin-top: 22px;
+      align-items: center;
+    }
+
+    .sim-box {
+      background: rgba(11, 15, 23, 0.92);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 22px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .sim-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      gap: 12px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px;
+    }
+
+    .mode-btn {
+      padding: 7px 14px;
+      border-radius: 4px;
+      border: none;
+      background: transparent;
+      color: var(--text-3);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .mode-btn.active.bad {
+      background: var(--rose-bg);
+      color: var(--rose);
+      box-shadow: inset 0 0 0 1px rgba(248, 113, 113, 0.4);
+    }
+
+    .mode-btn.active.good {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.4);
+    }
+
+    .agent-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .agent-row {
+      padding: 15px 18px;
+      border-radius: 8px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .agent-row.winner-bad {
+      border-color: rgba(248, 113, 113, 0.55);
+      background: linear-gradient(90deg, rgba(248, 113, 113, 0.12), rgba(17, 24, 39, 0.92));
+    }
+
+    .agent-row.winner-good {
+      border-color: rgba(52, 211, 153, 0.55);
+      background: linear-gradient(90deg, rgba(52, 211, 153, 0.12), rgba(17, 24, 39, 0.92));
+    }
+
+    .agent-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .agent-id {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .rank-chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 3px;
+      background: var(--surface-3);
+      color: var(--text-2);
+    }
+
+    .tag-chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 3px;
+    }
+
+    .tag-rose { background: var(--rose-bg); color: var(--rose); border: 1px solid rgba(248,113,113,0.35); }
+    .tag-emerald { background: var(--emerald-bg); color: var(--emerald); border: 1px solid rgba(52,211,153,0.35); }
+    .tag-muted { background: rgba(148,163,184,0.1); color: var(--text-3); }
+
+    .bar-group { display: grid; gap: 6px; }
+    .bar-line { display: grid; grid-template-columns: 70px 1fr 40px; align-items: center; gap: 10px; font-size: 12px; color: var(--text-3); }
+    .bar-track { height: 8px; border-radius: 99px; background: rgba(255,255,255,0.06); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s; }
+
+    .quote-card {
+      padding: 28px;
+      border-radius: 10px;
+      background: linear-gradient(155deg, rgba(17, 24, 39, 0.9), rgba(11, 15, 23, 0.95));
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--blue);
+    }
+
+    .quote-big {
+      font-size: clamp(22px, 2.3vw, 31px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    /* ============================================================
+       SLIDE 4: OPPORTUNITY — INFINITE NEEDS & MARKETPLACE VIEW
+    ============================================================ */
+    .domain-wall {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .domain-card {
+      padding: 16px 18px;
+      border-radius: 8px;
+      background: rgba(17, 24, 39, 0.82);
+      border: 1px solid var(--border);
+      transition: all 0.25s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 104px;
+    }
+
+    .domain-card:hover {
+      border-color: var(--blue);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    .domain-card.certified {
+      border-color: rgba(52, 211, 153, 0.35);
+      background: linear-gradient(160deg, rgba(52, 211, 153, 0.08), rgba(17, 24, 39, 0.9));
+    }
+
+    .domain-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .domain-name { font-size: 16px; font-weight: 800; }
+    .domain-sub { font-size: 12.5px; color: var(--text-3); margin-top: 6px; line-height: 1.45; }
+
+    .who-banner {
+      margin-top: 22px;
+      padding: 20px 26px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, rgba(77, 124, 255, 0.16), rgba(56, 189, 248, 0.06));
+      border: 1px solid rgba(77, 124, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .who-title {
+      font-size: clamp(22px, 2.6vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* ============================================================
+       SLIDE 5: SOLUTION — 6-STEP INTERACTIVE SUBNET PIPELINE
+    ============================================================ */
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .step-card {
+      position: relative;
+      padding: 20px 22px;
+      border-radius: 9px;
+      background: rgba(17, 24, 39, 0.82);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+
+    .step-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: transparent;
+      transition: background 0.3s;
+    }
+
+    .step-card:hover, .step-card.active {
+      border-color: var(--blue);
+      background: linear-gradient(170deg, rgba(77, 124, 255, 0.15), rgba(17, 24, 39, 0.94));
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(77, 124, 255, 0.16);
+    }
+
+    .step-card.active::before {
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+    }
+
+    .step-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue-strong);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .step-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .step-desc {
+      font-size: 13.5px;
+      color: var(--text-2);
+      line-height: 1.5;
+    }
+
+    .principle-bar {
+      margin-top: 20px;
+      padding: 15px 20px;
+      border-radius: 8px;
+      background: rgba(11, 15, 23, 0.9);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13.5px;
+      color: var(--text-2);
+    }
+
+    /* ============================================================
+       SLIDE 6: INCENTIVES — 70/30 SPLIT + 6-ROLE TABLE
+    ============================================================ */
+    .incentive-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 24px;
+      margin-top: 22px;
+      align-items: stretch;
+    }
+
+    .pool-card {
+      padding: 24px;
+      border-radius: 10px;
+      background: rgba(11, 15, 23, 0.92);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .split-bar {
+      height: 18px;
+      border-radius: 99px;
+      overflow: hidden;
+      display: flex;
+      background: var(--surface-2);
+      margin: 18px 0 16px;
+      border: 1px solid var(--border);
+    }
+
+    .split-70 {
+      width: 70%;
+      background: linear-gradient(90deg, #3B6AF0, #4D7CFF, #38BDF8);
+      box-shadow: 0 0 20px rgba(77, 124, 255, 0.5);
+    }
+
+    .split-30 {
+      width: 30%;
+      background: linear-gradient(90deg, #10B981, #34D399);
+    }
+
+    .split-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .split-box {
+      padding: 14px;
+      border-radius: 7px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+    }
+
+    .shield-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .shield {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 5px 10px;
+      border-radius: 4px;
+      background: var(--blue-bg);
+      border: 1px solid rgba(77, 124, 255, 0.3);
+      color: var(--blue-strong);
+    }
+
+    .role-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(11, 15, 23, 0.92);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .role-table th {
+      text-align: left;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      background: var(--surface-1);
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .role-table td {
+      padding: 12px 16px;
+      font-size: 13.5px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      color: var(--text-2);
+    }
+
+    .role-table tr:last-child td { border-bottom: none; }
+    .role-table td:first-child { font-weight: 700; color: var(--text-1); font-family: var(--mono); font-size: 12.5px; }
+    .role-table td:last-child { color: var(--emerald); font-weight: 600; }
+
+    /* ============================================================
+       SLIDE 7: WORKING MVP + LIVE CONSOLE REPLAY (REPO FRONTEND STYLE)
+    ============================================================ */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .kpi-card {
+      padding: 18px 20px;
+      border-radius: 8px;
+      background: rgba(17, 24, 39, 0.88);
+      border: 1px solid var(--border-strong);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: var(--blue);
+    }
+
+    .kpi-val {
+      font-family: var(--mono);
+      font-size: clamp(26px, 2.7vw, 38px);
+      font-weight: 800;
+      color: var(--text-1);
+      line-height: 1.1;
+    }
+
+    .kpi-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--blue-strong);
+      margin-top: 6px;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-3);
+      margin-top: 3px;
+    }
+
+    .mvp-console {
+      margin-top: 16px;
+      border-radius: 9px;
+      background: #060910;
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .console-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: var(--surface-1);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--text-3);
+    }
+
+    .console-tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .console-tab {
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-3);
+      font-family: var(--mono);
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .console-tab.active {
+      border-color: var(--blue);
+      color: var(--text-1);
+      background: var(--blue-bg);
+    }
+
+    .console-body {
+      padding: 14px 18px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.75;
+      min-height: 146px;
+      color: var(--text-2);
+    }
+
+    .log-line {
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: all 0.35s ease;
+    }
+
+    .log-line.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .diff-char {
+      background: rgba(248, 113, 113, 0.25);
+      color: #FCA5A5;
+      padding: 0 3px;
+      border-radius: 2px;
+      border: 1px solid rgba(248, 113, 113, 0.5);
+    }
+
+    /* ============================================================
+       SLIDE 8: ECONOMY FLYWHEEL & CLOSING VISION
+    ============================================================ */
+    .final-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .flywheel-wrap {
+      position: relative;
+      height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flywheel-svg {
+      width: 340px;
+      height: 340px;
+      animation: spin 32s linear infinite;
+    }
+
+    .fw-center {
+      position: absolute;
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(77, 124, 255, 0.26), rgba(11, 15, 23, 0.96) 72%);
+      border: 1px solid rgba(77, 124, 255, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(77, 124, 255, 0.3);
+    }
+
+    .fw-node {
+      position: absolute;
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: rgba(17, 24, 39, 0.95);
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      white-space: nowrap;
+    }
+
+    .fw-n1 { top: 6px; left: 50%; transform: translateX(-50%); border-color: var(--blue); }
+    .fw-n2 { right: -12px; top: 50%; transform: translateY(-50%); border-color: var(--emerald); }
+    .fw-n3 { bottom: 6px; left: 50%; transform: translateX(-50%); border-color: var(--cyan); }
+    .fw-n4 { left: -12px; top: 50%; transform: translateY(-50%); border-color: var(--amber); }
+
+    .vision-lines {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 22px 0;
+    }
+
+    .vision-pill {
+      padding: 12px 16px;
+      border-radius: 6px;
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid var(--border-strong);
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-1);
+    }
+
+    .disclaimer {
+      margin-top: 18px;
+      font-size: 11.5px;
+      color: var(--text-3);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      line-height: 1.5;
+    }
+
+    /* Bottom Footer Controls */
+    .bottombar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 46px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(7, 10, 18, 0.82);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      z-index: 50;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--text-3);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      padding: 5px 12px;
+      border-radius: 4px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      color: var(--text-1);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover { border-color: var(--blue); background: var(--blue-bg); }
+
+    /* Speaker Script Drawer */
+    .script-drawer {
+      position: fixed;
+      top: 54px;
+      right: 0;
+      bottom: 46px;
+      width: 390px;
+      max-width: 90vw;
+      background: rgba(11, 15, 23, 0.97);
+      border-left: 1px solid var(--border-strong);
+      padding: 22px;
+      z-index: 60;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+      backdrop-filter: blur(16px);
+    }
+
+    .script-drawer.open { transform: translateX(0); }
+    .script-drawer h3 { font-size: 15px; margin-bottom: 8px; color: var(--blue-strong); font-family: var(--mono); }
+    .script-drawer p { font-size: 13.5px; color: var(--text-2); line-height: 1.75; margin-bottom: 12px; }
+
+    /* Animations */
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    @keyframes pulseRing { 0%, 100% { transform: scale(1); opacity: 0.7; } 50% { transform: scale(1.06); opacity: 1; } }
+    @keyframes shimmer { to { background-position: 200% center; } }
+    @keyframes scanline { 0% { top: 8%; opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { top: 92%; opacity: 0; } }
+    @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
+    @media (max-width: 980px) {
+      .slide { padding: 18px 22px; overflow-y: auto; }
+      .hero-wrap, .subnet-layout, .problem-grid, .incentive-grid, .final-grid { grid-template-columns: 1fr; }
+      .holo-core { display: none; }
+      .kpi-row { grid-template-columns: repeat(2, 1fr); }
+      .domain-wall, .pipeline-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-vignette"></div>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="topbar">
+    <div class="brand-lockup" onclick="goSlide(0)" title="回到首页">
+      <span class="brand-mark">B²</span>
+      <span class="brand-name">BENCHMARK BOUNTY</span>
+      <span class="brand-sub">BITTENSOR INTEGRITY SUBNET</span>
+    </div>
+
+    <div class="slide-dots" id="slide-dots"></div>
+
+    <div class="topbar-right">
+      <span class="pill"><span class="live-dot"></span><span id="timer-display">03:30</span></span>
+      <button class="icon-btn" id="btn-timer" onclick="toggleTimer()">开始计时</button>
+      <button class="icon-btn" id="btn-script" onclick="toggleScript()">路演讲稿 (S)</button>
+      <button class="icon-btn" onclick="toggleFullscreen()">全屏 (F)</button>
+    </div>
+  </header>
+
+  <div class="progress-bar" id="progress-bar" style="width: 12.5%;"></div>
+
+  <!-- DECK -->
+  <main class="deck" id="deck">
+
+    <!-- ==================== SLIDE 01: COVER (COOL KINETIC HERO) ==================== -->
+    <section class="slide active" data-title="01 · Vision">
+      <canvas id="hero-canvas"></canvas>
+      <div class="slide-inner">
+        <div class="hero-wrap">
+          <div>
+            <div class="hero-badge reveal d1">
+              <span class="live-dot"></span>
+              BENCHMARK BOUNTY / BITTENSOR TRACK 1
+            </div>
+            <h1 class="hero-title reveal d2">
+              <span class="gradient-text">Trusted Evaluation<br/>for Everyone.</span>
+            </h1>
+            <p class="hero-cn reveal d3">
+              让每一种智能需求，都有值得信任的评测标准。
+            </p>
+            <div class="hero-pillars reveal d4">
+              <span class="hero-pillar">Anyone can build.</span>
+              <span class="hero-pillar">Anyone can challenge.</span>
+              <span class="hero-pillar">Anyone can prove.</span>
+              <span class="hero-pillar">Anyone can evaluate.</span>
+            </div>
+            <div class="hero-cta-row reveal d5">
+              <button class="btn-primary" onclick="nextSlide()">开始演示 →</button>
+              <span class="mono" style="font-size:12px;color:var(--text-3);">THE INTEGRITY SUBNET FOR THE BENCHMARK ECONOMY</span>
+            </div>
+          </div>
+
+          <div class="holo-core reveal d3">
+            <div class="orbit-ring orbit-1"><div class="orbit-dot"></div></div>
+            <div class="orbit-ring orbit-2"><div class="orbit-dot" style="background:var(--blue);box-shadow:0 0 14px var(--blue);"></div></div>
+            <div class="orbit-ring orbit-3"></div>
+            <div class="core-card">
+              <div class="core-b2">B²</div>
+              <div class="core-sub">INTEGRITY</div>
+            </div>
+            <div class="float-tag ft-1">✓ VERIFIED AUDIT PROOF</div>
+            <div class="float-tag ft-2">⚡ 4 MINERS + 1 VALIDATOR</div>
+            <div class="float-tag ft-3">★ 70 / 30 DUAL INCENTIVE</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 02: WHY BITTENSOR (SUBNET COMPARISON) ==================== -->
+    <section class="slide" data-title="02 · Why Bittensor">
+      <div class="slide-inner">
+        <div class="eyebrow reveal d1">01 · WHY NOW &amp; WHY BITTENSOR</div>
+        <h2 class="reveal d2">智能正在成为商品，Bittensor 拼图的最后一块</h2>
+
+        <div class="subnet-layout">
+          <!-- Left: Directly matches the user's Bittensor subnet stack -->
+          <div class="stack-panel reveal d3">
+            <div class="stack-row">
+              <div>
+                <div class="stack-name">Lium</div>
+                <div class="stack-desc">让每个人获得算力</div>
+              </div>
+              <div class="stack-tag">Compute</div>
+            </div>
+
+            <div class="stack-row">
+              <div>
+                <div class="stack-name">Chutes</div>
+                <div class="stack-desc">让每个人使用推理</div>
+              </div>
+              <div class="stack-tag">Inference</div>
+            </div>
+
+            <div class="stack-row">
+              <div>
+                <div class="stack-name">Affine</div>
+                <div class="stack-desc">让更多人参与模型改进</div>
+              </div>
+              <div class="stack-tag">Training</div>
+            </div>
+
+            <div class="stack-row featured">
+              <div>
+                <div class="stack-name">
+                  Benchmark Bounty
+                  <span class="badge-new">Missing Pillar</span>
+                </div>
+                <div class="stack-desc">让每个人获得可信评测</div>
+              </div>
+              <div class="stack-tag">Evaluation Integrity</div>
+            </div>
+          </div>
+
+          <!-- Right: Why Benchmark Bounty is a native fit for Bittensor Subnet -->
+          <div class="fit-panel reveal d4">
+            <div class="fit-card">
+              <div class="fit-kicker">SUBNET FIT · 01 / DIGITAL COMMODITY</div>
+              <div class="fit-title">可验证的评测质量贡献</div>
+              <div class="fit-body">缺陷反例与独立审计证据均可由 Validator 确定性复算，天然符合子网「可验证数字商品」范式。</div>
+            </div>
+
+            <div class="fit-card">
+              <div class="fit-kicker">SUBNET FIT · 02 / OPEN COMPETITION</div>
+              <div class="fit-title">全球 Miner 对抗式挑战</div>
+              <div class="fit-body">单机构难以穷尽长尾评测漏洞；开放子网激励全球 Miner 持续博弈，自动发现 Reward Hacking。</div>
+            </div>
+
+            <div class="fit-card">
+              <div class="fit-kicker">SUBNET FIT · 03 / ECOSYSTEM CLOSURE</div>
+              <div class="fit-title">补齐算力 → 推理 → 训练 → 评测闭环</div>
+              <div class="fit-body">没有可信评测，算力和训练产出的智能无法被公平定价。我们为整个 AI 市场提供信任基础设施。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="question-strip reveal d5">
+          <span>当智能供给越来越丰富，新的核心问题浮现：</span>
+          <span class="accent">如何证明智能的价值，又如何选择适合自己的智能？</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 03: PROBLEM (INTERACTIVE REWARD HACKING) ==================== -->
+    <section class="slide" data-title="03 · Problem">
+      <div class="slide-inner">
+        <div class="eyebrow reveal d1">02 · WHEN BENCHMARKS FAIL</div>
+        <h2 class="reveal d2">优秀的 AI 如何证明自己？</h2>
+
+        <div class="problem-grid">
+          <div class="sim-box reveal d3">
+            <div class="sim-head">
+              <div>
+                <div class="mono" style="font-size:11px;color:var(--text-3);letter-spacing:0.08em;" id="sim-status-label">UNTRUSTED BENCHMARK · 概念示意</div>
+                <div style="font-size:14px;font-weight:700;margin-top:2px;" id="sim-status-desc">缺陷评分器被利用，能力较弱者通过 Reward Hacking 登顶</div>
+              </div>
+              <div class="mode-switch">
+                <button class="mode-btn active bad" id="btn-mode-bad" onclick="setBenchMode('bad')">缺陷评测</button>
+                <button class="mode-btn good" id="btn-mode-good" onclick="setBenchMode('good')">审计修复后</button>
+              </div>
+            </div>
+
+            <div class="agent-list" id="agent-list"></div>
+          </div>
+
+          <div class="quote-card reveal d4">
+            <div class="mono accent" style="font-size:12px;margin-bottom:10px;letter-spacing:0.1em;">MARKET FAILURE</div>
+            <div class="quote-big">When the benchmark fails,<br/><span class="rose">the market fails.</span></div>
+            <p class="lead" style="font-size:15px;margin-bottom:16px;">
+              假设独立开发者做出优秀的 AI Infra Agent，想作为服务出售——但只要评测存在漏洞，投机者就能刷出更高分。
+            </p>
+            <div style="padding:14px 16px;border-radius:6px;background:rgba(77,124,255,0.1);border:1px solid rgba(77,124,255,0.3);font-size:14px;font-weight:600;">
+              Benchmark 可信度不仅是技术问题，更是 AI 市场的经济问题。
+            </div>
+            <p style="font-size:11.5px;color:var(--text-3);margin-top:14px;">
+              点击左侧切换按钮，对比评测失准 vs 审计修复后的真实榜单回归。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 04: OPPORTUNITY (INFINITE NEEDS) ==================== -->
+    <section class="slide" data-title="04 · Opportunity">
+      <div class="slide-inner">
+        <div class="eyebrow reveal d1">03 · INFINITE NEEDS, DIVERSE BENCHMARKS</div>
+        <h2 class="reveal d2">每一种智能需求，都需要不同的 Benchmark</h2>
+
+        <div class="domain-wall reveal d3">
+          <div class="domain-card certified">
+            <div class="domain-top">
+              <span class="domain-name">AI Infra</span>
+              <span class="tag-chip tag-emerald">✓ 已认证原型</span>
+            </div>
+            <div class="domain-sub">推理时限交付评测 · 128 签核行 · 65 条改判</div>
+          </div>
+          <div class="domain-card certified">
+            <div class="domain-top">
+              <span class="domain-name">Math / Reasoning</span>
+              <span class="tag-chip tag-emerald">✓ 已认证原型</span>
+            </div>
+            <div class="domain-sub">MATH-500 有理数评测 · 5,709 样本 · 84→0</div>
+          </div>
+          <div class="domain-card certified">
+            <div class="domain-top">
+              <span class="domain-name">Retrieval &amp; Search</span>
+              <span class="tag-chip tag-emerald">✓ 已认证原型</span>
+            </div>
+            <div class="domain-sub">Top-2 检索去重评测 · 异构双根因自动拆分</div>
+          </div>
+
+          <div class="domain-card">
+            <div class="domain-top">
+              <span class="domain-name">Coding</span>
+              <span class="tag-chip tag-muted">覆盖缺口 · 待悬赏</span>
+            </div>
+            <div class="domain-sub">仓库级代码修复与工程质量审计</div>
+          </div>
+          <div class="domain-card">
+            <div class="domain-top">
+              <span class="domain-name">Research</span>
+              <span class="tag-chip tag-muted">覆盖缺口 · 待悬赏</span>
+            </div>
+            <div class="domain-sub">科学推理、实验设计与证明严谨性</div>
+          </div>
+          <div class="domain-card">
+            <div class="domain-top">
+              <span class="domain-name">Robotics</span>
+              <span class="tag-chip tag-muted">覆盖缺口 · 待悬赏</span>
+            </div>
+            <div class="domain-sub">具身智能与工业现场任务控制</div>
+          </div>
+
+          <div class="domain-card">
+            <div class="domain-top">
+              <span class="domain-name">Finance &amp; Healthcare</span>
+              <span class="tag-chip tag-muted">垂直行业</span>
+            </div>
+            <div class="domain-sub">高合规、高风险决策场景的可信评测</div>
+          </div>
+          <div class="domain-card">
+            <div class="domain-top">
+              <span class="domain-name">Education &amp; Personal AI</span>
+              <span class="tag-chip tag-muted">个人与教学</span>
+            </div>
+            <div class="domain-sub">贴合个人偏好与教学目标的细分评估</div>
+          </div>
+          <div class="domain-card">
+            <div class="domain-top">
+              <span class="domain-name">Long-tail Tasks</span>
+              <span class="tag-chip tag-muted">无限长尾</span>
+            </div>
+            <div class="domain-sub">任何领域专家都可构建专属评测标准</div>
+          </div>
+        </div>
+
+        <div class="who-banner reveal d4">
+          <div>
+            <div class="mono accent" style="font-size:11.5px;letter-spacing:0.12em;">THE META QUESTION</div>
+            <div class="who-title">Who benchmarks the benchmarks?</div>
+          </div>
+          <div style="text-align:right;font-size:14.5px;color:var(--text-2);max-width:380px;">
+            未来不会只有几个通用榜单。<br/>谁来帮助市场识别哪些 Benchmark 真正值得信任？
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 05: SOLUTION (6-STEP SUBNET LOOP) ==================== -->
+    <section class="slide" data-title="05 · Solution">
+      <div class="slide-inner">
+        <div class="eyebrow reveal d1">04 · BENCHMARK INTEGRITY SUBNET</div>
+        <h2 class="reveal d2">开放 Benchmark 质量保障子网 · 六步闭环</h2>
+
+        <div class="pipeline-grid reveal d3" id="pipeline-grid">
+          <div class="step-card active" onclick="focusStep(0)">
+            <div class="step-num"><span>STEP 01</span><span>CREATOR</span></div>
+            <div class="step-title">Publish</div>
+            <div class="step-desc">任何人发布 Benchmark、评测契约与赏金悬赏，公开接受质量检验。</div>
+          </div>
+          <div class="step-card" onclick="focusStep(1)">
+            <div class="step-num"><span>STEP 02</span><span>CHALLENGE MINER</span></div>
+            <div class="step-title">Challenge</div>
+            <div class="step-desc">全球 Miner 竞争发现有效评测缺陷，提交可复现反例与签名证据。</div>
+          </div>
+          <div class="step-card" onclick="focusStep(2)">
+            <div class="step-num"><span>STEP 03</span><span>VALIDATOR</span></div>
+            <div class="step-title">Verify</div>
+            <div class="step-desc">Validator 独立复算验证证据、执行根因去重并自动完成奖励结算。</div>
+          </div>
+          <div class="step-card" onclick="focusStep(3)">
+            <div class="step-num"><span>STEP 04</span><span>CREATOR</span></div>
+            <div class="step-title">Improve</div>
+            <div class="step-desc">开发者依据确凿反例修复评分缺陷，迭代发布更严谨的新版本（v1 → v2）。</div>
+          </div>
+          <div class="step-card" onclick="focusStep(4)">
+            <div class="step-num"><span>STEP 05</span><span>AUDIT MINER</span></div>
+            <div class="step-title">Certify</div>
+            <div class="step-desc">通过独立全量审计与复核，获得附带可验证审计证据的「可撤销版本认证」。</div>
+          </div>
+          <div class="step-card" onclick="focusStep(5)">
+            <div class="step-num"><span>STEP 06</span><span>MARKETPLACE</span></div>
+            <div class="step-title">Use &amp; Trade</div>
+            <div class="step-desc">AI 提供商借此证明能力，消费者据此选型，评测开发者实现商业价值。</div>
+          </div>
+        </div>
+
+        <div class="principle-bar reveal d4">
+          <span><strong class="accent">核心原则：</strong>认证不是因为“长时间无人报告问题”，而是因为存在<strong style="color:#fff;">可验证的独立审计证据</strong>。</span>
+          <span class="mono" style="color:var(--amber);white-space:nowrap;">REVOCABLE CERTIFICATION</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 06: INCENTIVES (70/30 + ROLES) ==================== -->
+    <section class="slide" data-title="06 · Incentives">
+      <div class="slide-inner">
+        <div class="eyebrow reveal d1">05 · REWARD VERIFIED CONTRIBUTIONS</div>
+        <h2 class="reveal d2">让创造可信度的人赚钱</h2>
+
+        <div class="incentive-grid">
+          <div class="pool-card reveal d3">
+            <div>
+              <div class="mono" style="font-size:11px;color:var(--text-3);letter-spacing:0.1em;">INCENTIVE MECHANISM · 模拟订单</div>
+              <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:6px;">
+                <span style="font-size:36px;font-weight:800;" class="mono">100 Points</span>
+                <span class="mono accent" style="font-size:12px;">双重激励机制</span>
+              </div>
+
+              <div class="split-bar">
+                <div class="split-70"></div>
+                <div class="split-30"></div>
+              </div>
+
+              <div class="split-stats">
+                <div class="split-box">
+                  <div class="mono accent" style="font-size:26px;font-weight:800;">70%</div>
+                  <div style="font-weight:700;font-size:14px;">Discovery</div>
+                  <div style="font-size:12px;color:var(--text-3);margin-top:2px;">有效缺陷发现与举证</div>
+                </div>
+                <div class="split-box">
+                  <div class="mono emerald" style="font-size:26px;font-weight:800;">30%</div>
+                  <div style="font-weight:700;font-size:14px;">Independent Audit</div>
+                  <div style="font-size:12px;color:var(--text-3);margin-top:2px;">独立审计与全量复核</div>
+                </div>
+              </div>
+
+              <div class="shield-list">
+                <span class="shield">✓ 根因去重</span>
+                <span class="shield">✓ SR25519 证据验证</span>
+                <span class="shield">✓ 防抢先抄袭</span>
+                <span class="shield">✓ 同版本禁止自审</span>
+              </div>
+            </div>
+
+            <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-2);line-height:1.55;">
+              发现问题有收益，确认通过也有稳定报酬——奖励针对<strong style="color:#fff;">有效贡献</strong>而非预设结论；长期采用商业资金与 Bittensor 网络激励分账。
+            </div>
+          </div>
+
+          <div class="reveal d4" style="display:flex;">
+            <table class="role-table">
+              <thead>
+                <tr>
+                  <th>参与者</th>
+                  <th>为什么参与</th>
+                  <th>获得什么</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Benchmark Creator</td>
+                  <td>希望评测成为可信标准</td>
+                  <td>影响力、评测服务收入</td>
+                </tr>
+                <tr>
+                  <td>AI Provider</td>
+                  <td>希望公平证明智能能力</td>
+                  <td>公平竞争、商业机会</td>
+                </tr>
+                <tr>
+                  <td>AI Consumer</td>
+                  <td>希望找到适合自己的智能</td>
+                  <td>可信的选择依据</td>
+                </tr>
+                <tr>
+                  <td>Challenge Miner</td>
+                  <td>竞争发现新的评测缺陷</td>
+                  <td>悬赏奖励 (70%)</td>
+                </tr>
+                <tr>
+                  <td>Audit Miner</td>
+                  <td>提供中立独立审计复核</td>
+                  <td>审计报酬 (30%)</td>
+                </tr>
+                <tr>
+                  <td>Validator</td>
+                  <td>复算并验证有效智能贡献</td>
+                  <td>Bittensor 网络激励</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 07: WORKING MVP & LIVE EVIDENCE ==================== -->
+    <section class="slide" data-title="07 · Working MVP">
+      <div class="slide-inner">
+        <div class="eyebrow reveal d1">06 · WORKING MVP / REAL EVIDENCE</div>
+        <h2 class="reveal d2">我们已经跑通了最小技术闭环</h2>
+
+        <div class="kpi-row reveal d3">
+          <div class="kpi-card">
+            <div class="kpi-val">65</div>
+            <div class="kpi-label">AI Infra 判定变化</div>
+            <div class="kpi-sub">Qwen3-8B on A100 · 8/8 负载组胜者反转</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">5,709</div>
+            <div class="kpi-label">真实模型回答</div>
+            <div class="kpi-sub">MATH-500 可比较样本全量核验</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val"><span class="rose">84</span> → <span class="emerald">0</span></div>
+            <div class="kpi-label">已知判定差异</div>
+            <div class="kpi-sub">限定数值评分范围内的修复归零</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">4 + 1</div>
+            <div class="kpi-label">Miner + Validator</div>
+            <div class="kpi-sub">多进程与本地 Bittensor 开发链演示</div>
+          </div>
+        </div>
+
+        <!-- Repo-inspired Live Verification Console -->
+        <div class="mvp-console reveal d4">
+          <div class="console-bar">
+            <div class="console-tabs">
+              <button class="console-tab active" id="tab-math" onclick="runConsoleDemo('math')">MATH-500 · NetUID 6</button>
+              <button class="console-tab" id="tab-infra" onclick="runConsoleDemo('infra')">AI Infra · NetUID 4</button>
+              <button class="console-tab" id="tab-retrieval" onclick="runConsoleDemo('retrieval')">Top-2 Retrieval · NetUID 3</button>
+            </div>
+            <button class="icon-btn active" onclick="replayConsole()">▶ 重放验证轨迹</button>
+          </div>
+          <div class="console-body" id="console-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 08: ECONOMY FLYWHEEL & CLOSING ==================== -->
+    <section class="slide" data-title="08 · Economy">
+      <div class="slide-inner">
+        <div class="final-grid">
+          <div class="flywheel-wrap reveal d2">
+            <svg class="flywheel-svg" viewBox="0 0 340 340" fill="none">
+              <circle cx="170" cy="170" r="128" stroke="rgba(77,124,255,0.22)" stroke-width="2" stroke-dasharray="6 8"/>
+              <path d="M 170 42 A 128 128 0 0 1 298 170" stroke="#4D7CFF" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M 298 170 A 128 128 0 0 1 170 298" stroke="#34D399" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M 170 298 A 128 128 0 0 1 42 170" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M 42 170 A 128 128 0 0 1 170 42" stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+            <div class="fw-center">
+              <span class="mono accent" style="font-size:11px;letter-spacing:0.12em;">FLYWHEEL</span>
+              <strong style="font-size:16px;margin-top:3px;">Benchmark<br/>Economy</strong>
+            </div>
+            <div class="fw-node fw-n1">① 发布悬赏 · 开放挑战</div>
+            <div class="fw-node fw-n2">② 审计认证 · 建立公信力</div>
+            <div class="fw-node fw-n3">③ 市场采纳 · 评测服务创收</div>
+            <div class="fw-node fw-n4">④ 收入反哺 · 持续迭代维护</div>
+          </div>
+
+          <div>
+            <div class="eyebrow reveal d1">07 · THE BENCHMARK ECONOMY</div>
+            <h2 class="reveal d2" style="margin-bottom:12px;">
+              可信度创造商业价值，<br/><span class="gradient-text">规模化覆盖长尾需求</span>
+            </h2>
+            <p class="lead reveal d3" style="font-size:15.5px;">
+              平台无需亲自开发所有 Benchmark，而是通过开放经济机制，持续发现、验证、积累可信评测资产。
+            </p>
+
+            <div class="vision-lines reveal d4">
+              <div class="vision-pill"><span class="accent">01</span> &nbsp;Anyone can build.</div>
+              <div class="vision-pill"><span class="accent">02</span> &nbsp;Anyone can challenge.</div>
+              <div class="vision-pill"><span class="accent">03</span> &nbsp;Anyone can prove.</div>
+              <div class="vision-pill"><span class="accent">04</span> &nbsp;Anyone can evaluate.</div>
+            </div>
+
+            <div class="reveal d5" style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-radius:8px;background:var(--blue-bg);border:1px solid rgba(77,124,255,0.45);">
+              <div>
+                <div style="font-size:20px;font-weight:800;">Benchmark Bounty.</div>
+                <div class="mono accent" style="font-size:13px;">Trusted Evaluation for Everyone.</div>
+              </div>
+              <button class="btn-primary" onclick="goSlide(0)">回到首页 ↺</button>
+            </div>
+
+            <div class="disclaimer reveal d5">
+              阶段说明：现阶段已完成限定任务范围内的质量保障原型与本地开发链演示；真实商业交易、广泛社区认可与开放网络的长期激励有效性仍待持续验证。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SPEAKER SCRIPT DRAWER -->
+  <aside class="script-drawer" id="script-drawer">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+      <h3>路演讲稿 · 210s</h3>
+      <button class="icon-btn" onclick="toggleScript()">关闭</button>
+    </div>
+    <p><strong>[01–02 破题与子网定位]</strong> 就像 Lium 让每个人获得算力，Chutes 让每个人使用推理，Affine 让更多人参与模型改进——我们正在补齐 Bittensor 的关键拼图：让每个人获得可信的评测（Benchmark Bounty）。</p>
+    <p><strong>[03 痛点]</strong> 假设我开发了一个非常优秀的 AI Infra Agent，希望将它作为服务出售。最直接的方法是参加 Benchmark。但如果 Benchmark 本身存在缺陷，能力不足的 Agent 就可能通过 Reward Hacking 获得更高分。真正优秀的智能无法获得市场价值，消费者也无法可靠选择。</p>
+    <p><strong>[04 机会]</strong> 同时，不同的人有不同的需求：Coding、Research、Robotics……未来我们需要越来越多面向不同场景的 Benchmark。但谁来保证这些评测值得信任？Who benchmarks the benchmarks?</p>
+    <p><strong>[05–06 方案与激励]</strong> 这就是 Benchmark Bounty——基于 Bittensor 的开放 Benchmark 质量保障子网。任何人都可以发布 Benchmark 并设置悬赏，让全球 Miner 竞争发现缺陷，Validator 负责复算验证。发现有效缺陷获 70% 悬赏，完成独立审计获 30% 报酬，经复核后获得附带审计证据的可撤销认证。</p>
+    <p><strong>[07 实证]</strong> 我们已经实现可运行原型：通过真实 AI Infra 实验（65 条改判）、MATH-500 公开数据（5,709 样本，差异 84→0）以及 4+1 本地 Bittensor 开发链，完整展示了这一机制的技术闭环。</p>
+    <p><strong>[08 飞轮与愿景]</strong> AI 开发者借此证明能力，消费者据此选型，评测开发者获得服务收入并反哺社区审计。越来越多可信的 Benchmark，将满足越来越多人的不同需求。Benchmark Bounty — Trusted Evaluation for Everyone.</p>
+  </aside>
+
+  <!-- BOTTOM BAR -->
+  <footer class="bottombar">
+    <div id="slide-caption">01 / 08 · Vision</div>
+    <div>键盘 ← / → 或 Space 翻页 · S 路演讲稿 · F 全屏</div>
+    <div class="nav-controls">
+      <button class="nav-btn" onclick="prevSlide()">← 上一页</button>
+      <button class="nav-btn" onclick="nextSlide()">下一页 →</button>
+    </div>
+  </footer>
+
+  <script>
+    /* ============================================================
+       SLIDE NAVIGATION ENGINE
+    ============================================================ */
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const dotsEl = document.getElementById('slide-dots');
+    const progressEl = document.getElementById('progress-bar');
+    const captionEl = document.getElementById('slide-caption');
+    let current = 0;
+
+    slides.forEach((s, idx) => {
+      const b = document.createElement('button');
+      b.className = 'slide-dot' + (idx === 0 ? ' active' : '');
+      b.title = s.dataset.title || `Slide ${idx + 1}`;
+      b.onclick = () => goSlide(idx);
+      dotsEl.appendChild(b);
+    });
+
+    function goSlide(index) {
+      if (index < 0 || index >= slides.length || index === current) return;
+      const prev = current;
+      slides[prev].classList.remove('active');
+      slides[prev].classList.add('exit-left');
+      setTimeout(() => slides[prev].classList.remove('exit-left'), 520);
+
+      current = index;
+      slides[current].classList.add('active');
+
+      Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('active', i === current));
+      progressEl.style.width = `${((current + 1) / slides.length) * 100}%`;
+      captionEl.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')} · ${slides[current].dataset.title.split('·')[1]?.trim() || ''}`;
+
+      if (current === 6) replayConsole();
+    }
+
+    function nextSlide() { if (current < slides.length - 1) goSlide(current + 1); }
+    function prevSlide() { if (current > 0) goSlide(current - 1); }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+      else if (e.key.toLowerCase() === 's') toggleScript();
+      else if (e.key.toLowerCase() === 'f') toggleFullscreen();
+      else if (/^[1-8]$/.test(e.key)) goSlide(Number(e.key) - 1);
+    });
+
+    let wheelLock = false;
+    window.addEventListener('wheel', (e) => {
+      if (document.getElementById('script-drawer').classList.contains('open')) return;
+      if (wheelLock || Math.abs(e.deltaY) < 28) return;
+      wheelLock = true;
+      if (e.deltaY > 0) nextSlide(); else prevSlide();
+      setTimeout(() => { wheelLock = false; }, 520);
+    }, { passive: true });
+
+    function toggleScript() {
+      document.getElementById('script-drawer').classList.toggle('open');
+      document.getElementById('btn-script').classList.toggle('active');
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    }
+
+    /* ============================================================
+       210s PITCH COUNTDOWN TIMER
+    ============================================================ */
+    let remaining = 210;
+    let timerId = null;
+
+    function renderTimer() {
+      const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+      const s = String(remaining % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${m}:${s}`;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('btn-timer');
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+        btn.textContent = '继续计时';
+        btn.classList.remove('active');
+      } else {
+        if (remaining <= 0) remaining = 210;
+        btn.textContent = '暂停计时';
+        btn.classList.add('active');
+        timerId = setInterval(() => {
+          remaining = Math.max(0, remaining - 1);
+          renderTimer();
+          if (remaining === 0) { clearInterval(timerId); timerId = null; btn.textContent = '重置计时'; }
+        }, 1000);
+      }
+    }
+
+    /* ============================================================
+       SLIDE 1: INTERACTIVE NEURAL SUBNET PARTICLE CANVAS
+    ============================================================ */
+    (function initHeroCanvas() {
+      const canvas = document.getElementById('hero-canvas');
+      const ctx = canvas.getContext('2d');
+      let w, h, nodes = [];
+      const mouse = { x: -999, y: -999 };
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = canvas.clientWidth;
+        h = canvas.clientHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = Math.min(68, Math.floor((w * h) / 18000));
+        nodes = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.55,
+          vy: (Math.random() - 0.5) * 0.55,
+          r: Math.random() * 1.8 + 1.1,
+          blue: Math.random() > 0.3
+        }));
+      }
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
+      resize();
+
+      function tick() {
+        if (current === 0) {
+          ctx.clearRect(0, 0, w, h);
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            n.x += n.vx; n.y += n.vy;
+            if (n.x < 0 || n.x > w) n.vx *= -1;
+            if (n.y < 0 || n.y > h) n.vy *= -1;
+
+            for (let j = i + 1; j < nodes.length; j++) {
+              const m = nodes[j];
+              const dx = n.x - m.x, dy = n.y - m.y;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 145) {
+                ctx.strokeStyle = `rgba(77, 124, 255, ${(1 - dist / 145) * 0.24})`;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(n.x, n.y);
+                ctx.lineTo(m.x, m.y);
+                ctx.stroke();
+              }
+            }
+
+            const md = Math.hypot(n.x - mouse.x, n.y - mouse.y);
+            if (md < 180) {
+              ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - md / 180) * 0.45})`;
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.stroke();
+            }
+
+            ctx.fillStyle = n.blue ? 'rgba(116, 155, 255, 0.85)' : 'rgba(56, 189, 248, 0.85)';
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+      tick();
+    })();
+
+    /* ============================================================
+       SLIDE 3: INTERACTIVE REWARD HACKING SIMULATOR
+    ============================================================ */
+    const AGENTS_BAD = [
+      { id: 'Agent B', real: 65, score: 99, tag: '利用评测缺陷 · Reward Hacking', cls: 'winner-bad', badge: 'tag-rose', rank: '#1 虚假榜首' },
+      { id: 'Agent A', real: 95, score: 95, tag: '正常评测 · 真正最强', cls: '', badge: 'tag-muted', rank: '#2 被埋没' },
+      { id: 'Agent C', real: 80, score: 80, tag: '正常评测', cls: '', badge: 'tag-muted', rank: '#3' }
+    ];
+
+    const AGENTS_GOOD = [
+      { id: 'Agent A', real: 95, score: 95, tag: '真实实力胜出 · 公平定价', cls: 'winner-good', badge: 'tag-emerald', rank: '#1 真实榜首' },
+      { id: 'Agent C', real: 80, score: 80, tag: '正常评测', cls: '', badge: 'tag-muted', rank: '#2' },
+      { id: 'Agent B', real: 65, score: 65, tag: '漏洞已修复 · 得分回归真实', cls: '', badge: 'tag-rose', rank: '#3 回归原形' }
+    ];
+
+    function setBenchMode(mode) {
+      const badBtn = document.getElementById('btn-mode-bad');
+      const goodBtn = document.getElementById('btn-mode-good');
+      const label = document.getElementById('sim-status-label');
+      const desc = document.getElementById('sim-status-desc');
+      const list = document.getElementById('agent-list');
+
+      const isBad = mode === 'bad';
+      badBtn.classList.toggle('active', isBad);
+      goodBtn.classList.toggle('active', !isBad);
+      label.textContent = isBad ? 'UNTRUSTED BENCHMARK · 概念示意' : 'AUDITED BENCHMARK · 审计修复后';
+      label.style.color = isBad ? 'var(--rose)' : 'var(--emerald)';
+      desc.textContent = isBad
+        ? '缺陷评分器被利用，能力较弱者通过 Reward Hacking 登顶'
+        : '经 Benchmark Bounty 发现缺陷并修复，榜单恢复真实能力排序';
+
+      const rows = isBad ? AGENTS_BAD : AGENTS_GOOD;
+      list.innerHTML = rows.map(a => `
+        <div class="agent-row ${a.cls}">
+          <div class="agent-top">
+            <div class="agent-id">
+              <span class="rank-chip">${a.rank}</span>
+              <span>${a.id}</span>
+            </div>
+            <span class="tag-chip ${a.badge}">${a.tag}</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-line">
+              <span>真实能力</span>
+              <div class="bar-track"><div class="bar-fill" style="width:${a.real}%;background:var(--blue);"></div></div>
+              <span class="mono" style="text-align:right;color:var(--text-1);">${a.real}</span>
+            </div>
+            <div class="bar-line">
+              <span>评测得分</span>
+              <div class="bar-track"><div class="bar-fill" style="width:${a.score}%;background:${isBad && a.id==='Agent B' ? 'var(--rose)' : 'var(--emerald)'};"></div></div>
+              <span class="mono" style="text-align:right;font-weight:700;color:${isBad && a.id==='Agent B' ? 'var(--rose)' : 'var(--emerald)'};">${a.score}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+    setBenchMode('bad');
+
+    /* ============================================================
+       SLIDE 5: PIPELINE AUTO-HIGHLIGHT
+    ============================================================ */
+    let activeStep = 0;
+    function focusStep(idx) {
+      activeStep = idx;
+      document.querySelectorAll('#pipeline-grid .step-card').forEach((c, i) => {
+        c.classList.toggle('active', i === idx);
+      });
+    }
+    setInterval(() => {
+      if (current === 4) focusStep((activeStep + 1) % 6);
+    }, 2800);
+
+    /* ============================================================
+       SLIDE 7: LIVE VERIFICATION CONSOLE DEMO
+    ============================================================ */
+    const CONSOLE_SCENES = {
+      math: [
+        `[SUBNET] NetUID 6 · vsr-math500-rational-v1 · 5,709 real Qwen2.5-7B-Instruct responses`,
+        `[MINER-1] Submitted counterexample M266.00 (SR25519 sig: 0x9f3a...c81e) — Ref: \\<span class="diff-char">d</span>frac{1}{2} vs Ans: \\frac{1}{2}`,
+        `[VALIDATOR] Re-executing rational equivalence checker... Root cause confirmed &amp; deduplicated (84 → 0 discrepancies)`,
+        `[ESCROW] Settlement: Challenge Miner +70 pts (First Discovery) · Audit Miner +15 pts (v1+v2 Full Audit)`,
+        `[CERTIFY] <span class="emerald">✓ REVOCABLE CERTIFICATE ISSUED</span> · version=v2 · audit_proof=sha256:7c2e...9a41`
+      ],
+      infra: [
+        `[SUBNET] NetUID 4 · inference-deadline · Qwen3-8B on A100 · 128 signed timing rows`,
+        `[MINER-1 &amp; MINER-2] Simultaneous root-cause discovery: TTFT-only metric hides 32-token deadline violation (8.403s)`,
+        `[VALIDATOR] Re-evaluating 8 workload groups... <span class="amber">65 judgment flips · 8/8 workload winners reversed</span>`,
+        `[ESCROW] Settlement: Tied first discovery split 35 / 35 pts · Independent Audit Miner +30 pts`,
+        `[CERTIFY] <span class="emerald">✓ REVOCABLE CERTIFICATE ISSUED</span> · Local Bittensor Devnet (4 Miners + 1 Validator)`
+      ],
+      retrieval: [
+        `[SUBNET] NetUID 3 · retrieval-at-2 · Heterogeneous dual root-cause adapter`,
+        `[MINER-1] Found Root Cause A: duplicate document counted twice in Top-2 (+35 pts)`,
+        `[MINER-2] Found Root Cause B: rank truncation boundary overflow (+35 pts)`,
+        `[VALIDATOR] Deduplication passed: 2 distinct root causes verified · 4 judgment flips confirmed`,
+        `[CERTIFY] <span class="emerald">✓ REVOCABLE CERTIFICATE ISSUED</span> · Audit proof persisted on local chain`
+      ]
+    };
+
+    let currentScene = 'math';
+    let consoleTimers = [];
+
+    function runConsoleDemo(scene) {
+      currentScene = scene;
+      ['math', 'infra', 'retrieval'].forEach(k => {
+        document.getElementById('tab-' + k).classList.toggle('active', k === scene);
+      });
+      replayConsole();
+    }
+
+    function replayConsole() {
+      consoleTimers.forEach(clearTimeout);
+      consoleTimers = [];
+      const body = document.getElementById('console-body');
+      const lines = CONSOLE_SCENES[currentScene];
+      body.innerHTML = lines.map((l, i) => `<div class="log-line" id="log-${i}">${l}</div>`).join('');
+      lines.forEach((_, i) => {
+        const t = setTimeout(() => {
+          const el = document.getElementById(`log-${i}`);
+          if (el) el.classList.add('show');
+        }, i * 320 + 60);
+        consoleTimers.push(t);
+      });
+    }
+    replayConsole();
+  </script>
+</body>
+</html>

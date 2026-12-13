@@ -2,6 +2,10 @@
 
 **EthanXIA** · Bittensor Track 1 · Build a Subnet · 数据与模型评估
 
+[最新路演视频](../../presentation/Benchmark-Bounty.mp4) · [独立演示包](../../presentation/benchmark-bounty-demo.zip) · [参考源码包](../../presentation/BenchmarkBounty-ref.zip)
+
+下载独立演示包，解压后用浏览器打开 `index.html`。运行完整的同单交易流程请按下方步骤启动当前仓库。
+
 **谁来评测 Benchmark？** 一家推理服务可在时限内响应所有请求，却没有一条按时交满买家要求的 32 个 token。我们把评分规则写成可复核的契约，奖励有效的缺陷证据和独立审计。买家能核对证书指向的版本、评分结果与奖励账本。
 
 [可机读的回放结果](replay.json) · [完整回执](../economy/window.json) · [程序](../../subnet/demo.py) · [环境准备](../../subnet/README.md#run-the-evidence-first)
