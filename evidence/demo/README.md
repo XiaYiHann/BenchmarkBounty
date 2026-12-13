@@ -2,7 +2,7 @@
 
 **EthanXIA** · Bittensor Track 1 · Build a Subnet · 数据与模型评估
 
-[最新路演视频](../../presentation/Benchmark-Bounty.mp4) · [独立演示包](../../presentation/benchmark-bounty-demo.zip) · [参考源码包](../../presentation/BenchmarkBounty-ref.zip)
+[最新路演视频](../../showcase/Benchmark-Bounty.mp4) · [独立演示包](../../showcase/benchmark-bounty-demo.zip) · [参考源码包](../../showcase/BenchmarkBounty-ref.zip)
 
 下载独立演示包，解压后用浏览器打开 `index.html`。运行完整的同单交易流程请按下方步骤启动当前仓库。
 
