@@ -340,6 +340,16 @@ def test_verifier_edge_case_regressions():
         {"type": "set_overlap", "actual": "a", "expected": "b", "exact_match": True},
         {"a": [True], "b": [1]},
     ) is False
+    # Unhashable element in actual returns False instead of raising TypeError.
+    for distinct in (True, False):
+        assert specs.eval_rule(
+            {"type": "set_overlap", "actual": "a", "expected": "b", "min_hits": 1, "distinct": distinct},
+            {"a": [{"x": 1}], "b": ["ok"]},
+        ) is False
+    assert specs.eval_rule(
+        {"type": "set_overlap", "actual": "a", "expected": "b", "exact_match": True},
+        {"a": [{"x": 1}], "b": ["ok"]},
+    ) is False
 
 
 @pytest.mark.parametrize(

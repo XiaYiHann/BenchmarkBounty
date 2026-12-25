@@ -1030,15 +1030,15 @@ def eval_rule(rule: dict[str, Any], inp: dict[str, Any], *, engine: str = "canon
             # Tag booleans separately so True/False remain disjoint from 1/0.
             exp_set = {(type(item) is bool, item) for item in expected}
             sliced_keys = [(type(item) is bool, item) for item in sliced]
+            if rule.get("exact_match", False):
+                return set(sliced_keys) == exp_set
+            distinct = rule.get("distinct", True)
+            min_hits = rule.get("min_hits", len(exp_set))
+            if distinct:
+                return len(set(sliced_keys) & exp_set) >= min_hits
+            return sum(1 for item in sliced_keys if item in exp_set) >= min_hits
         except TypeError:
             return False
-        if rule.get("exact_match", False):
-            return set(sliced_keys) == exp_set
-        distinct = rule.get("distinct", True)
-        min_hits = rule.get("min_hits", len(exp_set))
-        if distinct:
-            return len(set(sliced_keys) & exp_set) >= min_hits
-        return sum(1 for item in sliced_keys if item in exp_set) >= min_hits
     if kind == "string_rule":
         actual = inp.get(rule["actual"])
         if not isinstance(actual, str):
