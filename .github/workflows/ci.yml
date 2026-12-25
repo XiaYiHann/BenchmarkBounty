@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: |
+            requirements.txt
+            requirements-dev.txt
+            evidence/requirements.txt
+
+      - name: Install Python 3.12 and dependencies
+        run: |
+          uv venv --python 3.12 .venv
+          uv pip install --python .venv/bin/python -r requirements-dev.txt
+
+      - name: Repository checks and test suite
+        run: make check
+
+      - name: Adversarial security and economic analysis (JSON)
+        run: .venv/bin/python -m subnet.adversarial --json > /dev/null
+
+      - name: Declarative AuditSpec end-to-end smoke test
+        run: |
+          rm -f /tmp/spec-smoke.json
+          .venv/bin/python -m subnet --spec examples/specs/tool_call_json_audit.json --out /tmp/spec-smoke.json
+          .venv/bin/python -m subnet --verify /tmp/spec-smoke.json

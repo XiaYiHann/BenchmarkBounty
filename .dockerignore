@@ -1,0 +1,16 @@
+.git
+.venv
+.scratch
+.local
+AGENTS.md
+promo/public
+node_modules
+**/node_modules
+__pycache__
+**/__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+.ruff_cache
+*.zip
+.DS_Store

@@ -35,6 +35,19 @@ python -m pytest -q tests/test_subnet.py tests/test_infra.py tests/test_economy.
 
 The offline checker replays the signed exchanges, the sealed draw, the version-specific spot checks and the payment rule. It compares the issuer's signed snapshots to the included reader logs. A live comparison with the original chain offers stronger evidence. A different node started from the same genesis produces a different history.
 
+## Global Hackathon modules (`specs`, `node`, `testnet`, `adversarial`)
+
+In addition to the three built-in task adapters and local devnet flow above, four additive modules prepare BenchmarkBounty for custom benchmarks, multi-host Bittensor Testnet operation, and quantitative adversarial review (full summary in [docs/HACKATHON_SUBMISSION.md](../docs/HACKATHON_SUBMISSION.md)):
+
+| Module | Purpose | Example command |
+|---|---|---|
+| [specs.py](specs.py) | Safe declarative JSON `AuditSpec` SDK (`benchmark-bounty-spec/1`, zero `eval`/`exec`, 3 exact-arithmetic deterministic engines) for custom benchmarks | `python -m subnet --spec examples/specs/tool_call_json_audit.json` |
+| [node.py](node.py) | Standalone multi-host TCP `miner` and `validator` daemons reusing v11 signed HTTP auth, `/healthz`, Prometheus `/metrics`, and `--loop` epoch mode | `python -m subnet.node --help` |
+| [testnet.py](testnet.py) | Opt-in `bittensor 11.3.11` Testnet adapter with hard mainnet guard (`FINNEY_GENESIS_HASH` check), `preflight`, signed `bb-node/1` discovery, CRv2 `CommitWeights`, and `--burn-uid0-on-zero` | `python -m subnet.testnet preflight --help` · [runbook](../docs/TESTNET_DEPLOY.md) |
+| [adversarial.py](adversarial.py) | Deterministic hypergeometric spot-check bounds, `8/8` commit–reveal/auth attack checks, Sybil cap invariance, scaling/payload ceiling, UID-0 burn, and dTAO denominator tables | `python -m subnet.adversarial` · [analysis](../docs/INCENTIVE_ANALYSIS.md) |
+
+Showcase specs live at [tool_call_json_audit.json](../examples/specs/tool_call_json_audit.json) (60 LLM tool-calling rows) and [custom_sla_audit.json](../examples/specs/custom_sla_audit.json) (32 multi-stage SLA rows). All existing boundaries remain unchanged: public Testnet `NetUID` registration requires an operator `tTAO` wallet, mainnet is refused, and customer points remain simulated (`real_tokens: false`).
+
 ## Discover a suitable version
 
 ```sh

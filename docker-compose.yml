@@ -1,0 +1,102 @@
+services:
+  workbench:
+    build: .
+    command: ["python", "desk.py", "--host", "0.0.0.0", "--port", "8519", "--db", "/data/bounty.db"]
+    ports:
+      - "8519:8519"
+    volumes:
+      - workbench-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8519/health', timeout=3).read()"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    restart: unless-stopped
+
+  api:
+    build: .
+    # subnet/api.py accepts `--serve PORT` only (no `--host` flag) and binds strictly
+    # to 127.0.0.1 inside the container for local read-only snapshot safety.
+    # On Docker bridge networking, query it inside the container via:
+    #   docker compose exec api python -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8521/v1/summary').read().decode())"
+    # Or run with `network_mode: host` on Linux to reach 127.0.0.1:8521 from the host.
+    command: ["python", "-m", "subnet.api", "--serve", "8521"]
+    read_only: true
+    tmpfs:
+      - /tmp
+    ports:
+      - "127.0.0.1:8521:8521"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8521/v1/summary', timeout=3).read()"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    restart: unless-stopped
+
+  demo:
+    build: .
+    profiles: ["demo"]
+    command: ["python", "-m", "subnet.demo"]
+    healthcheck:
+      disable: true
+
+  adversarial:
+    build: .
+    profiles: ["adversarial"]
+    command: ["python", "-m", "subnet.adversarial"]
+    healthcheck:
+      disable: true
+
+  testnet-miner:
+    build: .
+    profiles: ["testnet-miner"]
+    # Bittensor key hygiene: keep encrypted `coldkey` OFFLINE.
+    # Mount a hotkey-only wallet directory read-only (`<wallet>/hotkeys/<hotkey_name>`
+    # and optionally `coldkeypub.txt`). Export BB_NETUID, BB_EXTERNAL_IP, and
+    # BB_WALLET_DIR before running `docker compose --profile testnet-miner up`.
+    command:
+      - "python"
+      - "-m"
+      - "subnet.node"
+      - "miner"
+      - "--role"
+      - "${BB_MINER_ROLE:-challenger}"
+      - "--slot"
+      - "${BB_MINER_SLOT:-1}"
+      - "--name"
+      - "${BB_MINER_NAME:-challenger-1}"
+      - "--task"
+      - "${BB_TASK:-vsr-math500}"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "${BB_MINER_PORT:-8101}"
+      - "--wallet-path"
+      - "/wallets"
+      - "--wallet-name"
+      - "${BB_WALLET_NAME:-miner1}"
+      - "--wallet-hotkey"
+      - "${BB_WALLET_HOTKEY:-challenger-1}"
+      - "--network"
+      - "test"
+      - "--netuid"
+      - "${BB_NETUID:-0}"
+      - "--external-ip"
+      - "${BB_EXTERNAL_IP:-127.0.0.1}"
+      - "--announce"
+    ports:
+      - "${BB_MINER_PORT:-8101}:${BB_MINER_PORT:-8101}"
+    volumes:
+      - "${BB_WALLET_DIR:-./wallets}:/wallets:ro"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os, urllib.request; p = os.environ.get('BB_MINER_PORT', '8101'); urllib.request.urlopen(f'http://127.0.0.1:{p}/healthz', timeout=3).read()"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+    restart: unless-stopped
+
+volumes:
+  workbench-data:
