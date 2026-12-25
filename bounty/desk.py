@@ -11,6 +11,7 @@ import html as _html
 import importlib.metadata
 import json
 import os
+import secrets
 import sqlite3
 import subprocess
 import threading
@@ -25,13 +26,15 @@ from bounty.ledger import certificate, commerce, rewards
 from bounty.ledger.service import Store, report
 from bounty.math500 import vsr, vsr_data
 from bounty.orders import competition, vsr_trial
-from bounty.protocol import ACTORS, ROOT, active
+from bounty.protocol import ACTORS, ROOT, active, canonical, digest
 
 WEB_DIR = ROOT / "web"
 EVIDENCE_DIR = ROOT / "evidence"
 VSR_EVIDENCE = EVIDENCE_DIR / "vsr"
+SPECS_DIR = ROOT / "examples" / "specs"
 FEATURED_ORDER_ID = "9bc96353c9aa4aeb807b44e855816882"
 MAX_BODY_BYTES = 64 * 1024
+MAX_SPEC_DIFF_ROWS = 40
 
 PROMPTS = {
     "M266": "从 1 到 100 等概率选一个整数，选中 3 的倍数的概率是多少？",
@@ -75,6 +78,9 @@ _INDEX_EN_REPLACEMENTS = (
 
 _SUBNET_LOCK = threading.Lock()
 _LAST_SUBNET_RUNS: dict[str, dict] = {}
+_SECURITY_LOCK = threading.Lock()
+_SECURITY_BYTES: bytes | None = None
+_SPEC_RUN_LOCK = threading.Lock()
 
 
 def _sdk_version() -> str:
@@ -564,6 +570,299 @@ def _summarize_subnet_receipt(receipt: dict, peers: dict, elapsed_s: float) -> d
         "verified": True,
         "simulation": True,
         "retrieval_rows": retrieval_rows,
+    }
+
+
+def _security_report_bytes() -> bytes:
+    """Lazy-cached deterministic JSON from subnet.adversarial.run_all()."""
+    global _SECURITY_BYTES
+    if _SECURITY_BYTES is not None:
+        return _SECURITY_BYTES
+    with _SECURITY_LOCK:
+        if _SECURITY_BYTES is None:
+            from subnet.adversarial import run_all
+
+            _SECURITY_BYTES = canonical(run_all())
+        return _SECURITY_BYTES
+
+
+def _load_specs_catalog() -> dict:
+    """Return bundled declarative AuditSpec fixtures including pretty-printed JSON."""
+    from subnet import specs as sspecs
+
+    items = []
+    if SPECS_DIR.is_dir():
+        for path in sorted(SPECS_DIR.glob("*.json")):
+            adapter = sspecs.load_spec(path, register=False)
+            cap = adapter.raw["capability"]
+            items.append(
+                {
+                    "spec_id": adapter.raw["id"],
+                    "spec_digest": adapter.spec_digest,
+                    "title": adapter.raw["title"],
+                    "version": adapter.raw["version"],
+                    "record_count": len(adapter.records()),
+                    "root_causes": list(adapter.roots),
+                    "methods": list(adapter.methods),
+                    "strategies": list(adapter.strategies),
+                    "domain": cap["domain"],
+                    "test": cap["test"],
+                    "oracle": adapter.raw["oracle"],
+                    "source": adapter.raw["source"],
+                    "synthetic": adapter.raw["synthetic"],
+                    "filename": path.name,
+                    "raw_json": json.dumps(adapter.raw, indent=2, ensure_ascii=False),
+                }
+            )
+    return {"schema": "benchmark-bounty/specs-catalog/v1", "specs": items}
+
+
+def _parse_spec_input(raw_input) -> dict:
+    """Strictly parse a declarative spec payload from dict or JSON string."""
+    from subnet import specs as sspecs
+
+    if isinstance(raw_input, str):
+        if len(raw_input.encode("utf-8")) > sspecs.MAX_SPEC_BYTES:
+            raise ValueError(
+                f"Audit spec JSON text exceeds {sspec_limit_label(sspecs.MAX_SPEC_BYTES)} limit."
+            )
+        try:
+            obj = json.loads(
+                raw_input,
+                object_pairs_hook=sspecs._no_duplicate_keys,
+                parse_constant=sspecs._reject_constant,
+            )
+        except (ValueError, json.JSONDecodeError) as exc:
+            raise ValueError(f"Invalid JSON in audit spec: {exc}") from exc
+    elif isinstance(raw_input, dict):
+        obj = raw_input
+    else:
+        raise ValueError("Field 'spec' must be a JSON object or JSON string.")
+    if not isinstance(obj, dict):
+        raise ValueError("Audit spec must be a JSON object.")
+    return obj
+
+
+def sspec_limit_label(limit_bytes: int) -> str:
+    return f"{limit_bytes // 1024} KB"
+
+
+def _seal_spec_payload(raw_input) -> dict:
+    """Recompute canonical spec_digest and validate without running a round."""
+    from subnet import specs as sspecs
+
+    obj = _parse_spec_input(raw_input)
+    stamped = sspecs.seal_spec(obj)
+    return {
+        "spec_id": stamped["id"],
+        "spec_digest": stamped["spec_digest"],
+        "raw_json": json.dumps(stamped, indent=2, ensure_ascii=False),
+    }
+
+
+def _run_declarative_spec(raw_input, seed: int = 0) -> dict:
+    """Validate and run an in-memory SR25519-signed round for a declarative AuditSpec."""
+    import bittensor as bt
+
+    from subnet import market as smarket
+    from subnet import specs as sspecs
+    from subnet import tasks as stasks
+    from subnet import transport as stransport
+
+    if type(seed) is not int or not 0 <= seed < 1000:
+        raise ValueError("Seed must be an integer between 0 and 999.")
+
+    obj = _parse_spec_input(raw_input)
+    adapter = sspecs.validate_spec(obj)
+
+    t0 = time.monotonic()
+    rows = adapter.records()
+    v1_bits = adapter.published("v1")
+    v2_bits = adapter.published("v2")
+    truth_bits = tuple(adapter.reference(r) for r in rows)
+    has_v1_diff = any(v1_bits[i] != truth_bits[i] for i in range(len(rows)))
+    single_version = None if has_v1_diff else "v1"
+    versions = stasks.editions(single_version)
+    first = versions[0]
+
+    vkey = stransport.fresh_key()
+    mkeys = {uid: stransport.fresh_key() for uid in ("1", "2", "3", "4")}
+    registry = {uid: k.ss58_address for uid, k in mkeys.items()}
+    draws = {v: secrets.token_hex(32) for v in versions}
+    order_id = secrets.token_hex(16)
+    issuer = vkey.ss58_address
+
+    with _SPEC_RUN_LOCK:
+        stasks.register_spec(adapter)
+        spec = stasks.contract(
+            adapter.task_id,
+            order_id,
+            registry,
+            seed,
+            {v: digest(d) for v, d in draws.items()},
+            single_version=single_version,
+            budget_points=100,
+            audit_spec=adapter.raw,
+        )
+        scope = digest(spec)
+        clock = max(1_700_000_000_000_000_000, time.time_ns())
+        log: list[dict] = []
+
+        def next_nonce() -> int:
+            nonlocal clock
+            clock += 1_000_000
+            return clock
+
+        def sign_pkt(sender, receiver_ss58: str, path: str, body: dict) -> dict:
+            return {
+                "headers": bt.http_auth.sign(
+                    sender,
+                    method="POST",
+                    path=path,
+                    body=canonical(body),
+                    receiver_ss58=receiver_ss58,
+                    nonce_ns=next_nonce(),
+                ),
+                "body": body,
+            }
+
+        def run_phase(op: str, uids: tuple[str, str], version: str, seal, payload_fn) -> dict:
+            sent_packets = {}
+            for uid in uids:
+                req_body = dict(contract=spec, uid=uid, version=version, seal=seal)
+                sent_packets[uid] = sign_pkt(
+                    vkey, registry[uid], stransport.BASE + op, req_body
+                )
+            replies = {}
+            for uid in uids:
+                req = sent_packets[uid]
+                payload = payload_fn(uid)
+                res_body = dict(
+                    request_hash=digest(req),
+                    scope=scope,
+                    uid=uid,
+                    version=version,
+                    result=payload,
+                )
+                res = sign_pkt(
+                    mkeys[uid], issuer, stransport.BASE + op + "/result", res_body
+                )
+                log.append(
+                    dict(
+                        op=op,
+                        uid=uid,
+                        version=version,
+                        request=req,
+                        response=res,
+                        elapsed_ms=0.1,
+                    )
+                )
+                replies[uid] = payload
+            return replies
+
+        reveals = {}
+        for uid in ("1", "2"):
+            strategy = adapter.strategies[int(uid) - 1]
+            reports = stasks.investigate(adapter.task_id, strategy, seed, first)
+            reveals[uid] = {"salt": secrets.token_hex(32), "reports": reports}
+
+        commits = run_phase(
+            "commit",
+            ("1", "2"),
+            first,
+            None,
+            lambda uid: {"commitment": stransport.commitment(scope, uid, reveals[uid])},
+        )
+        sealed = {
+            uid: r.get("commitment") for uid, r in commits.items() if isinstance(r, dict)
+        }
+        run_phase("reveal", ("1", "2"), first, sealed, lambda uid: reveals[uid])
+        run_phase(
+            "audit",
+            ("3", "4"),
+            first,
+            None,
+            lambda uid: stasks.audit(adapter.task_id, spec["policies"][uid], first),
+        )
+        if len(versions) == 2:
+            _, _, repair, _, _ = smarket.validate_round(
+                spec, issuer, log, draws, initial=True
+            )
+            run_phase(
+                "audit",
+                ("3", "4"),
+                "v2",
+                repair,
+                lambda uid: stasks.audit(adapter.task_id, spec["policies"][uid], "v2"),
+            )
+
+        result = smarket.settle(spec, issuer, log, draws)
+        attestation = smarket.sign_statement(
+            vkey,
+            dict(
+                order=spec["order"],
+                result=digest(result),
+                certificate=smarket.certificate_id(result),
+            ),
+        )
+        receipt = dict(
+            contract=spec,
+            validator=issuer,
+            transcript=log,
+            draw_openings=draws,
+            result=result,
+            attestation=attestation,
+            simulation=True,
+        )
+        smarket.verify_market(receipt)
+
+    all_diffs = []
+    for i, row in enumerate(rows):
+        if v1_bits[i] != truth_bits[i] or v2_bits[i] != truth_bits[i]:
+            all_diffs.append(
+                {
+                    "id": row["id"],
+                    "root_cause": adapter.root_cause(row),
+                    "v1_verdict": bool(v1_bits[i]),
+                    "v2_verdict": bool(v2_bits[i]),
+                    "truth_verdict": bool(truth_bits[i]),
+                    "fields": row["input"],
+                }
+            )
+
+    elapsed_ms = round((time.monotonic() - t0) * 1000.0, 1)
+    return {
+        "spec_id": adapter.raw["id"],
+        "spec_digest": adapter.spec_digest,
+        "title": adapter.raw["title"],
+        "record_count": len(rows),
+        "versions": versions,
+        "changes": [v["changes"] for v in result["versions"].values()],
+        "recomputed": [v["recomputed"] for v in result["versions"].values()],
+        "root_causes_found": list(result["versions"][first]["unresolved"]),
+        "roots_declared": list(adapter.roots),
+        "winners": result["winners"],
+        "simulated_points": {u: val / 100.0 for u, val in result["paid"].items()},
+        "refund": result["refund"] / 100.0,
+        "proposed_weights": {
+            u: round(w, 6) for u, w in result["proposed_weights"].items()
+        },
+        "certificate_status": "issued_at_snapshot"
+        if result["certificate"]
+        else "withheld",
+        "certificate_id": smarket.certificate_id(result),
+        "verified_exchanges": sum(t["response"] is not None for t in log),
+        "claims": [
+            {**c, "actor": ACTORS.get(int(c["uid"]), f"UID {c['uid']}")}
+            for c in result["claims"]
+        ],
+        "methods": list(adapter.methods),
+        "strategies": list(adapter.strategies),
+        "diff_rows": all_diffs[:MAX_SPEC_DIFF_ROWS],
+        "total_diff_rows": len(all_diffs),
+        "elapsed_ms": elapsed_ms,
+        "simulation": True,
+        "real_tokens": False,
     }
 
 
@@ -1068,7 +1367,7 @@ def make_handler(db: Store):
         def _read_json(self) -> dict:
             length = int(self.headers.get("Content-Length", "0"))
             if length < 0 or length > MAX_BODY_BYTES:
-                raise ValueError("请求体过大或格式错误。")
+                raise ValueError("Request body exceeds 64 KB limit or is invalid.")
             if length == 0:
                 return {}
             return json.loads(self.rfile.read(length).decode("utf-8"))
@@ -1112,6 +1411,18 @@ def make_handler(db: Store):
                     return
                 if path == "/api/protocol":
                     self._send_json(200, _load_protocol_summary())
+                    return
+                if path == "/api/security":
+                    raw = _security_report_bytes()
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json; charset=utf-8")
+                    self.send_header("Content-Length", str(len(raw)))
+                    self.send_header("Cache-Control", "no-store")
+                    self.end_headers()
+                    self.wfile.write(raw)
+                    return
+                if path == "/api/specs":
+                    self._send_json(200, _load_specs_catalog())
                     return
                 if path.startswith("/badge/") and path.endswith(".svg"):
                     case_key = path[len("/badge/") : -len(".svg")]
@@ -1285,6 +1596,17 @@ def make_handler(db: Store):
                     strategies = body.get("strategies")
                     summary = _run_live_subnet(task, seed, strategies)
                     self._send_json(200, summary)
+                    return
+                if path == "/api/specs/seal":
+                    if "spec" not in body:
+                        raise ValueError("Missing required field 'spec'.")
+                    self._send_json(200, _seal_spec_payload(body["spec"]))
+                    return
+                if path == "/api/specs/run":
+                    if "spec" not in body:
+                        raise ValueError("Missing required field 'spec'.")
+                    seed = body.get("seed", 0)
+                    self._send_json(200, _run_declarative_spec(body["spec"], seed))
                     return
                 if path.startswith("/api/orders/") and path.endswith("/action"):
                     parts = [p for p in path.split("/") if p]

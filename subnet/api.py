@@ -6,6 +6,7 @@ snapshots are verified before being projected into JSON.
 
 import argparse
 import json
+import threading
 from hashlib import sha256
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -22,7 +23,52 @@ from subnet.utility.analysis import checked_report
 
 CASES = {"infra": INFRA, "math": MATH, "retrieval": RETRIEVAL}
 SCHEMA = "benchmark-bounty/summary/v1"
+ADVERSARIAL_SCHEMA = "benchmark-bounty/adversarial/v1"
+SPECS_SCHEMA = "benchmark-bounty/specs/v1"
 STATIC = ROOT / "evidence/subnet/summary.json"
+SPECS_DIR = ROOT / "examples" / "specs"
+
+_ADVERSARIAL_LOCK = threading.Lock()
+_ADVERSARIAL_BYTES: bytes | None = None
+
+
+def _adversarial_bytes() -> bytes:
+    """Lazily compute and cache canonical JSON from subnet.adversarial.run_all()."""
+    global _ADVERSARIAL_BYTES
+    if _ADVERSARIAL_BYTES is not None:
+        return _ADVERSARIAL_BYTES
+    with _ADVERSARIAL_LOCK:
+        if _ADVERSARIAL_BYTES is None:
+            from subnet.adversarial import run_all
+
+            _ADVERSARIAL_BYTES = canonical(run_all())
+        return _ADVERSARIAL_BYTES
+
+
+def adversarial_summary():
+    """Return a fresh copy of the cached deterministic adversarial report."""
+    return json.loads(_adversarial_bytes())
+
+
+def specs_catalog():
+    """List bundled declarative AuditSpec fixtures with canonical digests."""
+    from subnet.specs import load_spec
+
+    items = []
+    if SPECS_DIR.is_dir():
+        for path in sorted(SPECS_DIR.glob("*.json")):
+            adapter = load_spec(path, register=False)
+            items.append(
+                dict(
+                    spec_id=adapter.raw["id"],
+                    spec_digest=adapter.spec_digest,
+                    title=adapter.raw["title"],
+                    record_count=len(adapter.records()),
+                    root_causes=list(adapter.roots),
+                    filename=path.name,
+                )
+            )
+    return dict(schema=SPECS_SCHEMA, specs=items)
 
 
 def case_detail(name):
@@ -196,10 +242,17 @@ def server(port):
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
-            result = responses.get(self.path)
-            status = 200 if result is not None else 404
-            if result is None:
-                result = b'{"error":"unknown path"}'
+            if self.path == "/v1/adversarial":
+                result = _adversarial_bytes()
+                status = 200
+            elif self.path == "/v1/specs":
+                result = canonical(specs_catalog())
+                status = 200
+            else:
+                result = responses.get(self.path)
+                status = 200 if result is not None else 404
+                if result is None:
+                    result = b'{"error":"unknown path"}'
             self.send_response(status)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(result)))
@@ -222,6 +275,16 @@ def main():
         "--economy",
         action="store_true",
         help="Check the signed batch and single-version orders",
+    )
+    group.add_argument(
+        "--adversarial",
+        action="store_true",
+        help="Run and emit the deterministic adversarial security and economic report",
+    )
+    group.add_argument(
+        "--specs",
+        action="store_true",
+        help="List bundled declarative AuditSpec fixtures and canonical digests",
     )
     group.add_argument(
         "--check", action="store_true", help="Compare the saved view with its sources"
@@ -251,6 +314,10 @@ def main():
         if args.rows
         else economic_summary()
         if args.economy
+        else adversarial_summary()
+        if args.adversarial
+        else specs_catalog()
+        if args.specs
         else snapshot()
     )
     if args.check:

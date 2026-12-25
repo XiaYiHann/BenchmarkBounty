@@ -459,3 +459,90 @@ def test_decoded_weights_bound_to_signer_mechanism_and_amounts():
     params["weights"][0] -= 1
     with pytest.raises(ValueError):
         check_call(b, tx, block, "owner")
+
+
+def test_api_adversarial_and_specs_routes_and_cli(monkeypatch):
+    import http.client
+    import subprocess
+    import sys
+    import threading
+
+    from subnet import api
+
+    # specs_catalog() exposes bundled declarative fixtures with required metadata
+    catalog = api.specs_catalog()
+    assert catalog["schema"] == "benchmark-bounty/specs/v1"
+    by_id = {s["spec_id"]: s for s in catalog["specs"]}
+    assert {"tool-call-json-audit", "custom-sla-audit"} <= set(by_id)
+    for item in catalog["specs"]:
+        assert {
+            "spec_id",
+            "spec_digest",
+            "title",
+            "record_count",
+            "root_causes",
+            "filename",
+        } <= set(item)
+        assert len(item["spec_digest"]) == 64
+    assert by_id["tool-call-json-audit"]["record_count"] == 60
+    assert by_id["custom-sla-audit"]["record_count"] == 32
+
+    # Ensure endpoints(snapshot()) does NOT eagerly execute adversarial suite
+    monkeypatch.setattr(api, "_ADVERSARIAL_BYTES", None)
+    endpoints = api.endpoints(api.snapshot())
+    assert api._ADVERSARIAL_BYTES is None
+    assert "/v1/summary" in endpoints
+    assert "/v1/adversarial" not in endpoints
+
+    # Serve /v1/specs and lazy-cached /v1/adversarial on an ephemeral loopback port
+    with api.server(0) as http_srv:
+        thread = threading.Thread(target=http_srv.serve_forever, daemon=True)
+        thread.start()
+        try:
+            def get(path):
+                conn = http.client.HTTPConnection(
+                    "127.0.0.1", http_srv.server_port, timeout=30
+                )
+                try:
+                    conn.request("GET", path)
+                    resp = conn.getresponse()
+                    return resp.status, resp.read()
+                finally:
+                    conn.close()
+
+            code, raw_specs = get("/v1/specs")
+            assert code == 200
+            assert json.loads(raw_specs) == catalog
+
+            assert api._ADVERSARIAL_BYTES is None
+            code, raw_adv1 = get("/v1/adversarial")
+            assert code == 200
+            adv1 = json.loads(raw_adv1)
+            assert adv1["schema"] == "benchmark-bounty/adversarial/v1"
+            assert adv1["deterministic"] is True
+            assert adv1["real_tokens"] is False
+            assert adv1["commit_reveal_integrity"]["attacks_blocked"] == 8
+
+            code, raw_adv2 = get("/v1/adversarial")
+            assert code == 200 and raw_adv2 == raw_adv1
+            assert api.adversarial_summary()["report_sha256"] == adv1["report_sha256"]
+        finally:
+            http_srv.shutdown()
+
+    # CLI flags --specs and --adversarial
+    res_specs = subprocess.run(
+        [sys.executable, "-m", "subnet.api", "--specs"],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert json.loads(res_specs.stdout) == catalog
+
+    res_adv = subprocess.run(
+        [sys.executable, "-m", "subnet.api", "--adversarial"],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    cli_adv = json.loads(res_adv.stdout)
+    assert cli_adv["report_sha256"] == adv1["report_sha256"]

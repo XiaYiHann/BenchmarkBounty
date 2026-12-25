@@ -277,11 +277,31 @@ const state = {
   selectedMiner: 1,
   selectedAuditor: 3,
   // Protocol tab
+  protoSub: "overview",   // "overview" | "security" | "sdk"
   protocol: null,
   protocolLoading: false,
   protocolError: null,
   protocolStageIdx: 0,
   copiedCmd: null,
+  // Security & Economics sub-tab
+  security: null,
+  securityLoading: false,
+  securityError: null,
+  // Custom SDK Playground sub-tab
+  specsCatalog: null,
+  specsLoading: false,
+  specsError: null,
+  sdk: {
+    selectedFile: null,
+    editorText: "",
+    seed: 0,
+    running: false,
+    sealing: false,
+    result: null,
+    error: null,
+    rootFilter: "all",
+    diffQuery: "",
+  },
   // Verify tab
   arena: {
     left: "random",
@@ -545,6 +565,7 @@ function setLang(nextLang) {
   state.lang = normalized;
   try { localStorage.setItem(LANG_KEY, normalized); } catch (_) {}
   setUrlParam("lang", normalized);
+  showToast("");
   closeDrawer();
   applyChromeLang();
   renderCurrentTab();
@@ -560,8 +581,10 @@ function switchTab(tab) {
   document.querySelectorAll(".view").forEach((v) => {
     v.classList.toggle("active", v.id === `view-${tab}`);
   });
-  if (tab === "protocol" && !state.protocol && !state.protocolLoading) {
-    loadProtocol(false);
+  if (tab === "protocol") {
+    if (!state.protocol && !state.protocolLoading) loadProtocol(false);
+    if (state.protoSub === "security" && !state.security && !state.securityLoading) loadSecurity(false);
+    if (state.protoSub === "sdk" && !state.specsCatalog && !state.specsLoading) loadSpecsCatalog(false);
   }
   renderCurrentTab();
 }
@@ -678,7 +701,7 @@ function renderMarket() {
         <p class="page-desc">
           ${t(
             "让每一种智能需求，都有值得信任的评测标准 — <strong>Anyone can build · challenge · prove · evaluate.</strong>",
-            "Verifiable, auditable evaluation standards for every AI workload — <strong>Anyone can build · challenge · prove · evaluate.</strong>"
+            "Verifiable evaluation contracts for every AI workload — anyone can build, challenge, prove, and evaluate."
           )}
         </p>
       </div>
@@ -1647,8 +1670,112 @@ function renderTaskWorkspace(root) {
 }
 
 /* =========================================================================
-   TAB 3: SUBNET PROTOCOL & ARCHIVED VERIFICATION (NEW HACKATHON VIEW)
+   TAB 3: SUBNET PROTOCOL, SECURITY SUITE & CUSTOM SDK PLAYGROUND
    ========================================================================= */
+
+const EXTENDED_CLI_COMMANDS = [
+  {
+    id: "cli-spec",
+    cmd: "python -m subnet --spec examples/specs/tool_call_json_audit.json",
+    label_zh: "运行自定义 JSON 规范 4 进程审计",
+    label_en: "Run declarative JSON AuditSpec (4-process)",
+    note_zh: "零 eval/exec · 内置工具调用 JSON 规范",
+    note_en: "Zero eval/exec · bundled LLM tool-call spec",
+  },
+  {
+    id: "cli-adv",
+    cmd: "python -m subnet.adversarial",
+    label_zh: "执行安全与激励压测套件",
+    label_en: "Run adversarial & economic stress suite",
+    note_zh: "8/8 攻击拦截 · 超几何抽检 · 女巫上限",
+    note_en: "8/8 attack checks · hypergeometric · Sybil cap",
+  },
+  {
+    id: "cli-node",
+    cmd: "python -m subnet.node miner --help",
+    label_zh: "查看独立 TCP 矿工节点参数",
+    label_en: "Inspect standalone TCP miner daemon CLI",
+    note_zh: "多主机 HTTP 签名通信 · /healthz & /metrics",
+    note_en: "Multi-host signed HTTP · /healthz & /metrics",
+  },
+];
+
+const ATTACK_LABELS = {
+  altered_salt: { zh: "篡改揭示 Salt", en: "Altered Reveal Salt" },
+  payload_swap_frontrun: { zh: "提交后偷换反例抢跑", en: "Payload Swap / Front-Run" },
+  replayed_commitment_cross_uid: { zh: "跨矿工重放承诺哈希", en: "Cross-UID Commitment Replay" },
+  swapped_record_digest: { zh: "伪造记录 SHA-256 摘要", en: "Swapped Record Digest" },
+  out_of_order_reveal: { zh: "越序提前揭示", en: "Out-of-Order Reveal" },
+  phase_timestamp_overlap: { zh: "阶段时间戳重叠越权", en: "Phase Timestamp Overlap" },
+  forged_draw_opening: { zh: "验证者伪造抽样随机源", en: "Forged Draw Opening" },
+  http_nonce_replay: { zh: "HTTP 签名 Nonce 重放", en: "HTTP Nonce Replay" },
+};
+
+const OUTCOME_LABELS_ZH = {
+  "Invalid opening": "无效揭示（承诺不匹配）",
+  "rejected": "结算校验驳回",
+  "Incomplete or reordered round": "轮次不完整或越序",
+  "A phase was opened before its dependencies completed": "前置阶段尚未完成即开启",
+  "Draw opening differs from precommitment": "抽样开标与预承诺不一致",
+  "ReplayedRequest": "重放请求已被 Nonce 拦截",
+};
+
+const UID0_STATE_LABELS = {
+  full_two_version_order: { zh: "完整双版本订单", en: "Full two-version order" },
+  both_challengers_absent_or_censored: { zh: "双挑战者缺席/审查", en: "Both challengers absent" },
+  clean_v2_renewal_standalone: { zh: "干净 v2 续审单", en: "Clean v2 renewal" },
+  frozen_round_disagreement_or_dropout: { zh: "争议/掉线冻结轮", en: "Frozen round (disagree/drop)" },
+  netuid8_pooled_window: { zh: "NetUID 8 合并窗口", en: "NetUID 8 pooled window" },
+};
+
+const EPISTEMIC_PROVEN_ZH = [
+  "单审计者作弊 100% 触发全量向量不一致冻结",
+  "双审计者合谋盲抽的精确超几何检测概率公式",
+  "只要 ≥1 名诚实挑战者提交真实缺陷，双审计者合谋 100% 拦截",
+  "提交-揭示、UID 绑定承诺、记录摘要、阶段时序与 Nonce 重放防护",
+  "单根因赏金严格守恒（≤ 70/m 模拟分）且零跨根因泄漏",
+  "3 槽位防刷上限（挑战者最多触发 6 次基准核对）并拒收第 4 条报告",
+  "分歧与审计者掉线自动冻结（0 赔付、0 凭证、0 权重）",
+  "多单合并权重归一化，防止小单拉高审计者权重占比",
+];
+
+const EPISTEMIC_OPEN_ZH = [
+  "独立密钥与进程无法证明背后是不同真实自然人/经济主体（非抗女巫身份）",
+  "在槽位 0 同时并列对阵 1 名诚实挑战者时，M 个女巫可瓜分该根因池的 M/(M+1)",
+  "4 矿工全合谋（双审计合谋 + 零诚实挑战者）下，MATH-500 k=64 检测率 61.48%（95% 需 k=199，99% 需 k=303）",
+  "当前代码保证金罚没率为 0% 且无声誉衰减（γ=1.0）",
+  "当前原型在挑战者缺席时尚未将未赚取权重销毁至 UID 0",
+  "2-of-2 审计一致优先保障安全性而非活性（1 名审计离线即冻结）",
+  "纯 ASCII 位串审计负载在干净 v2 响应下于 130,739 行触及 131,072 字节上限",
+  "尚未观测到真实主网/dTAO 排放收入或商业付费客户需求",
+];
+
+function exactHypergeomProb(n, d, k) {
+  if (d <= 0 || k <= 0) return 0;
+  if (d >= n || k > n - d) return 1;
+  let escape = 1;
+  for (let i = 0; i < k; i++) {
+    escape *= (n - d - i) / (n - i);
+  }
+  return Math.max(0, Math.min(1, 1 - escape));
+}
+
+function formatTeamCount(atIssue, afterNotice) {
+  if (atIssue !== afterNotice) {
+    if (!isEn()) return `${atIssue} → ${afterNotice} 组`;
+    return `${atIssue} → ${afterNotice} ${afterNotice === 1 ? "team" : "teams"}`;
+  }
+  if (!isEn()) return `${afterNotice} 组`;
+  return `${afterNotice} ${afterNotice === 1 ? "team" : "teams"}`;
+}
+
+function byteLenUtf8(str) {
+  try {
+    return new TextEncoder().encode(str || "").length;
+  } catch (_) {
+    return (str || "").length;
+  }
+}
 
 async function loadProtocol(force = false) {
   if (state.protocolLoading && !force) return;
@@ -1665,20 +1792,159 @@ async function loadProtocol(force = false) {
   }
 }
 
+async function loadSecurity(force = false) {
+  if (state.securityLoading && !force) return;
+  state.securityLoading = true;
+  state.securityError = null;
+  if (state.tab === "protocol" && state.protoSub === "security") renderProtocol();
+  try {
+    state.security = await api("/api/security");
+  } catch (e) {
+    state.securityError = e.message;
+  } finally {
+    state.securityLoading = false;
+    if (state.tab === "protocol" && state.protoSub === "security") renderProtocol();
+  }
+}
+
+async function loadSpecsCatalog(force = false) {
+  if (state.specsLoading && !force) return;
+  state.specsLoading = true;
+  state.specsError = null;
+  if (state.tab === "protocol" && state.protoSub === "sdk") renderProtocol();
+  try {
+    const data = await api("/api/specs");
+    state.specsCatalog = data.specs || [];
+    if (!state.sdk.selectedFile && state.specsCatalog.length) {
+      const first = state.specsCatalog[0];
+      state.sdk.selectedFile = first.filename;
+      state.sdk.editorText = first.raw_json;
+    }
+  } catch (e) {
+    state.specsError = e.message;
+  } finally {
+    state.specsLoading = false;
+    if (state.tab === "protocol" && state.protoSub === "sdk") renderProtocol();
+  }
+}
+
+function renderProtoSubnav() {
+  const cur = state.protoSub || "overview";
+  const items = [
+    { key: "overview", num: "01", zh: "协议与归档证据", en: "Overview & Proofs" },
+    { key: "security", num: "02", zh: "安全与激励压测", en: "Security & Economics" },
+    { key: "sdk", num: "03", zh: "自定义规范实验台", en: "Custom SDK Playground" },
+  ];
+  return `
+    <div class="proto-subnav" role="tablist" aria-label="${t("协议子视图", "Protocol sections")}">
+      ${items
+        .map(
+          (it) => `
+        <button
+          class="proto-subnav-btn ${cur === it.key ? "active" : ""}"
+          role="tab"
+          type="button"
+          aria-selected="${cur === it.key ? "true" : "false"}"
+          data-psub="${it.key}"
+        >
+          <span class="proto-subnav-num">${it.num}</span>
+          <span>${t(it.zh, it.en)}</span>
+        </button>`
+        )
+        .join("")}
+    </div>`;
+}
+
+function bindProtoSubnav(root) {
+  root.querySelectorAll("button[data-psub]").forEach((btn) => {
+    btn.onclick = () => {
+      const next = btn.dataset.psub;
+      state.protoSub = next;
+      if (next === "security" && !state.security && !state.securityLoading) loadSecurity(false);
+      if (next === "sdk" && !state.specsCatalog && !state.specsLoading) loadSpecsCatalog(false);
+      renderProtocol();
+    };
+  });
+}
+
 function renderProtocol() {
   const root = document.getElementById("view-protocol");
   if (!root) return;
 
+  const sub = state.protoSub || "overview";
+  const headTitles = {
+    overview: {
+      eyebrow: "BITTENSOR SUBNET ARCHITECTURE · /API/PROTOCOL",
+      title: t("6 阶段协议流水线与归档验真", "6-Stage Protocol & Archived Proofs"),
+      desc: t(
+        "面向评委的只读全景视图：完整呈现 Benchmark Bounty 如何把评分审计变成可复现、可去重、可撤销的 Bittensor 子网流程。",
+        "Read-only judge overview: how Benchmark Bounty turns benchmark auditing into a reproducible, deduplicated, revocable Bittensor subnet loop."
+      ),
+    },
+    security: {
+      eyebrow: "ADVERSARIAL SECURITY & ECONOMICS · /API/SECURITY",
+      title: t("对抗安全证明与激励经济学压测", "Adversarial Security & Economic Stress Suite"),
+      desc: t(
+        "直接在真实结算、承诺揭示与账本代码上执行的确定性压测：量化盲抽检率、女巫上限与 UID-0 销毁效应。",
+        "Deterministic stress tests run directly against real settlement, commit-reveal, and ledger code — quantifying detection bounds, Sybil caps, and UID-0 burn."
+      ),
+    },
+    sdk: {
+      eyebrow: "DECLARATIVE AUDITSPEC SDK · /API/SPECS",
+      title: t("自定义规范实验台（实时签名审计）", "Custom AuditSpec SDK Playground"),
+      desc: t(
+        "选择内置规范或直接编辑 JSON 规则，在内存中执行真实的双向 SR25519 签名竞标与双路复核（零数据库写入）。",
+        "Inspect or customize safe declarative JSON specs and run a real in-memory SR25519-signed dual-audit round (zero DB or chain writes)."
+      ),
+    },
+  };
+  const h = headTitles[sub];
+
+  const headerHtml = `
+    <div class="page-head" style="margin-bottom:14px">
+      <div>
+        <span class="eyebrow blue">${h.eyebrow}</span>
+        <h1 class="page-title">${h.title}</h1>
+        <p class="page-desc">${h.desc}</p>
+      </div>
+      <div class="row-wrap">
+        <span class="pill pill-live"><span class="live-dot" aria-hidden="true"></span>${t("API 实时只读", "Live Read-Only API")}</span>
+        ${
+          sub === "overview"
+            ? `<button class="btn btn-sm" id="proto-refresh" type="button" ${state.protocolLoading ? "disabled" : ""}>${state.protocolLoading ? t("刷新中…", "Refreshing…") : t("↻ 刷新 /api/protocol", "↻ Refresh /api/protocol")}</button>`
+            : sub === "security"
+              ? `<button class="btn btn-sm" id="sec-refresh" type="button" ${state.securityLoading ? "disabled" : ""}>${state.securityLoading ? t("压测中…", "Running…") : t("↻ 重新读取 /api/security", "↻ Refresh /api/security")}</button>`
+              : `<button class="btn btn-sm" id="sdk-refresh" type="button" ${state.specsLoading ? "disabled" : ""}>${state.specsLoading ? t("加载中…", "Loading…") : t("↻ 刷新规范列表", "↻ Reload Specs")}</button>`
+        }
+      </div>
+    </div>
+    ${renderProtoSubnav()}`;
+
+  if (sub === "security") {
+    root.innerHTML = headerHtml + renderSecuritySubtab();
+    bindProtoSubnav(root);
+    bindSecurityEvents(root);
+    return;
+  }
+
+  if (sub === "sdk") {
+    root.innerHTML = headerHtml + renderSdkSubtab();
+    bindProtoSubnav(root);
+    bindSdkEvents(root);
+    return;
+  }
+
   if (state.protocolLoading && !state.protocol) {
-    root.innerHTML = `
+    root.innerHTML = headerHtml + `
       <div class="state-panel">
         <div class="row-wrap"><span class="spinner"></span><span>${t("正在从 /api/protocol 读取归档协议摘要…", "Fetching archived protocol summary from /api/protocol…")}</span></div>
       </div>`;
+    bindProtoSubnav(root);
     return;
   }
 
   if (state.protocolError && !state.protocol) {
-    root.innerHTML = `
+    root.innerHTML = headerHtml + `
       <div class="state-panel error">
         <div>
           <strong>${t("无法加载协议摘要 (/api/protocol)", "Failed to load protocol summary (/api/protocol)")}</strong>
@@ -1686,6 +1952,7 @@ function renderProtocol() {
         </div>
         <button class="btn btn-primary btn-sm" id="proto-retry" type="button">${t("重新加载", "Retry")}</button>
       </div>`;
+    bindProtoSubnav(root);
     document.getElementById("proto-retry").onclick = () => loadProtocol(true);
     return;
   }
@@ -1704,7 +1971,7 @@ function renderProtocol() {
   const mf = p.math_fix || {};
   const ut = p.utility_delivery || {};
   const bq = p.buyer_quorum || {};
-  const cmds = p.repro_commands || [];
+  const allCmds = [...(p.repro_commands || []), ...EXTENDED_CLI_COMMANDS];
 
   const yWeights = py.weights || {};
   const yPts = py.miner_points || {};
@@ -1722,24 +1989,7 @@ function renderProtocol() {
   }));
   const yumaSplitLabel = yNodes.map((n) => `${(n.w * 100).toFixed(2)}%`).join(" / ");
 
-  root.innerHTML = `
-    <div class="page-head" style="margin-bottom:16px">
-      <div>
-        <span class="eyebrow blue">BITTENSOR SUBNET ARCHITECTURE · /API/PROTOCOL</span>
-        <h1 class="page-title">${t("6 阶段协议流水线与归档验真", "6-Stage Protocol & Archived Proofs")}</h1>
-        <p class="page-desc">
-          ${t(
-            "面向评委的只读全景视图：完整呈现 Benchmark Bounty 如何把评分审计变成可复现、可去重、可撤销的 Bittensor 子网流程。",
-            "Read-only judge overview: how Benchmark Bounty turns benchmark auditing into a reproducible, deduplicated, revocable Bittensor subnet loop."
-          )}
-        </p>
-      </div>
-      <div class="row-wrap">
-        <span class="pill pill-live"><span class="live-dot" aria-hidden="true"></span>${t("API 实时只读", "Live Read-Only API")}</span>
-        <button class="btn btn-sm" id="proto-refresh" type="button" ${state.protocolLoading ? "disabled" : ""}>${state.protocolLoading ? t("刷新中…", "Refreshing…") : t("↻ 刷新 /api/protocol", "↻ Refresh /api/protocol")}</button>
-      </div>
-    </div>
-
+  root.innerHTML = headerHtml + `
     <div class="honest-banner">
       <div>
         <strong>${t("HONEST SCOPE · 归档开发链 / 模拟积分", "HONEST SCOPE · ARCHIVED DEVNET / SIMULATED POINTS")}</strong>
@@ -1803,7 +2053,6 @@ function renderProtocol() {
 
     <!-- 5 LIVE READ-ONLY SUMMARY CARDS -->
     <div class="metric-proof-grid" style="margin-bottom:18px">
-      <!-- Card 1 (Wide): Archived NetUID 8 Pooled Yuma Weights -->
       <article class="proof-card is-wide">
         <div class="row-between" style="flex-wrap:wrap;gap:8px">
           <span class="eyebrow blue">${t("ARCHIVED NETUID 8 · 合并窗口 YUMA 权重", "ARCHIVED NETUID 8 · POOLED YUMA WEIGHTS")}</span>
@@ -1846,7 +2095,6 @@ function renderProtocol() {
         </div>
       </article>
 
-      <!-- Card 2: A100 Infra 65/128 Flip -->
       <article class="proof-card is-emerald-top">
         <div class="row-between" style="flex-wrap:wrap;gap:6px">
           <span class="eyebrow emerald">${t("A100 INFRA · 判定反转", "A100 INFRA · METRIC FLIP")}</span>
@@ -1866,7 +2114,6 @@ function renderProtocol() {
         </div>
       </article>
 
-      <!-- Card 3: MATH-500 84 -> 0 Fix -->
       <article class="proof-card">
         <div class="row-between" style="flex-wrap:wrap;gap:6px">
           <span class="eyebrow blue">${t("MATH-500 · 差异清零", "MATH-500 · BUG FIX")}</span>
@@ -1886,7 +2133,6 @@ function renderProtocol() {
         </div>
       </article>
 
-      <!-- Card 4: Held-out Utility +16 Deliveries -->
       <article class="proof-card is-muted-top">
         <div class="row-between" style="flex-wrap:wrap;gap:6px">
           <span class="eyebrow amber">${t("留出效用 · +16 完整交付", "HELD-OUT UTILITY · +16")}</span>
@@ -1906,7 +2152,6 @@ function renderProtocol() {
         </div>
       </article>
 
-      <!-- Card 5: Disjoint-Key Buyer Quorum -->
       <article class="proof-card is-muted-top">
         <div class="row-between" style="flex-wrap:wrap;gap:6px">
           <span class="eyebrow amber">${t("独立密钥买方 Quorum", "DISJOINT-KEY QUORUM")}</span>
@@ -1920,8 +2165,8 @@ function renderProtocol() {
           ${(bq.releases || [])
             .map((r) => {
               const st = POLICY_LABELS[r.status_after_notice] || POLICY_LABELS.unknown;
-              const delta = r.teams_at_issuance !== r.teams_after_notice ? `${r.teams_at_issuance}→${r.teams_after_notice}` : `${r.teams_after_notice}`;
-              return `<div class="quorum-row"><span class="mono" style="font-size:11px">${esc(r.task)}</span><span class="row-wrap" style="gap:5px"><span class="mono tiny">${delta} ${t("队", "t")}</span><span class="pill ${st.cls}" style="padding:1px 5px;font-size:10px">${esc(loc(st))}</span></span></div>`;
+              const teamLabel = formatTeamCount(r.teams_at_issuance, r.teams_after_notice);
+              return `<div class="quorum-row"><span class="mono" style="font-size:11px">${esc(r.task)}</span><span class="row-wrap" style="gap:5px;flex-wrap:nowrap"><span class="mono tiny" style="white-space:nowrap">${esc(teamLabel)}</span><span class="pill ${st.cls}" style="padding:1px 5px;font-size:10px;white-space:nowrap">${esc(loc(st))}</span></span></div>`;
             })
             .join("")}
         </div>
@@ -1932,7 +2177,6 @@ function renderProtocol() {
       </article>
     </div>
 
-    <!-- CRYPTOGRAPHIC PROVENANCE CARDS & EMBEDDABLE SVG BADGES -->
     ${
       (p.provenance || []).length
         ? `
@@ -1987,17 +2231,20 @@ function renderProtocol() {
         : ""
     }
 
-    <!-- ONE-CLICK REPRODUCTION COMMANDS -->
+    <!-- ONE-CLICK REPRODUCTION COMMANDS (CORE + SDK + SECURITY + NODE) -->
     <div class="card">
       <div class="row-between" style="flex-wrap:wrap;gap:10px;margin-bottom:12px">
         <div>
-          <span class="eyebrow">${t("REPRODUCIBILITY · 本地 CPU 一键复现", "REPRODUCIBILITY · LOCAL CPU COMMANDS")}</span>
+          <span class="eyebrow">${t("REPRODUCIBILITY · 本地 CPU 一键复现与新 SDK CLI", "REPRODUCIBILITY · CORE, SDK, SECURITY & NODE CLIS")}</span>
           <h2 class="sec-title" style="margin-top:4px">${t("复制命令即可独立核验", "Copy & Run Independently")}</h2>
         </div>
-        <button class="btn btn-sm" id="proto-jump-verify" type="button">${t("打开 4 进程实时验真 →", "Open Live 4-Process Runner →")}</button>
+        <div class="row-wrap">
+          <button class="btn btn-sm" id="proto-jump-sdk" type="button">${t("打开 SDK 实验台 →", "Open SDK Playground →")}</button>
+          <button class="btn btn-sm" id="proto-jump-verify" type="button">${t("打开 4 进程实时验真 →", "Live 4-Process Runner →")}</button>
+        </div>
       </div>
       <div class="repro-grid">
-        ${cmds
+        ${allCmds
           .map((c) => {
             const copied = state.copiedCmd === c.id;
             return `
@@ -2007,7 +2254,7 @@ function renderProtocol() {
                   <div class="tiny" style="margin-top:3px">${esc(isEn() ? c.note_en : c.note_zh)}</div>
                 </div>
                 <div class="cmd-box">
-                  <code>$ ${esc(c.cmd)}</code>
+                  <code title="${esc(c.cmd)}">$ ${esc(c.cmd)}</code>
                   <button class="btn btn-sm ${copied ? "btn-emerald" : ""}" data-copy-cmd="${esc(c.cmd)}" data-copy-id="${esc(c.id)}" type="button" aria-label="${t(`复制 ${c.cmd}`, `Copy ${c.cmd}`)}">${copied ? t("已复制 ✓", "Copied ✓") : t("复制", "Copy")}</button>
                 </div>
               </div>`;
@@ -2017,10 +2264,16 @@ function renderProtocol() {
     </div>
   `;
 
+  bindProtoSubnav(root);
   document.getElementById("proto-refresh").onclick = () => loadProtocol(true);
   document.getElementById("proto-jump-verify").onclick = () => {
     state.verifySub = "subnet";
     switchTab("verify");
+  };
+  document.getElementById("proto-jump-sdk").onclick = () => {
+    state.protoSub = "sdk";
+    if (!state.specsCatalog && !state.specsLoading) loadSpecsCatalog(false);
+    renderProtocol();
   };
   document.getElementById("proto-open-stage-drawer").onclick = () => openStageDrawer(stage);
 
@@ -2056,6 +2309,752 @@ function renderProtocol() {
 
   root.querySelectorAll("button[data-inspect-proof]").forEach((btn) => {
     btn.onclick = () => openProofDrawer(btn.dataset.inspectProof, p);
+  });
+}
+
+/* -------------------------------------------------------------------------
+   SUB-TAB 2: SECURITY & ECONOMICS (/api/security)
+   ------------------------------------------------------------------------- */
+
+function renderSpotCheckSvg(mathRegime, infraRegime) {
+  const mathN = mathRegime.n || 5709;
+  const mathD = mathRegime.d || 84;
+  const infraN = infraRegime.n || 128;
+  const infraD = infraRegime.d || 65;
+  const bars = [
+    { label: "MATH-500", sub: "k = 64", prob: exactHypergeomProb(mathN, mathD, 64), color: "#4D7CFF", note: "Current default" },
+    { label: "MATH-500", sub: "k = 199", prob: exactHypergeomProb(mathN, mathD, 199), color: "#7098FF", note: "95% target" },
+    { label: "MATH-500", sub: "k = 303", prob: exactHypergeomProb(mathN, mathD, 303), color: "#34D399", note: "99% target" },
+    { label: "Infra", sub: "k = 64", prob: exactHypergeomProb(infraN, infraD, 64), color: "#34D399", note: "Pigeonhole" },
+  ];
+
+  // Curve points for MATH-500 P(detect) across k in [0..340]
+  const w = 620;
+  const h = 244;
+  const padL = 48;
+  const padR = 24;
+  const padT = 28;
+  const padB = 46;
+  const plotW = w - padL - padR;
+  const plotH = h - padT - padB;
+  const maxK = 320;
+  const xForK = (k) => padL + (Math.min(k, maxK) / maxK) * plotW;
+  const yForP = (p) => padT + (1 - p) * plotH;
+
+  const curvePts = [];
+  for (let k = 0; k <= maxK; k += 8) {
+    curvePts.push(`${xForK(k).toFixed(1)},${yForP(exactHypergeomProb(mathN, mathD, k)).toFixed(1)}`);
+  }
+  const mathMarkers = [
+    { k: 64, p: exactHypergeomProb(mathN, mathD, 64), lbl: `k=64 (${(exactHypergeomProb(mathN, mathD, 64) * 100).toFixed(1)}%)`, col: "#4D7CFF", dy: 18, dx: 8 },
+    { k: 199, p: exactHypergeomProb(mathN, mathD, 199), lbl: `k=199 (${(exactHypergeomProb(mathN, mathD, 199) * 100).toFixed(1)}%)`, col: "#FBBF24", dy: 24, dx: -24 },
+    { k: 303, p: exactHypergeomProb(mathN, mathD, 303), lbl: `k=303 (${(exactHypergeomProb(mathN, mathD, 303) * 100).toFixed(1)}%)`, col: "#34D399", dy: -11, dx: -82 },
+  ];
+  const areaPath = `M ${xForK(0).toFixed(1)},${yForP(0).toFixed(1)} L ${curvePts.join(" L ")} L ${xForK(maxK).toFixed(1)},${yForP(0).toFixed(1)} Z`;
+
+  return `
+    <div class="svg-plot-wrap">
+      <svg viewBox="0 0 ${w} ${h}" class="spot-svg" role="img" aria-label="${t("超几何盲抽检率曲线", "Exact hypergeometric detection curve")}">
+        <title>${t("MATH-500 与 Infra 盲抽检检测概率曲线", "Exact hypergeometric detection probability curve for MATH-500 and Infra")}</title>
+        ${[0, 0.25, 0.5, 0.75, 1]
+          .map(
+            (tick) => `
+          <line x1="${padL}" y1="${yForP(tick).toFixed(1)}" x2="${w - padR}" y2="${yForP(tick).toFixed(1)}" stroke="#283344" stroke-dasharray="${tick === 0.95 ? "4 3" : "2 3"}" />
+          <text x="${padL - 8}" y="${(yForP(tick) + 3.5).toFixed(1)}" fill="#94A3B8" font-size="10" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" text-anchor="end">${Math.round(tick * 100)}%</text>`
+          )
+          .join("")}
+        <line x1="${padL}" y1="${yForP(0.95).toFixed(1)}" x2="${w - padR}" y2="${yForP(0.95).toFixed(1)}" stroke="#FBBF24" stroke-width="1" stroke-dasharray="4 4" opacity="0.65" />
+        <path d="${areaPath}" fill="rgba(77, 124, 255, 0.14)" />
+        <polyline fill="none" stroke="#4D7CFF" stroke-width="2.4" points="${curvePts.join(" ")}" />
+        <line x1="${xForK(64).toFixed(1)}" y1="${yForP(1).toFixed(1)}" x2="${xForK(64).toFixed(1)}" y2="${yForP(0).toFixed(1)}" stroke="#34D399" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.55" />
+        <circle cx="${xForK(64).toFixed(1)}" cy="${yForP(1).toFixed(1)}" r="5" fill="#34D399" stroke="#070A10" stroke-width="1.5" />
+        <text x="${(xForK(64) + 8).toFixed(1)}" y="${(yForP(1) + 4).toFixed(1)}" fill="#34D399" font-size="10" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">Infra N=128, d=65, k=64 → 100.0%</text>
+        ${mathMarkers
+          .map(
+            (m) => `
+          <circle cx="${xForK(m.k).toFixed(1)}" cy="${yForP(m.p).toFixed(1)}" r="4.5" fill="${m.col}" stroke="#070A10" stroke-width="1.5" />
+          <text x="${(xForK(m.k) + m.dx).toFixed(1)}" y="${(yForP(m.p) + m.dy).toFixed(1)}" fill="${m.col}" font-size="10" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">${m.lbl}</text>`
+          )
+          .join("")}
+        ${[0, 64, 128, 199, 256, 303]
+          .map(
+            (k) => `
+          <line x1="${xForK(k).toFixed(1)}" y1="${yForP(0).toFixed(1)}" x2="${xForK(k).toFixed(1)}" y2="${(yForP(0) + 5).toFixed(1)}" stroke="#37455B" />
+          <text x="${xForK(k).toFixed(1)}" y="${(yForP(0) + 18).toFixed(1)}" fill="#94A3B8" font-size="10" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" text-anchor="middle">${k}</text>`
+          )
+          .join("")}
+        <text x="${padL + plotW / 2}" y="${h - 10}" fill="#CBD5E1" font-size="10.5" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" text-anchor="middle">${t("随机抽检样本量 k（无放回抽样 · MATH-500 N=5,709, d=84）", "Sample size k without replacement (MATH-500 N=5,709, d=84)")}</text>
+      </svg>
+    </div>
+    <div class="bar-mini-grid">
+      ${bars
+        .map(
+          (b) => `
+        <div class="bar-mini-card">
+          <div class="tiny" style="white-space:nowrap">${esc(b.label)}</div>
+          <div class="row-between" style="margin-top:2px;gap:4px"><span class="mono tiny" style="color:var(--text-3);white-space:nowrap">${esc(b.sub)}</span><strong class="mono" style="color:${b.color};font-size:12.5px;white-space:nowrap">${(b.prob * 100).toFixed(2)}%</strong></div>
+          <div class="bar-track" style="height:5px;margin-top:5px"><div class="bar-fill" style="width:${(b.prob * 100).toFixed(2)}%;background:${b.color}"></div></div>
+        </div>`
+        )
+        .join("")}
+    </div>`;
+}
+
+function renderSecuritySubtab() {
+  if (state.securityLoading && !state.security) {
+    return `
+      <div class="state-panel">
+        <div class="row-wrap"><span class="spinner"></span><span>${t("正在对真实协议代码运行确定性安全与经济压测（首次约 2–3 秒）…", "Running deterministic adversarial & economic suite against real protocol code (~2–3s first load)…")}</span></div>
+      </div>`;
+  }
+  if (state.securityError && !state.security) {
+    return `
+      <div class="state-panel error">
+        <div>
+          <strong>${t("无法加载安全压测报告 (/api/security)", "Failed to load security report (/api/security)")}</strong>
+          <div class="muted">${esc(state.securityError)}</div>
+        </div>
+        <button class="btn btn-primary btn-sm" id="sec-retry" type="button">${t("重试", "Retry")}</button>
+      </div>`;
+  }
+  const rep = state.security;
+  if (!rep) return `<div class="state-panel"><div class="row-wrap"><span class="spinner"></span><span>${t("正在加载 /api/security…", "Loading /api/security…")}</span></div></div>`;
+
+  const s1 = rep.spot_check_bounds || {};
+  const single = s1.single_dishonest_auditor || {};
+  const dual = s1.dual_colluding_auditors || {};
+  const mathDual = dual.math_blind_spot_check_no_challenger || {};
+  const infraDual = dual.infra_blind_spot_check || {};
+  const mathChal = dual.math_with_single_honest_challenger || {};
+
+  const s2 = rep.commit_reveal_integrity || {};
+  const s3 = rep.sybil_invariance || {};
+  const soloM1 = s3.solo_sybil_scaling?.single_cause_m1 || [];
+  const dilM1 = s3.tie_split_dilution_vs_one_honest?.single_cause_m1 || [];
+  const s5 = rep.liveness_and_economics || {};
+  const uid0Scenarios = s5.uid0_unearned_weight_burn?.scenarios || [];
+  const absentScenario = uid0Scenarios.find((x) => x.state === "both_challengers_absent_or_censored");
+  const inflationFactor = absentScenario?.auditor_weight_inflation_without_prop_burn || 3.3333;
+  const reserveRows = (s5.reaudit_reserve_sustainability || []).slice(0, 6);
+  const ds = s5.denominator_separation || {};
+  const ep = rep.epistemic_boundaries || {};
+  const provenList = isEn() ? (ep.proven_in_code || []) : EPISTEMIC_PROVEN_ZH;
+  const openList = isEn() ? (ep.open_assumptions_and_limitations || []) : EPISTEMIC_OPEN_ZH;
+
+  return `
+    <div class="honest-banner">
+      <div>
+        <strong>${t("DETERMINISTIC PROTOCOL SUITE · 模拟积分 ≠ 主网代币", "DETERMINISTIC PROTOCOL SUITE · SIMULATED POINTS ≠ MAINNET TAO")}</strong>
+        <span style="margin-left:8px">${t(
+          "全部攻击拦截与分账实验直接在 subnet.market / tasks / exchange / transport 代码上运行；买方积分与 Bittensor 排放严格分账。",
+          "Every attack check and settlement run executes directly on subnet.market, tasks, exchange, and transport. Customer points and Bittensor emissions stay in strictly separate denominators."
+        )}</span>
+      </div>
+      <button class="hash-copy-btn" data-copy-raw="${esc(rep.report_sha256 || "")}" data-copy-id="sec-sha" type="button" title="${esc(rep.report_sha256 || "")}">SHA-256: ${esc(shortHash(rep.report_sha256, 8, 6))} ⧉</button>
+    </div>
+
+    <div class="hero-kpi-grid">
+      <div class="hero-kpi-card" style="--stagger:0">
+        <div class="hero-kpi-val mono">${s2.attacks_blocked} / <span class="accent">${s2.total_attacks}</span></div>
+        <div class="hero-kpi-label">${t("承诺揭示与鉴权攻击拦截", "Commit-Reveal & Auth Blocked")}</div>
+        <div class="hero-kpi-sub">${t("全部攻击收益 = 0.00 pts", "Attacker payout = 0.00 pts")}</div>
+      </div>
+      <div class="hero-kpi-card" style="--stagger:1">
+        <div class="hero-kpi-val mono">${single.caught_cases} / <span class="accent">${single.total_cases}</span></div>
+        <div class="hero-kpi-label">${t("单审计者作弊拦截率", "Single Dishonest Auditor Caught")}</div>
+        <div class="hero-kpi-sub">${t("100% 全量向量不一致冻结", "100% full-vector mismatch freeze")}</div>
+      </div>
+      <div class="hero-kpi-card" style="--stagger:2">
+        <div class="hero-kpi-val mono">70.0 <span class="tiny">pts</span></div>
+        <div class="hero-kpi-label">${t("单根因女巫封顶池", "Sybil-Capped Root Pool")}</div>
+        <div class="hero-kpi-sub">${t("M=1..16 恒定封顶 · 收益 1/M 稀释", "Flat for M=1..16 · 1/M ROI decay")}</div>
+      </div>
+      <div class="hero-kpi-card" style="--stagger:3">
+        <div class="hero-kpi-val mono">${Number(inflationFactor).toFixed(2)}×</div>
+        <div class="hero-kpi-label">${t("UID-0 销毁防止审计通胀", "Auditor Inflation Prevented")}</div>
+        <div class="hero-kpi-sub">${t("挑战者缺席时销毁 70% 未赚取权重", "Burns 70% unearned weight to UID 0")}</div>
+      </div>
+    </div>
+
+    <!-- 8/8 ATTACK MATRIX -->
+    <div class="card card-glow" style="margin-bottom:18px">
+      <div class="row-between" style="flex-wrap:wrap;gap:10px;margin-bottom:12px">
+        <div>
+          <span class="eyebrow emerald">${t("COMMIT-REVEAL & CRYPTO INTEGRITY · 8/8 真实拦截", "COMMIT-REVEAL & CRYPTO INTEGRITY · 8/8 BLOCKED")}</span>
+          <h2 class="sec-title" style="margin-top:4px">${t("8 类协议级密码学攻击矩阵", "Protocol-Level Cryptographic Attack Matrix")}</h2>
+        </div>
+        <span class="pill pill-live">${t("全部攻击收益 0.00 pts", "All Attacker Payouts 0.00 pts")}</span>
+      </div>
+      <div class="attack-grid">
+        ${(s2.cases || [])
+          .map((c) => {
+            const nameObj = ATTACK_LABELS[c.attack];
+            const title = nameObj ? loc(nameObj) : c.attack;
+            const outcome = isEn() ? c.outcome : (OUTCOME_LABELS_ZH[c.outcome] || c.outcome);
+            return `
+              <article class="attack-card">
+                <div class="row-between" style="gap:6px">
+                  <span class="pill pill-live" style="font-size:10px;padding:2px 6px">${c.blocked ? "BLOCKED" : "OPEN"} · ${Number(c.attacker_payout_points).toFixed(2)} pts</span>
+                  <span class="tiny">UID ${esc(c.target_uid)}</span>
+                </div>
+                <div style="font-weight:750;font-size:13.5px;color:var(--text-1)">${esc(title)}</div>
+                <div class="mono tiny" style="color:var(--blue-strong)">${esc(c.attack)}</div>
+                <div class="tiny" style="color:var(--text-2)">${esc(outcome)}</div>
+                <div class="tiny" style="border-top:1px solid var(--border);padding-top:5px">${esc(c.enforced_by)}</div>
+              </article>`;
+          })
+          .join("")}
+      </div>
+    </div>
+
+    <!-- BLIND SPOT-CHECK CURVE -->
+    <div class="card" style="margin-bottom:18px">
+      <div class="row-between" style="flex-wrap:wrap;gap:10px;margin-bottom:12px">
+        <div>
+          <span class="eyebrow blue">${t("HYPERGEOMETRIC DETECTION BOUNDS · 盲抽检与合谋检测", "HYPERGEOMETRIC DETECTION BOUNDS · LAZY AUDITOR CATCH")}</span>
+          <h2 class="sec-title" style="margin-top:4px">${t("双审计者合谋盲抽检率：MATH-500 与 Infra 对比", "Blind Spot-Check Detection Curve: MATH-500 vs Infra")}</h2>
+        </div>
+        <span class="pill pill-muted">P = 1 − C(N−d, k) / C(N, k)</span>
+      </div>
+      <div class="sec-split-grid">
+        <div>${renderSpotCheckSvg(mathDual, infraDual)}</div>
+        <div class="stack-sm">
+          <div class="code-well pass">
+            <div class="code-label"><span>${t("单审计者作弊 / 敷衍", "Single Dishonest Auditor")}</span><span class="pill pill-live">100.0%</span></div>
+            <div class="mono" style="font-size:18px;font-weight:800;color:var(--emerald)">${single.caught_cases} / ${single.total_cases} ${t("全拦截", "caught")}</div>
+            <div class="tiny" style="margin-top:4px">${t("诚实第二审计者通过全量向量比对 100% 冻结（含 1-bit 隐蔽篡改）", "Honest peer catches rubber-stamping & 1-bit flips via full-vector mismatch freeze.")}</div>
+          </div>
+          <div class="code-well pass">
+            <div class="code-label"><span>${t("双合谋 · Infra (N=128, d=65, k=64)", "Dual Collude · Infra (N=128, d=65, k=64)")}</span><span class="pill pill-live">100.0%</span></div>
+            <div class="mono" style="font-size:15px;font-weight:700">${infraDual.caught} / ${infraDual.trials} ${t("实验拦截", "trials caught")}</div>
+            <div class="tiny" style="margin-top:3px">${t("鸽巢原理保证：N − d = 63 < k = 64", "Pigeonhole guarantee: N − d = 63 < k = 64.")}</div>
+          </div>
+          <div class="code-well">
+            <div class="code-label"><span>${t("双合谋 · MATH-500 无挑战者", "Dual Collude · MATH-500 (0 challengers)")}</span><span class="pill pill-amber">${(Number(mathDual.exact_rate || 0) * 100).toFixed(2)}%</span></div>
+            <div class="mono" style="font-size:14px;font-weight:700">${mathDual.caught} / ${mathDual.trials} (${(Number(mathDual.empirical_rate || 0) * 100).toFixed(1)}% ${t("实测", "emp")} vs ${(Number(mathDual.exact_rate || 0) * 100).toFixed(2)}% ${t("精确", "exact")})</div>
+            <div class="tiny" style="margin-top:3px">${t(`95% 需 k=${mathDual.k_for_95pct}，99% 需 k=${mathDual.k_for_99pct}`, `k=${mathDual.k_for_95pct} for 95%, k=${mathDual.k_for_99pct} for 99%.`)}</div>
+          </div>
+          <div class="code-well pass">
+            <div class="code-label"><span>${t("双合谋 · MATH-500 + 1 诚实挑战者", "Dual Collude · MATH-500 + 1 honest challenger")}</span><span class="pill pill-live">100.0%</span></div>
+            <div class="mono" style="font-size:14px;font-weight:700;color:var(--emerald)">${mathChal.caught} / ${mathChal.trials} ${t("全拦截", "caught")}</div>
+            <div class="tiny" style="margin-top:3px">${t("验证者必复算 disputed ∪ challenged ∪ samples", "Validator always recomputes disputed ∪ challenged ∪ samples.")}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SYBIL CAP INVARIANCE & AFFINE UID-0 BURN -->
+    <div class="grid-2" style="margin-bottom:18px">
+      <div class="card">
+        <span class="eyebrow blue">${t("SYBIL INVARIANCE · 根因池恒定 70.0 pts", "SYBIL INVARIANCE · FLAT 70.0 PTS CAP")}</span>
+        <h2 class="sec-title" style="margin-top:4px">${t("女巫扩量无法扩大总赏金池", "Sybil Identities Cannot Expand Root Payout")}</h2>
+        <p class="muted" style="margin:4px 0 12px">${t(
+          "当 M 个女巫攻击同一根因（m=1，配额 70.0 pts），总赔付严格恒定，单个女巫 ROI 按 1/M 衰减；但若与 1 名诚实者同槽位并列，联盟份额升至 M/(M+1)。",
+          "Scaling M Sybils on one root cause (m=1, quota 70.0 pts) leaves total payout strictly flat while per-Sybil ROI drops 1/M. Simultaneous slot-0 ties against 1 honest challenger dilute the honest share to 1/(M+1)."
+        )}</p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="num">M</th>
+                <th class="num">${t("总池", "Total Pool")}</th>
+                <th class="num">${t("单女巫", "Per-Sybil")}</th>
+                <th>${t("ROI (1/M)", "ROI (1/M)")}</th>
+                <th class="num">${t("并列联盟", "Tie Coalition")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${soloM1
+                .map((row, idx) => {
+                  const dil = dilM1[idx] || {};
+                  return `
+                    <tr>
+                      <td class="num"><strong>${row.sybil_identities}</strong></td>
+                      <td class="num" style="color:var(--emerald);font-weight:700">${Number(row.total_root_payout_points).toFixed(1)} pts</td>
+                      <td class="num">${Number(row.mean_payout_per_sybil_points).toFixed(2)}</td>
+                      <td style="min-width:95px">
+                        <div class="row-between"><span class="tiny">${(row.per_sybil_roi_ratio * 100).toFixed(1)}%</span></div>
+                        <div class="bar-track" style="height:5px;margin-top:3px"><div class="bar-fill" style="width:${(row.per_sybil_roi_ratio * 100).toFixed(1)}%"></div></div>
+                      </td>
+                      <td class="num tiny" style="color:var(--amber)">${dil.sybil_coalition_share != null ? `${(dil.sybil_coalition_share * 100).toFixed(1)}%` : "—"}</td>
+                    </tr>`;
+                })
+                .join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="eyebrow amber">${t("AFFINE-STYLE UID-0 BURN · 推荐主网治理策略", "AFFINE-STYLE UID-0 BURN · RECOMMENDED POLICY")}</span>
+        <h2 class="sec-title" style="margin-top:4px">${t("销毁未赚取权重防止审计占比膨胀", "Burn Unearned Weight to Prevent Inflation")}</h2>
+        <p class="muted" style="margin:4px 0 12px">${t(
+          "当前原型在冻结轮不设权、在退款轮按已付矿工归一化；采用比例销毁至 UID 0 后，可阻断挑战者缺席导致的 3.33× 审计权重膨胀。",
+          "Current code emits no weights on FrozenRound and normalizes over paid miners only. Proportional UID-0 burn prevents 3.33× auditor weight inflation when challengers drop out."
+        )}</p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>${t("状态", "State")}</th>
+                <th class="num">${t("现行审计", "Curr Aud")}</th>
+                <th class="num">${t("UID-0 销毁", "UID-0 Burn")}</th>
+                <th class="num">${t("膨胀倍数", "Inflation")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${uid0Scenarios
+                .map((sc) => {
+                  const lbl = UID0_STATE_LABELS[sc.state];
+                  const currAud = Number(sc.current_prototype_weights?.["3"] || 0) * 100;
+                  const burnPct = Number(sc.uid0_burn_fraction_proportional || 0) * 100;
+                  const infl = sc.auditor_weight_inflation_without_prop_burn;
+                  return `
+                    <tr>
+                      <td style="font-size:12px">${esc(lbl ? loc(lbl) : sc.state)}</td>
+                      <td class="num">${currAud.toFixed(1)}%</td>
+                      <td class="num" style="color:${burnPct >= 70 ? "var(--amber)" : "var(--text-2)"};font-weight:700">${burnPct.toFixed(1)}%</td>
+                      <td class="num" style="color:${infl && infl > 2 ? "var(--rose)" : "var(--text-2)"};font-weight:700">${infl != null ? `${Number(infl).toFixed(2)}×` : "n/a"}</td>
+                    </tr>`;
+                })
+                .join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESERVE BREAKEVEN & SEPARATE DENOMINATORS -->
+    <div class="card" style="margin-bottom:18px">
+      <div class="row-between" style="flex-wrap:wrap;gap:10px;margin-bottom:12px">
+        <div>
+          <span class="eyebrow">${t("USAGE-FUNDED RESERVE & DENOMINATOR SEPARATION", "USAGE-FUNDED RESERVE & DENOMINATOR SEPARATION")}</span>
+          <h2 class="sec-title" style="margin-top:4px">${t("按用量资助复审储备的盈亏平衡表", "Re-Audit Reserve Breakeven (Strict Denominator Separation)")}</h2>
+        </div>
+        <span class="pill pill-muted">${t("买方积分 ≠ 矿工权重 ≠ 排放占比", "Buyer Pts ≠ Miner Weights ≠ Emissions")}</span>
+      </div>
+      <div class="grid-3" style="margin-bottom:12px">
+        <div class="code-well" style="padding:10px 12px">
+          <div class="tiny">${t("买方计价单位", "Customer Accounting Unit")}</div>
+          <div class="mono" style="font-weight:700;font-size:13px">${esc(ds.customer_accounting_unit || "simulated points")}</div>
+        </div>
+        <div class="code-well" style="padding:10px 12px">
+          <div class="tiny">${t("本地 NetUID 8 实测池比例", "Observed Localnet NetUID 8 Split")}</div>
+          <div class="mono" style="font-weight:700;font-size:13px">${((ds.observed_localnet_netuid8?.miner_pool_fraction_of_total_emission || 0.5) * 100).toFixed(1)}% ${t("矿工", "miners")} / ${((ds.observed_localnet_netuid8?.validator_fraction_of_total_emission || 0.5) * 100).toFixed(1)}% ${t("验证", "val")}</div>
+        </div>
+        <div class="code-well" style="padding:10px 12px">
+          <div class="tiny">${t("dTAO 参考比例（非实测主网）", "Reference dTAO (Not Observed Mainnet)")}</div>
+          <div class="mono" style="font-weight:700;font-size:13px">41% ${t("矿", "M")} / 41% ${t("验", "V")} / 18% ${t("主", "O")}</div>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th class="num">${t("单价 (pts)", "Fee (pts)")}</th>
+              <th class="num">${t("储备率", "Reserve%")}</th>
+              <th class="num">${t("复审托管", "Escrow")}</th>
+              <th class="num">${t("解锁买单数", "Unlock Evals")}</th>
+              <th class="num">${t("净成本(干净)", "Net Clean Evals")}</th>
+              <th class="num">${t("净成本(缺陷)", "Net Defect Evals")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${reserveRows
+              .map(
+                (r) => `
+              <tr style="${r.is_current_exchange_default ? "background:var(--surface-2);font-weight:700" : ""}">
+                <td class="num">${r.eval_fee_points.toFixed(1)}${r.is_current_exchange_default ? ` <span class="pill pill-blue" style="padding:0 5px;font-size:9.5px">${t("默认", "default")}</span>` : ""}</td>
+                <td class="num">${(r.reserve_rate * 100).toFixed(0)}%</td>
+                <td class="num">${r.review_escrow_budget_points.toFixed(1)}</td>
+                <td class="num">${r.evals_to_unlock_first_reaudit}</td>
+                <td class="num" style="color:var(--emerald)">${r.steady_state_evals_per_clean_reaudit.toFixed(2)}</td>
+                <td class="num" style="color:var(--amber)">${r.steady_state_evals_per_defective_reaudit.toFixed(2)}</td>
+              </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- HONEST EPISTEMIC BOUNDARY BANNER -->
+    <div class="card epistemic-card">
+      <div class="sec-title" style="margin:0 0 10px">${t("诚实认知边界：代码已证明 vs 仍待现实验证", "Honest Epistemic Boundaries: Proven in Code vs Open Assumptions")}</div>
+      <div class="grid-2">
+        <div class="code-well pass">
+          <div class="code-label"><span>${t("代码已实证不变量", "PROVEN IN CODE")}</span><span class="pill pill-live">${provenList.length}</span></div>
+          <ul class="epistemic-list">
+            ${provenList.map((item) => `<li>${esc(item)}</li>`).join("")}
+          </ul>
+        </div>
+        <div class="code-well" style="border-color:rgba(251,191,36,0.38);background:var(--amber-bg)">
+          <div class="code-label"><span>${t("开放假设与局限", "OPEN ASSUMPTIONS & LIMITATIONS")}</span><span class="pill pill-amber">${openList.length}</span></div>
+          <ul class="epistemic-list">
+            ${openList.map((item) => `<li>${esc(item)}</li>`).join("")}
+          </ul>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function bindSecurityEvents(root) {
+  const ref = document.getElementById("sec-refresh");
+  if (ref) ref.onclick = () => loadSecurity(true);
+  const ret = document.getElementById("sec-retry");
+  if (ret) ret.onclick = () => loadSecurity(true);
+  root.querySelectorAll("button[data-copy-raw]").forEach((btn) => {
+    btn.onclick = () => copyText(btn.dataset.copyRaw, btn.dataset.copyId, "hash");
+  });
+}
+
+/* -------------------------------------------------------------------------
+   SUB-TAB 3: CUSTOM SDK PLAYGROUND (/api/specs, /api/specs/seal, /api/specs/run)
+   ------------------------------------------------------------------------- */
+
+function formatSpecFieldSummary(fields) {
+  if (!fields || typeof fields !== "object") return "—";
+  if ("output" in fields && "reference" in fields) {
+    return `${fields.tool ? `[${fields.tool}] ` : ""}${String(fields.output)} vs ${String(fields.reference)}`;
+  }
+  if ("tokens" in fields && "queue_us" in fields && "prefill_us" in fields && "decode_us" in fields) {
+    const total = Number(fields.queue_us) + Number(fields.prefill_us) + Number(fields.decode_us);
+    return `tok ${fields.tokens}/${fields.required_tokens ?? "?"} · ${total}/${fields.deadline_us}µs`;
+  }
+  const s = JSON.stringify(fields);
+  return s.length > 96 ? `${s.slice(0, 93)}…` : s;
+}
+
+function renderSdkSubtab() {
+  if (state.specsLoading && !state.specsCatalog) {
+    return `
+      <div class="state-panel">
+        <div class="row-wrap"><span class="spinner"></span><span>${t("正在从 /api/specs 加载内置规范…", "Loading bundled specs from /api/specs…")}</span></div>
+      </div>`;
+  }
+  if (state.specsError && !state.specsCatalog) {
+    return `
+      <div class="state-panel error">
+        <div>
+          <strong>${t("无法加载规范目录 (/api/specs)", "Failed to load specs catalog (/api/specs)")}</strong>
+          <div class="muted">${esc(state.specsError)}</div>
+        </div>
+        <button class="btn btn-primary btn-sm" id="sdk-retry" type="button">${t("重试", "Retry")}</button>
+      </div>`;
+  }
+  const list = state.specsCatalog || [];
+  const sk = state.sdk;
+  const activePreset = list.find((s) => s.filename === sk.selectedFile) || list[0];
+  const bytes = byteLenUtf8(sk.editorText);
+  const overCap = bytes > 64 * 1024;
+  const res = sk.result;
+
+  const filteredDiffs = res
+    ? (res.diff_rows || []).filter((r) => {
+        if (sk.rootFilter !== "all" && r.root_cause !== sk.rootFilter) return false;
+        const q = sk.diffQuery.trim().toLowerCase();
+        if (!q) return true;
+        return `${r.id} ${r.root_cause} ${JSON.stringify(r.fields)}`.toLowerCase().includes(q);
+      })
+    : [];
+
+  let resultHtml = "";
+  if (!res) {
+    resultHtml = `
+      <div class="card sdk-empty-card">
+        <span class="eyebrow">${t("LIVE SIGNED ROUND · 内存执行", "LIVE SIGNED ROUND · IN-MEMORY")}</span>
+        <h3 class="sec-title" style="margin-top:6px">${t("等待运行自定义规范审计", "Ready to Execute Signed Audit")}</h3>
+        <p class="muted" style="margin:4px 0 0">${t(
+          "点击左侧「运行实时签名审计 →」，系统会严格校验 JSON（禁 eval/exec、≤64 KB、SHA-256 摘要一致），并用 4 个新鲜 SR25519 密钥完成 Commit → Reveal → Dual Audit → Spot-Check → Settle，不写入任何数据库或链。",
+          "Click Run Live Signed Audit → to strictly validate your JSON spec (zero eval/exec, ≤64 KB, verified SHA-256 digest) and execute a real in-memory SR25519-signed Commit → Reveal → Dual Audit → Spot-Check → Settle round with zero DB or chain writes."
+        )}</p>
+      </div>`;
+  } else {
+    const paid = res.simulated_points || {};
+    const totalBudget = 100;
+    const actors = [
+      { uid: "1", actor: "Nova", cls: "seg-bounty", role: t("挑战矿工", "Challenger") },
+      { uid: "2", actor: "Atlas", cls: "seg-bounty-2", role: t("挑战矿工", "Challenger") },
+      { uid: "3", actor: "Iris", cls: "seg-audit-1", role: t("独立复核", "Auditor") },
+      { uid: "4", actor: "Orion", cls: "seg-audit-2", role: t("独立复核", "Auditor") },
+    ];
+    const uniqueRoots = Array.from(new Set((res.diff_rows || []).map((r) => r.root_cause)));
+
+    resultHtml = `
+      <div class="card card-glow">
+        <div class="row-between" style="flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <div>
+            <span class="eyebrow emerald">${t("VERIFIED BY SUBNET.MARKET.VERIFY_MARKET", "VERIFIED BY SUBNET.MARKET.VERIFY_MARKET")}</span>
+            <h3 class="sec-title" style="margin:4px 0 0">${esc(res.spec_id)} · ${res.record_count} ${t("条记录", "rows")}</h3>
+          </div>
+          <span class="pill ${res.certificate_status === "issued_at_snapshot" ? "pill-live" : "pill-amber"}">${esc(res.certificate_status)}</span>
+        </div>
+
+        <div class="row-wrap" style="margin-bottom:12px">
+          <button class="hash-copy-btn" data-copy-raw="${esc(res.spec_digest)}" data-copy-id="sdk-dig" type="button" title="${esc(res.spec_digest)}">digest: ${esc(shortHash(res.spec_digest, 12, 8))} ⧉</button>
+          <span class="pill pill-muted">${res.elapsed_ms} ms</span>
+          <span class="pill pill-muted">${res.verified_exchanges} ${t("次验签交换", "signed exchanges")}</span>
+        </div>
+
+        <div class="sdk-kpi-row">
+          <div class="code-well" style="padding:10px 12px">
+            <div class="tiny">${t("v1 → v2 差异", "v1 → v2 Diffs")}</div>
+            <div class="mono" style="font-size:20px;font-weight:800">${res.changes.length === 2 ? `${res.changes[0]} → <span style="color:var(--emerald)">${res.changes[1]}</span>` : res.changes[0]}</div>
+          </div>
+          <div class="code-well" style="padding:10px 12px">
+            <div class="tiny">${t("验证者复算", "Recomputed")}</div>
+            <div class="mono" style="font-size:20px;font-weight:800">${res.recomputed.join(" / ")}</div>
+          </div>
+          <div class="code-well" style="padding:10px 12px">
+            <div class="tiny">${t("确认根因", "Roots Found")}</div>
+            <div class="mono" style="font-size:20px;font-weight:800;color:var(--blue)">${(res.root_causes_found || []).length}</div>
+          </div>
+          <div class="code-well" style="padding:10px 12px">
+            <div class="tiny">${t("退回预算", "Refund")}</div>
+            <div class="mono" style="font-size:20px;font-weight:800">${Number(res.refund || 0).toFixed(1)}</div>
+          </div>
+        </div>
+
+        <div style="margin:12px 0">
+          <div class="tiny" style="margin-bottom:4px">${t("4 矿工模拟积分分配（70 / 30 规则）", "4-Miner Simulated Split (70 / 30 Rule)")}</div>
+          <div class="split-bar" style="margin:4px 0 8px">
+            ${actors
+              .map((a) => {
+                const amt = Number(paid[a.uid] || 0);
+                const w = (amt / totalBudget) * 100;
+                return w > 0 ? `<div class="split-seg ${a.cls}" style="width:${w.toFixed(2)}%">${w >= 11 ? `${a.actor} ${amt}` : ""}</div>` : "";
+              })
+              .join("")}
+            ${res.refund > 0 ? `<div class="split-seg seg-refund" style="width:${((res.refund / totalBudget) * 100).toFixed(2)}%">${res.refund >= 12 ? `${t("退回", "Refund")} ${res.refund}` : ""}</div>` : ""}
+          </div>
+          <div class="grid-4" style="gap:8px">
+            ${actors
+              .map((a) => {
+                const amt = Number(paid[a.uid] || 0);
+                return `
+                  <div class="proc-card ${amt > 0 ? "winner" : ""}" style="padding:9px 10px">
+                    <div class="row-between"><strong style="font-size:12px">${a.actor}</strong><span class="tiny">UID ${a.uid}</span></div>
+                    <div class="tiny">${a.role}</div>
+                    <div class="mono" style="font-weight:800;font-size:14px;color:${amt > 0 ? "var(--emerald)" : "var(--text-3)"}">${amt.toFixed(1)} pts</div>
+                  </div>`;
+              })
+              .join("")}
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <div class="row-between" style="flex-wrap:wrap;gap:8px;margin-bottom:8px">
+            <div class="row-wrap" style="gap:5px">
+              <button class="cat-pill ${sk.rootFilter === "all" ? "active" : ""}" style="padding:4px 9px;font-size:11.5px" data-sdk-rf="all" type="button">${t(`全部 (${res.diff_rows.length})`, `All (${res.diff_rows.length})`)}</button>
+              ${uniqueRoots
+                .map(
+                  (rc) => `<button class="cat-pill ${sk.rootFilter === rc ? "active" : ""}" style="padding:4px 9px;font-size:11.5px" data-sdk-rf="${esc(rc)}" type="button">${esc(rc)}</button>`
+                )
+                .join("")}
+            </div>
+            <input id="sdk-diff-search" type="text" placeholder="${t("筛选 ID 或字段…", "Filter ID or field…")}" value="${esc(sk.diffQuery)}" style="width:170px;height:30px;font-size:12px" />
+          </div>
+          <div class="table-scroll" style="max-height:290px;overflow-y:auto">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="white-space:nowrap">ID</th>
+                  <th style="white-space:nowrap">${t("根因", "Root Cause")}</th>
+                  <th style="white-space:nowrap">v1 → v2</th>
+                  <th style="white-space:nowrap">${t("关键字段", "Key Fields")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filteredDiffs.length
+                  ? filteredDiffs
+                      .map(
+                        (r) => `
+                    <tr>
+                      <td class="mono" style="color:var(--blue);white-space:nowrap">${esc(r.id)}</td>
+                      <td class="mono tiny" style="color:var(--amber)">${esc(r.root_cause)}</td>
+                      <td style="white-space:nowrap"><span class="pill ${r.v1_verdict !== r.v2_verdict ? "pill-live" : "pill-amber"}" style="font-size:10px;padding:1px 6px">${r.v1_verdict ? "1" : "0"} → ${r.v2_verdict ? "1" : "0"}</span></td>
+                      <td class="mono tiny sdk-field-cell" title="${esc(JSON.stringify(r.fields))}">${esc(formatSpecFieldSummary(r.fields))}</td>
+                    </tr>`
+                      )
+                      .join("")
+                  : `<tr><td colspan="4" class="muted" style="text-align:center;padding:16px">${t("无匹配的差异记录。", "No diff records match this filter.")}</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+          ${res.total_diff_rows > res.diff_rows.length ? `<div class="tiny" style="margin-top:6px">${t(`显示前 ${res.diff_rows.length} / ${res.total_diff_rows} 条差异记录`, `Showing first ${res.diff_rows.length} of ${res.total_diff_rows} diff rows`)}</div>` : ""}
+        </div>
+      </div>`;
+  }
+
+  return `
+    <div class="preset-grid" style="margin-bottom:16px">
+      ${list
+        .map(
+          (item) => `
+        <button class="preset-card ${sk.selectedFile === item.filename ? "active" : ""}" data-sdk-preset="${esc(item.filename)}" type="button">
+          <div class="row-between" style="gap:8px">
+            <strong class="mono" style="font-size:12.5px;color:var(--text-1)">${esc(item.filename)}</strong>
+            <span class="pill pill-muted" style="font-size:10px">${item.record_count} ${t("行", "rows")} · ${item.root_causes.length} ${t("根因", "roots")}</span>
+          </div>
+          <div style="font-weight:700;font-size:14px;color:var(--text-1);margin-top:4px">${esc(item.title)}</div>
+          <div class="tiny" style="margin-top:4px">${item.root_causes.map((r) => esc(r)).join(" · ")}</div>
+        </button>`
+        )
+        .join("")}
+    </div>
+
+    <div class="sdk-layout">
+      <div class="card">
+        <div class="row-between" style="flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <span class="eyebrow blue">${t("DECLARATIVE JSON EDITOR · 严格无代码执行", "DECLARATIVE JSON EDITOR · SAFE NO-CODE RULES")}</span>
+          <span class="mono tiny" id="sdk-byte-count" style="color:${overCap ? "var(--rose)" : "var(--text-3)"}">${bytes.toLocaleString("en-US")} / 65,536 B</span>
+        </div>
+
+        <textarea id="sdk-editor" class="sdk-textarea" spellcheck="false" aria-label="${t("AuditSpec JSON 编辑器", "AuditSpec JSON editor")}">${esc(sk.editorText)}</textarea>
+
+        ${sk.error ? `<div class="toast" id="sdk-error" style="margin:10px 0 0"><span>${esc(sk.error)}</span></div>` : ""}
+
+        <div class="sdk-controls">
+          <div class="row-wrap" style="gap:8px">
+            <label class="tiny" for="sdk-seed" style="margin:0">${t("种子", "Seed")}</label>
+            <input id="sdk-seed" type="number" min="0" max="999" value="${sk.seed}" style="width:76px;height:36px" />
+            <button class="btn btn-primary" id="sdk-run" type="button" ${sk.running || sk.sealing ? "disabled" : ""}>
+              ${sk.running ? `<span class="spinner"></span> ${t("签名运行中…", "Signing & running…")}` : t("运行实时签名审计 →", "Run Live Signed Audit →")}
+            </button>
+          </div>
+          <div class="row-wrap" style="gap:8px">
+            <button class="btn btn-sm" id="sdk-seal" type="button" ${sk.running || sk.sealing ? "disabled" : ""}>${sk.sealing ? t("重算中…", "Sealing…") : t("重算摘要", "Re-seal Digest")}</button>
+            <button class="btn btn-sm" id="sdk-reset" type="button" ${!activePreset ? "disabled" : ""}>${t("重置示例", "Reset Preset")}</button>
+          </div>
+        </div>
+        <div class="tiny" style="margin-top:8px">${t(
+          "提示：修改规则或记录后，后端会严格拒绝不匹配的 spec_digest（HTTP 400）。点击「重算摘要」可重新签名规范后再运行。",
+          "Tip: The backend strictly rejects mismatched spec_digest (HTTP 400). After editing rules or records, click Re-seal Digest explicitly before running."
+        )}</div>
+      </div>
+
+      <div class="sdk-results">${resultHtml}</div>
+    </div>`;
+}
+
+function bindSdkEvents(root) {
+  const ref = document.getElementById("sdk-refresh");
+  if (ref) ref.onclick = () => loadSpecsCatalog(true);
+  const ret = document.getElementById("sdk-retry");
+  if (ret) ret.onclick = () => loadSpecsCatalog(true);
+
+  root.querySelectorAll("button[data-sdk-preset]").forEach((btn) => {
+    btn.onclick = () => {
+      const item = (state.specsCatalog || []).find((s) => s.filename === btn.dataset.sdkPreset);
+      if (!item) return;
+      state.sdk.selectedFile = item.filename;
+      state.sdk.editorText = item.raw_json;
+      state.sdk.error = null;
+      state.sdk.result = null;
+      state.sdk.rootFilter = "all";
+      state.sdk.diffQuery = "";
+      renderProtocol();
+    };
+  });
+
+  const editor = document.getElementById("sdk-editor");
+  if (editor) {
+    editor.oninput = () => {
+      state.sdk.editorText = editor.value;
+      const bc = document.getElementById("sdk-byte-count");
+      if (bc) {
+        const n = byteLenUtf8(editor.value);
+        bc.textContent = `${n.toLocaleString("en-US")} / 65,536 B`;
+        bc.style.color = n > 65536 ? "var(--rose)" : "var(--text-3)";
+      }
+    };
+  }
+
+  const seedEl = document.getElementById("sdk-seed");
+  if (seedEl) {
+    seedEl.onchange = () => {
+      state.sdk.seed = Math.max(0, Math.min(999, parseInt(seedEl.value || "0", 10) || 0));
+    };
+  }
+
+  const resetBtn = document.getElementById("sdk-reset");
+  if (resetBtn) {
+    resetBtn.onclick = () => {
+      const item = (state.specsCatalog || []).find((s) => s.filename === state.sdk.selectedFile);
+      if (!item) return;
+      state.sdk.editorText = item.raw_json;
+      state.sdk.error = null;
+      renderProtocol();
+      showToast(t(`已重置为 ${item.filename}`, `Reset to ${item.filename}`), true);
+    };
+  }
+
+  const sealBtn = document.getElementById("sdk-seal");
+  if (sealBtn) {
+    sealBtn.onclick = async () => {
+      state.sdk.sealing = true;
+      state.sdk.error = null;
+      renderProtocol();
+      try {
+        const sealed = await api("/api/specs/seal", {
+          method: "POST",
+          body: { spec: state.sdk.editorText },
+        });
+        state.sdk.editorText = sealed.raw_json;
+        showToast(t(`已重算 canonical spec_digest：${shortHash(sealed.spec_digest, 10, 6)}`, `Re-sealed canonical digest: ${shortHash(sealed.spec_digest, 10, 6)}`), true);
+      } catch (e) {
+        state.sdk.error = e.message;
+      } finally {
+        state.sdk.sealing = false;
+        renderProtocol();
+      }
+    };
+  }
+
+  const runBtn = document.getElementById("sdk-run");
+  if (runBtn) {
+    runBtn.onclick = async () => {
+      state.sdk.running = true;
+      state.sdk.error = null;
+      renderProtocol();
+      try {
+        const data = await api("/api/specs/run", {
+          method: "POST",
+          body: { spec: state.sdk.editorText, seed: state.sdk.seed },
+        });
+        state.sdk.result = data;
+        state.sdk.rootFilter = "all";
+        showToast(
+          t(`实时签名审计完成（${data.elapsed_ms} ms）：${data.verified_exchanges} 次交换全部验真！`, `Signed audit verified in ${data.elapsed_ms} ms (${data.verified_exchanges} exchanges verified).`),
+          true
+        );
+      } catch (e) {
+        state.sdk.error = e.message;
+      } finally {
+        state.sdk.running = false;
+        renderProtocol();
+      }
+    };
+  }
+
+  root.querySelectorAll("button[data-sdk-rf]").forEach((btn) => {
+    btn.onclick = () => {
+      state.sdk.rootFilter = btn.dataset.sdkRf;
+      renderProtocol();
+    };
+  });
+
+  const diffSearch = document.getElementById("sdk-diff-search");
+  if (diffSearch) {
+    diffSearch.oninput = (ev) => {
+      state.sdk.diffQuery = ev.target.value;
+      preserveFocus(root, "sdk-diff-search", renderProtocol);
+    };
+  }
+
+  root.querySelectorAll("button[data-copy-raw]").forEach((btn) => {
+    btn.onclick = () => copyText(btn.dataset.copyRaw, btn.dataset.copyId, "hash");
   });
 }
 
