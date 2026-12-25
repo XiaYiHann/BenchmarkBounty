@@ -2,7 +2,7 @@
 
 **Trusted Evaluation for Everyone — The Integrity & Grading Layer for the Bittensor Ecosystem.**
 
-`2026 Bittensor Global Hackathon` · `Track 1: Build a Subnet` · `Python 3.12` · `Bittensor v11.3.11` · `244 Tests` · `EthanXIA`
+`2026 Bittensor Global Hackathon` · `Track 1: Build a Subnet` · `Python 3.12` · `Bittensor v11.3.11` · `247 Tests` · `EthanXIA`
 
 [Submission pack](docs/HACKATHON_SUBMISSION.md) · [Testnet runbook](docs/TESTNET_DEPLOY.md) · [Incentive & security proof](docs/INCENTIVE_ANALYSIS.md) · [Run the MVP](evidence/demo/README.md) · [60-second video](promo/Benchmark-Bounty.mp4) · [Seven-slide deck](pitch/Benchmark-Bounty-Track1.pdf) · [中文提案](PROPOSAL.md) · [中文讲稿](pitch/README.md)
 
@@ -27,7 +27,7 @@ Built cleanly on top of the 2026-12-13 Proof of Intelligence Ideathon baseline (
 - **Declarative JSON `AuditSpec` SDK** ([subnet/specs.py](subnet/specs.py)): Safe `benchmark-bounty-spec/1` contracts with zero `eval`/`exec`, 3 independent exact-arithmetic engines, `--spec` CLI execution, and 2 showcase specs — 60-row LLM tool-calling equivalence ([tool_call_json_audit.json](examples/specs/tool_call_json_audit.json)) and 32-row multi-stage inference SLA ([custom_sla_audit.json](examples/specs/custom_sla_audit.json)).
 - **Standalone Multi-Host TCP Daemons + Bittensor v11 Testnet Layer** ([subnet/node.py](subnet/node.py), [subnet/testnet.py](subnet/testnet.py)): Real TCP miner/validator processes with `/healthz`, Prometheus `/metrics`, `--loop`, hard mainnet guard (`FINNEY_GENESIS_HASH` check), signed `bb-node/1` peer discovery, CRv2 `CommitWeights` auto-handling, `--burn-uid0-on-zero`, and operator runbook ([docs/TESTNET_DEPLOY.md](docs/TESTNET_DEPLOY.md)).
 - **Adversarial Security & Economic Sustainability Suite** ([subnet/adversarial.py](subnet/adversarial.py), [docs/INCENTIVE_ANALYSIS.md](docs/INCENTIVE_ANALYSIS.md)): Exact hypergeometric spot-check bounds, `8/8` commit–reveal & auth attacks blocked (`0.00` pts), `6/6` single-auditor dishonesty caught, Sybil cap invariance + tie-split dilution quantification, `O(k + |D|)` scaling, UID-0 burn analysis, and denominator-separated dTAO tables.
-- **Bilingual EN/中文 Taostats-Grade Workbench** ([bounty/desk.py](bounty/desk.py), [web/](web/)): Instant `EN / 中文` switch, 6-stage `Protocol` view (`/api/protocol`), copyable provenance cards (`BLAKE2b-256`, `SHA-256`, SS58 short-keys), embeddable SVG badges (`GET /badge/<case>.svg`), microsecond latency bars, and MATH-500 exact rational trace drawer.
+- **Bilingual EN/中文 Taostats-Grade Workbench** ([bounty/desk.py](bounty/desk.py), [web/](web/), [subnet/api.py](subnet/api.py)): Instant `EN / 中文` switch, 3-segment `Protocol` console — `Overview & Proofs` (6-stage pipeline, `/api/protocol`, provenance cards, embeddable SVG badges `GET /badge/<case>.svg`), `Security & Economics` (`/api/security`, `/v1/adversarial`), and interactive `Custom SDK Playground` (`/api/specs`, `POST /api/specs/run`, `/v1/specs`) — plus microsecond latency bars and MATH-500 exact rational trace drawer.
 - **Production Container & CI Packaging** ([Dockerfile](Dockerfile), [docker-compose.yml](docker-compose.yml), [CI workflow](.github/workflows/ci.yml)): Non-root Python 3.12 + `uv` image, `/health` checks, hotkey-only `:ro` Testnet miner template (`coldkey` offline), and GitHub Actions running `make check`, adversarial JSON audit, and `--spec` E2E smoke test.
 
 ## Try it locally
