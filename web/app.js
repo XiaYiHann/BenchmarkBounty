@@ -176,7 +176,7 @@ const BOUNTY_TASKS = [
     rewardNote: { zh: "首发现独得 70", en: "First finder wins 70" },
     mode: "order",
     dataset: "vsr-math500-rational-v1",
-    orderName: "MATH-500 · 找错悬赏",
+    orderName: { zh: "MATH-500 · 找错悬赏", en: "MATH-500 · Challenge Bounty" },
   },
   {
     id: "bounty-math-audit",
@@ -196,7 +196,7 @@ const BOUNTY_TASKS = [
     rewardNote: { zh: "每版 7.5 · 稳定报酬", en: "7.5/version · Flat fee" },
     mode: "replay",
     dataset: "vsr-math500-rational-v1",
-    orderName: "MATH-500 · 全量复核",
+    orderName: { zh: "MATH-500 · 全量复核", en: "MATH-500 · Full Dual Audit" },
   },
   {
     id: "bounty-retrieval-dual",
@@ -235,7 +235,7 @@ const BOUNTY_TASKS = [
     rewardNote: { zh: "轻量 3 题演示", en: "3-item walkthrough" },
     mode: "order",
     dataset: "mini",
-    orderName: "MiniMath · 排名翻转",
+    orderName: { zh: "MiniMath · 排名翻转", en: "MiniMath · Ranking Flip" },
   },
 ];
 
@@ -996,6 +996,15 @@ function renderBenchmarkDetail(root, bmId) {
    TAB 2: CLAIMABLE BOUNTY BOARD + FOCUSED 3-STEP TASK WORKSPACE
    ========================================================================= */
 
+function displayOrderName(name) {
+  for (const tk of BOUNTY_TASKS) {
+    if (tk.orderName && (name === tk.orderName.zh || name === tk.orderName.en)) {
+      return loc(tk.orderName);
+    }
+  }
+  return name;
+}
+
 async function claimBountyTask(taskId) {
   const task = BOUNTY_TASKS.find((tk) => tk.id === taskId);
   if (!task) return;
@@ -1014,7 +1023,7 @@ async function claimBountyTask(taskId) {
     await runBusy(async () => {
       const order = await api("/api/orders", {
         method: "POST",
-        body: { name: task.orderName, budget: 100, version: "v1", dataset: task.dataset },
+        body: { name: loc(task.orderName), budget: 100, version: "v1", dataset: task.dataset },
       });
       state.claimed[taskId].order = order;
       state.activeOrder = order;
@@ -1553,7 +1562,7 @@ function renderTaskWorkspace(root) {
       <div class="row-between" style="flex-wrap:wrap;gap:10px">
         <div class="row-wrap">
           <button class="btn btn-sm" id="ws-back" type="button">${t("← 返回悬赏板", "← Back to Bounties")}</button>
-          <strong style="font-size:16px">${esc(order.name)}</strong>
+          <strong style="font-size:16px">${esc(displayOrderName(order.name))}</strong>
           <span class="pill pill-blue">${esc(v)}.0</span>
           <span class="tiny">${t(`预算 ${pts(budget)} · 已发 ${pts(order.paid)} · 余额 ${pts(order.balance)}`, `Budget ${pts(budget)} · Paid ${pts(order.paid)} · Bal ${pts(order.balance)}`)}</span>
         </div>
