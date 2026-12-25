@@ -7,6 +7,7 @@ transactional ledger, VSR archive, miner arena and signed HTTP subnet.
 from __future__ import annotations
 
 import argparse
+import html as _html
 import importlib.metadata
 import json
 import os
@@ -43,6 +44,34 @@ PROMPTS = {
     "M388": "求根号内表达式 (8−3)(2x−11) 非负时的最小 x。",
     "M496": "z = 1 + i 时复数模长之比 |4+3i| / |12+5i|。",
 }
+
+PROMPTS_EN = {
+    "M266": "Pick an integer uniformly from 1 to 100. What is the probability it is divisible by 3?",
+    "M162": "Pick an integer uniformly from 1 to 100. Probability divisible by 2 and not by 3?",
+    "M326": "Compute sin(arcsin 0.4 + arcsin 0.5) · sin(arcsin 0.5 − arcsin 0.4).",
+    "M092": "Seven islands each hide treasure with probability 1/5. Probability exactly four do?",
+    "M033": "Term value of a geometric sequence with ratio 3/5 after seven transitions.",
+    "M230": "Parameter value under the Cauchy–Schwarz equality condition.",
+    "M331": "Sum three terms divided by √5 and take the positive square root.",
+    "M388": "Minimum x making the radicand (8−3)(2x−11) non-negative.",
+    "M496": "Modulus ratio |4+3i| / |12+5i| when z = 1 + i.",
+}
+
+_INDEX_EN_REPLACEMENTS = (
+    ('<html lang="zh-CN">', '<html lang="en">'),
+    ('<body data-lang="zh">', '<body data-lang="en">'),
+    ('title="返回评测广场"', 'title="Back to Marketplace"'),
+    ('aria-label="主导航"', 'aria-label="Primary navigation"'),
+    ('data-tab="market" type="button">评测广场</button>', 'data-tab="market" type="button">Marketplace</button>'),
+    ('悬赏任务 <span class="nav-badge"', 'Bounties <span class="nav-badge"'),
+    ('data-tab="protocol" type="button">协议与验真</button>', 'data-tab="protocol" type="button">Protocol</button>'),
+    ('data-tab="verify" type="button">验证与证据</button>', 'data-tab="verify" type="button">Verify &amp; Proofs</button>'),
+    ('data-lang-btn="en" type="button" aria-pressed="false">EN</button>', 'data-lang-btn="en" type="button" aria-pressed="true">EN</button>'),
+    ('data-lang-btn="zh" class="lang-btn active" type="button" aria-pressed="true">中文</button>', 'data-lang-btn="zh" class="lang-btn" type="button" aria-pressed="false">中文</button>'),
+    ('Local Devnet · 4+1 · 模拟积分', 'Local Devnet · 4+1 · Simulated Pts'),
+    ('让每个人都能获得值得信任的评测标准', 'Open, verifiable audit standards for benchmarks'),
+    ('aria-label="关闭抽屉"', 'aria-label="Close drawer"'),
+)
 
 _SUBNET_LOCK = threading.Lock()
 _LAST_SUBNET_RUNS: dict[str, dict] = {}
@@ -98,6 +127,7 @@ def _vsr_problem_table(spec: dict, analysis: dict) -> list[dict]:
                 "value": deriv.get("value", ""),
                 "method": deriv.get("method", ""),
                 "prompt": PROMPTS.get(prefix, pid),
+                "prompt_en": PROMPTS_EN.get(prefix, pid),
             }
         )
     rows.sort(key=lambda x: (-x["changed"], x["prefix"]))
@@ -242,6 +272,7 @@ def _enrich_order(order: dict) -> dict:
             {
                 "id": k,
                 "prompt": PROMPTS.get(k[:4], cur_rows[k]["problem_id"]),
+                "prompt_en": PROMPTS_EN.get(k[:4], cur_rows[k]["problem_id"]),
                 "problem_id": cur_rows[k]["problem_id"],
                 "line": cur_rows[k]["line"],
                 "answer": cur_rows[k]["answer"],
@@ -556,6 +587,398 @@ def _run_live_subnet(task: str, seed: int, strategies: dict | None = None) -> di
     return summary
 
 
+def _read_json_file(path: Path) -> dict | None:
+    if not path.is_file():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def _render_index(lang: str) -> bytes:
+    html = (WEB_DIR / "index.html").read_text(encoding="utf-8")
+    if lang == "en":
+        for src, dst in _INDEX_EN_REPLACEMENTS:
+            html = html.replace(src, dst)
+        html = html.replace(
+            'class="lang-btn" data-lang-btn="en"',
+            'class="lang-btn active" data-lang-btn="en"',
+        )
+    return html.encode("utf-8")
+
+
+def _render_badge_svg(case_key: str) -> bytes | None:
+    """Render a crisp Swiss-minimalism embeddable SVG badge for audited cases."""
+    key_map = {
+        "infra": "infra",
+        "inference-deadline": "infra",
+        "math": "math",
+        "vsr-math500": "math",
+        "retrieval": "retrieval",
+        "retrieval-at-2": "retrieval",
+    }
+    norm = key_map.get(case_key.strip().lower())
+    if not norm:
+        return None
+    sub = _load_subnet_summary() or {}
+    c = (sub.get("cases") or {}).get(norm)
+    if not c:
+        return None
+    offer = c.get("offer") or {}
+    chain = c.get("chain") or {}
+    v2 = (c.get("versions") or {}).get("v2") or {}
+    netuid = chain.get("netuid", "?")
+    covered = v2.get("covered", offer.get("rows", 0))
+    task = offer.get("task", norm)
+    left = _html.escape(f"Benchmark Bounty · {task}")
+    right = _html.escape(f"v2 Scoped · {covered} rows · Devnet #{netuid}")
+    left_w = max(180, int(len(left) * 6.8 + 28))
+    right_w = max(198, int(len(right) * 6.7 + 28))
+    total_w = left_w + right_w
+    left_x = left_w / 2
+    right_x = left_w + right_w / 2
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{total_w}" height="24" '
+        f'viewBox="0 0 {total_w} 24" role="img" aria-label="{left}: {right}">'
+        f'<rect width="{total_w}" height="24" rx="3" fill="#0B0F17"/>'
+        f'<rect x="{left_w}" width="{right_w}" height="24" rx="3" fill="#4D7CFF"/>'
+        f'<rect x="{left_w}" width="4" height="24" fill="#4D7CFF"/>'
+        f'<rect width="{total_w - 1}" height="23" x="0.5" y="0.5" rx="2.5" '
+        f'fill="none" stroke="#283344"/>'
+        f'<g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" '
+        f'font-size="10.5" font-weight="700" text-anchor="middle">'
+        f'<text x="{left_x:.1f}" y="15.5" fill="#F8FAFC">{left}</text>'
+        f'<text x="{right_x:.1f}" y="15.5" fill="#F8FAFC">{right}</text>'
+        f'</g></svg>'
+    )
+    return svg.encode("utf-8")
+
+
+def _load_protocol_summary() -> dict:
+    """Read-only hackathon protocol & archived devnet evidence summary."""
+    econ = _read_json_file(EVIDENCE_DIR / "economy" / "summary.json") or {}
+    utility = _read_json_file(EVIDENCE_DIR / "utility" / "report.json") or {}
+    comm_issue = _read_json_file(EVIDENCE_DIR / "community" / "at-issuance.json") or {}
+    comm_after = _read_json_file(EVIDENCE_DIR / "community" / "after-notice.json") or {}
+    sub = _load_subnet_summary() or {}
+    holdout = _read_json_file(EVIDENCE_DIR / "vsr" / "holdout.json") or {}
+
+    win = econ.get("window") or {}
+    win_chain = win.get("chain") or {}
+    win_epoch = win.get("captured_epoch") or {}
+    infra = sub.get("infra") or {}
+    infra_p = infra.get("primary") or {}
+    infra_rr = (infra_p.get("schedules") or {}).get("round_robin") or {}
+    infra_se = (infra_p.get("schedules") or {}).get("serial") or {}
+    math_case = (sub.get("cases") or {}).get("math") or {}
+    math_v1 = (math_case.get("versions") or {}).get("v1") or {}
+    math_v2 = (math_case.get("versions") or {}).get("v2") or {}
+
+    in_scope = int(math_v1.get("covered") or 0)
+    v1_pos = int(math_v1.get("original_positive") or 0)
+    v2_pos = int(math_v2.get("reviewed_positive") or 0)
+    v1_rate = round(100.0 * v1_pos / in_scope, 2) if in_scope else 0.0
+    v2_rate = round(100.0 * v2_pos / in_scope, 2) if in_scope else 0.0
+
+    primary_load = str(utility.get("primary_load", 8))
+    control_load = str(utility.get("control_load", 2))
+    l8 = (utility.get("by_load") or {}).get(primary_load) or {}
+    l2 = (utility.get("by_load") or {}).get(control_load) or {}
+    l8_pol = l8.get("policies") or {}
+    l2_pol = l2.get("policies") or {}
+
+    releases_out = []
+    for task_key in ("inference-deadline", "vsr-math500", "retrieval-at-2"):
+        iss_v2 = ((comm_issue.get("releases") or {}).get(task_key) or {}).get("v2") or {}
+        aft_v2 = ((comm_after.get("releases") or {}).get(task_key) or {}).get("v2") or {}
+        if iss_v2 or aft_v2:
+            releases_out.append(
+                {
+                    "task": task_key,
+                    "status_at_issuance": iss_v2.get("status", "unknown"),
+                    "teams_at_issuance": int(iss_v2.get("teams") or 0),
+                    "status_after_notice": aft_v2.get("status", "unknown"),
+                    "teams_after_notice": int(aft_v2.get("teams") or 0),
+                    "withdrawn_count": len(aft_v2.get("withdrawn") or []),
+                    "required_teams": int(
+                        iss_v2.get("required_teams")
+                        or comm_issue.get("required_teams")
+                        or 2
+                    ),
+                }
+            )
+
+    stages = [
+        {
+            "index": 1,
+            "id": "publish",
+            "title_zh": "发布契约",
+            "title_en": "Publish",
+            "subtitle_zh": "锁定任务快照、评分口径与模拟预算",
+            "subtitle_en": "Freeze dataset digest, grader spec & escrow budget",
+            "detail_zh": "赞助方声明评测目标（如 32 token 时限或精确有理数等价）、冻结数据 SHA-256 摘要与初始模拟积分预算（100 pts），开放给 4 个独立矿工进程认领。",
+            "detail_en": "Sponsor pins the contract definition (e.g., 32-token deadline or exact rational equivalence), dataset SHA-256 digest, and simulated escrow budget (100 pts) before opening the bounty.",
+            "guarantee_zh": "数据快照与判定规则不可事后偷换",
+            "guarantee_en": "Immutable dataset & grader hash binding",
+            "artifact": "bounty/protocol.py · evidence/infra/localnet.json",
+            "badge_zh": "契约冻结",
+            "badge_en": "Contract Frozen",
+        },
+        {
+            "index": 2,
+            "id": "commit-reveal",
+            "title_zh": "提交-揭示挑战",
+            "title_en": "Commit-Reveal Challenge",
+            "subtitle_zh": "防抄袭抢跑的 SR25519 签名举证",
+            "subtitle_en": "Signed anti-frontrunning counterexample submissions",
+            "detail_zh": "挑战矿工先对反例承诺哈希（Commit），在锁定阶段结束后再揭示样本与签名证明（Reveal），避免同轮矿工抄袭有效反例并确保可复现溯源。",
+            "detail_en": "Challenge miners commit hashes before revealing counterexamples with SR25519 signatures, preventing copycat front-running within the same round and preserving reproducible provenance.",
+            "guarantee_zh": "双向 SR25519 签名 · 先承诺后揭示",
+            "guarantee_en": "Mutual SR25519 auth · Commit before reveal",
+            "artifact": "subnet/transport.py · evidence/demo/replay.json",
+            "badge_zh": "防抢跑举证",
+            "badge_en": "Anti-Frontrun",
+        },
+        {
+            "index": 3,
+            "id": "dual-audit-v1",
+            "title_zh": "双路全审 v1",
+            "title_en": "Dual Audit v1",
+            "subtitle_zh": "两名独立审计者全量复核 · 同价无偏",
+            "subtitle_en": "Two independent full audits · equal fee per verdict",
+            "detail_zh": "验证者复算反例后，由两名未参与挑战的独立审计者全量核对 v1 全部样本。发现问题与确认无误支付完全相同报酬（每版 7.5 pts），避免偏向性激励。",
+            "detail_en": "Two non-challenging auditors independently check 100% of v1 rows. Finding a defect and confirming agreement pay the exact same fee (7.5 pts/version) to remove verdict bias.",
+            "guarantee_zh": "禁止自审 · 100% 覆盖 · 同价无偏",
+            "guarantee_en": "No self-audit · 100% coverage · Flat fee",
+            "artifact": "evidence/settlement/v1.json · evidence/infra/rows.json",
+            "badge_zh": "同价双审",
+            "badge_en": "Bias-Free Dual Audit",
+        },
+        {
+            "index": 4,
+            "id": "repair-audit-v2",
+            "title_zh": "修复与重审 v2",
+            "title_en": "Repair & Audit v2",
+            "subtitle_zh": "禁止继承旧结论，v2 从零双审",
+            "subtitle_en": "Zero carryover; full v2 re-audit from scratch",
+            "detail_zh": "v1 确认缺陷后禁止发证，只能发布修复版 v2。规则禁止沿用 v1 审计标签，必须重新由验证者重算并由双审计者从零复核至未解决根因为 0。",
+            "detail_en": "Defective v1 releases cannot be certified. After patching to v2, carryover is forbidden: the validator recomputes and two auditors re-verify every row until open root causes reach zero.",
+            "guarantee_zh": "根因清零门禁 · 独立从零重审",
+            "guarantee_en": "Zero-defect gate · Fresh full re-audit",
+            "artifact": "evidence/settlement/v2.json · evidence/vsr/holdout.json",
+            "badge_zh": "从零复审",
+            "badge_en": "Fresh Re-Audit",
+        },
+        {
+            "index": 5,
+            "id": "settle",
+            "title_zh": "按根因结算",
+            "title_en": "Settle",
+            "subtitle_zh": "唯一根因去重分账 & 签发可撤销凭证",
+            "subtitle_en": "Deduplicated root payout & revocable certificate",
+            "detail_zh": "赏金按唯一根因发放：单根因首发现独得 70 pts（同位命中 35/35），双根因各得 35 pts；重复提交计 0。仅当未解决根因清零后签发限定范围、可撤销凭证。",
+            "detail_en": "Bounties pay once per unique root cause (70 pts first finder, 35/35 tied or dual-root; duplicates earn 0). A scoped, revocable certificate is issued only after unresolved defects drop to zero.",
+            "guarantee_zh": "根因去重防刷单 · 凭证可撤销保留账本",
+            "guarantee_en": "Per-root dedup · Revocable cert with immutable ledger",
+            "artifact": "bounty/ledger/rewards.py · evidence/settlement/revoked.json",
+            "badge_zh": "去重结算",
+            "badge_en": "Dedup Settlement",
+        },
+        {
+            "index": 6,
+            "id": "onchain-yuma",
+            "title_zh": "链上承诺与 Yuma",
+            "title_en": "On-Chain Commitment & Yuma",
+            "subtitle_zh": "本地开发链摘要锚定与 Yuma 权重读回",
+            "subtitle_en": "Archived local devnet commitment & Yuma readback",
+            "detail_zh": "结算摘要以 BLAKE2b 锚定至本地 Bittensor 开发链并提交权重，随后读回 finalized 区块的 Yuma incentive 与 emission 分配。注意：以下全部为归档本地开发链，非主网/真实 TAO。",
+            "detail_en": "Settlement digests are anchored via BLAKE2b commitments and weights submitted on a local Bittensor devnet, then verified from finalized Yuma incentive readbacks. Archived local devnet only — not mainnet or real TAO.",
+            "guarantee_zh": "可独立重算的 finalized 链上读回",
+            "guarantee_en": "Independently auditable finalized devnet readback",
+            "artifact": "evidence/economy/window.json · evidence/subnet/localnet.json",
+            "badge_zh": "归档开发链",
+            "badge_en": "Archived Devnet",
+        },
+    ]
+
+    provenance = []
+    tier_map = {
+        "infra": ("A100 Lab + Local Devnet", "A100 实测 + 本地开发链"),
+        "math": ("Public Archive + Local Devnet", "公开档案 + 本地开发链"),
+        "retrieval": ("Synthetic Fixture + Local Devnet", "合成双根因 + 本地开发链"),
+    }
+    for k in ("infra", "math", "retrieval"):
+        c = (sub.get("cases") or {}).get(k)
+        if not c:
+            continue
+        offer = c.get("offer") or {}
+        chain = c.get("chain") or {}
+        tier_en, tier_zh = tier_map[k]
+        provenance.append(
+            {
+                "key": k,
+                "task": offer.get("task", k),
+                "netuid": chain.get("netuid"),
+                "instance": chain.get("instance"),
+                "yuma_block": chain.get("yuma_block"),
+                "issuer": offer.get("issuer", ""),
+                "issuer_short": _short_key(offer.get("issuer", "")),
+                "certificate": offer.get("certificate", ""),
+                "commitment_blake2b": chain.get("commitment_blake2b", ""),
+                "block_hash": chain.get("block_hash", ""),
+                "receipt": c.get("receipt", ""),
+                "receipt_sha256": c.get("receipt_sha256", ""),
+                "rows": offer.get("rows", 0),
+                "tier_en": tier_en,
+                "tier_zh": tier_zh,
+                "badge_url": f"/badge/{k}.svg",
+                "real_tokens": bool(chain.get("real_tokens", False)),
+            }
+        )
+
+    return {
+        "schema": "benchmark-bounty/protocol-summary/v1",
+        "context": "archived_devnet_simulated_points",
+        "real_tokens": False,
+        "mainnet_deployed": False,
+        "distinct_operators_proven": bool(
+            comm_issue.get("distinct_operators_proven", False)
+        ),
+        "field_utility": utility.get("field_utility"),
+        "stages": stages,
+        "pooled_yuma": {
+            "netuid": win_chain.get("netuid", 8),
+            "instance": win_chain.get("instance", "B"),
+            "weights_block": win_chain.get("weights_block"),
+            "commitment_block": win_chain.get("commitment_block"),
+            "yuma_block": win_chain.get("yuma_block"),
+            "captured_at": win_chain.get("captured_at"),
+            "captured_hash": win_chain.get("captured_hash", ""),
+            "commitment_blake2b": win_chain.get("commitment_blake2b", ""),
+            "incentive_raw": win_chain.get("incentive", []),
+            "weights": win.get("weights") or {},
+            "miner_incentive": win_epoch.get("miner_incentive") or {},
+            "miner_points": win.get("miner_points") or {},
+            "initial_audit_budget": win.get("initial_audit_budget", 100.0),
+            "sales_points": win.get("sales_points", 0.0),
+            "creator_points": win.get("creator_points", 0.0),
+            "review_cost": win.get("review_cost", 0.0),
+            "metered_runs": win.get("metered_runs", 0),
+            "replays_not_charged": win.get("replays_not_charged", 0),
+            "real_tokens": bool(win.get("real_tokens", False)),
+            "demand_observed_in_market": bool(
+                econ.get("demand_observed_in_market", False)
+            ),
+            "receipt": win.get("receipt", "evidence/economy/window.json"),
+        },
+        "infra_flip": {
+            "model": infra.get("model", "Qwen3-8B"),
+            "device": infra.get("device", "NVIDIA A100-PCIE-40GB"),
+            "prefix_tokens": infra.get("prefix_tokens", 32),
+            "deadline_us": infra_p.get("deadline_us", 0),
+            "paired_requests": infra.get("paired_requests", 64),
+            "total_rows": int(infra.get("paired_requests", 64)) * 2,
+            "differences": infra_p.get("differences", 0),
+            "reversed_releases": infra_p.get("reversed_releases", 0),
+            "round_robin_started": infra_rr.get("started", 0),
+            "round_robin_completed": infra_rr.get("completed", 0),
+            "serial_started": infra_se.get("started", 0),
+            "serial_completed": infra_se.get("completed", 0),
+            "receipt": "evidence/infra/localnet.json",
+        },
+        "math_fix": {
+            "in_scope": in_scope,
+            "v1_positive": v1_pos,
+            "v2_positive": v2_pos,
+            "v1_changes": int(math_v1.get("changes") or 0),
+            "v2_changes": int(math_v2.get("changes") or 0),
+            "v1_rate": v1_rate,
+            "v2_rate": v2_rate,
+            "delta_pp": round(v2_rate - v1_rate, 2),
+            "receipt": "evidence/subnet/localnet.json",
+            "holdout": {
+                "model": holdout.get("model", "Qwen3-8B"),
+                "input_count": holdout.get("input_count", 256),
+                "denominator": holdout.get("denominator", 176),
+                "lexical": (holdout.get("score") or {}).get("lexical", 0),
+                "exact": (holdout.get("score") or {}).get("exact", 0),
+                "newly_accepted": holdout.get("newly_accepted", 0),
+                "newly_rejected": holdout.get("newly_rejected", 0),
+                "receipt": "evidence/vsr/holdout.json",
+            },
+        },
+        "utility_delivery": {
+            "model": utility.get("model", "Qwen3-8B"),
+            "device": utility.get("device", "NVIDIA A100-PCIE-40GB"),
+            "prefix": utility.get("prefix", 32),
+            "deadline_us": utility.get("deadline_us", 0),
+            "primary_load": int(primary_load),
+            "control_load": int(control_load),
+            "measurements": utility.get("measurements", 0),
+            "load8_requests": l8.get("requests", 0),
+            "load8_rr_complete": (l8_pol.get("round_robin") or {}).get("complete", 0),
+            "load8_serial_complete": (l8_pol.get("serial") or {}).get("complete", 0),
+            "load8_completed_delta": l8.get("completed_delta", 0),
+            "load8_first_token_delta": l8.get("first_token_delta", 0),
+            "paired_completion_deltas": l8.get("paired_completion_deltas", []),
+            "load2_rr_complete": (l2_pol.get("round_robin") or {}).get("complete", 0),
+            "load2_serial_complete": (l2_pol.get("serial") or {}).get("complete", 0),
+            "load2_delta": l2.get("completed_delta", 0),
+            "lab_only": bool(utility.get("lab_only", True)),
+            "field_utility": utility.get("field_utility"),
+            "affects_payout": bool(utility.get("affects_payout", False)),
+            "receipt": "evidence/utility/report.json",
+        },
+        "buyer_quorum": {
+            "sponsor_approved_buyer_keys": win.get("sponsor_approved_buyer_keys", 0),
+            "distinct_buyer_keys": win.get("distinct_buyer_keys", 0),
+            "min_buyers": win.get("min_buyers", 5),
+            "required_teams": int(comm_issue.get("required_teams") or 2),
+            "distinct_operators_proven": bool(
+                comm_issue.get("distinct_operators_proven", False)
+            ),
+            "single_validator_per_subnet": bool(
+                comm_issue.get("single_validator_per_subnet", True)
+            ),
+            "releases": releases_out,
+            "receipts": [
+                "evidence/economy/summary.json",
+                "evidence/community/at-issuance.json",
+                "evidence/community/after-notice.json",
+            ],
+        },
+        "provenance": provenance,
+        "repro_commands": [
+            {
+                "id": "demo",
+                "cmd": "make demo",
+                "label_zh": "启动全新本地 4+1 子网竞标",
+                "label_en": "Run a fresh local 4+1 subnet competition",
+                "note_zh": "CPU 可跑 · 无需钱包或链节点",
+                "note_en": "CPU-only · no wallet or chain node required",
+            },
+            {
+                "id": "replay",
+                "cmd": "make replay",
+                "label_zh": "回放已签名示例（不启矿工）",
+                "label_en": "Replay the signed example without starting miners",
+                "note_zh": "核对历史签名与根因判定",
+                "note_en": "Verifies archived signatures & root-cause verdicts",
+            },
+            {
+                "id": "check",
+                "cmd": "make check",
+                "label_zh": "核验证据、文档链接与全套测试",
+                "label_en": "Verify archived evidence, links & full pytest suite",
+                "note_zh": "提交前完整一致性校验",
+                "note_en": "Full integrity & regression verification",
+            },
+        ],
+    }
+
+
 def build_bootstrap(db: Store) -> dict:
     spec = vsr.contract()
     v1_rows = vsr.inspect(spec, "v1")
@@ -610,6 +1033,7 @@ def build_bootstrap(db: Store) -> dict:
         "localnet_proofs": _discover_localnet_proofs(),
         "subnet_summary": subnet_summary,
         "discovery_matrix": _build_discovery_matrix(subnet_summary),
+        "protocol_summary": _load_protocol_summary(),
     }
 
 
@@ -661,9 +1085,11 @@ def make_handler(db: Store):
                     self._send_bytes(204, b"", "image/x-icon")
                     return
                 if path == "/" or path == "/index.html":
+                    raw_lang = (qs.get("lang") or ["zh"])[0].strip().lower()
+                    lang = "en" if raw_lang == "en" else "zh"
                     self._send_bytes(
                         200,
-                        (WEB_DIR / "index.html").read_bytes(),
+                        _render_index(lang),
                         "text/html; charset=utf-8",
                     )
                     return
@@ -683,6 +1109,17 @@ def make_handler(db: Store):
                     return
                 if path == "/api/bootstrap":
                     self._send_json(200, build_bootstrap(db))
+                    return
+                if path == "/api/protocol":
+                    self._send_json(200, _load_protocol_summary())
+                    return
+                if path.startswith("/badge/") and path.endswith(".svg"):
+                    case_key = path[len("/badge/") : -len(".svg")]
+                    svg = _render_badge_svg(case_key)
+                    if svg is None:
+                        self._send_json(404, {"error": f"Unknown badge case: {case_key}"})
+                        return
+                    self._send_bytes(200, svg, "image/svg+xml; charset=utf-8")
                     return
                 if path == "/api/infra/rows":
                     self._send_json(200, {"rows": _load_infra_rows()})
@@ -710,6 +1147,7 @@ def make_handler(db: Store):
                             "line": r["line"],
                             "problem_id": r["problem_id"],
                             "prompt": PROMPTS.get(r["id"][:4], r["problem_id"]),
+                            "prompt_en": PROMPTS_EN.get(r["id"][:4], r["problem_id"]),
                             "answer": r["answer"],
                             "reference": r["reference"],
                             "accepted": r["accepted"],

@@ -175,3 +175,123 @@ def test_certificate_funded_review(desk_server, monkeypatch):
     act("revoke", reason="withdraw")
     act("purchase", 400, buyer="Buyer-1")
     assert order["market"]["reserve"] == 850
+
+
+def test_bilingual_ssr_and_assets_integrity(desk_server):
+    status, ctype, data_zh = _req(desk_server, "GET", "/")
+    assert status == 200 and "text/html" in ctype
+    html_zh = data_zh.decode("utf-8")
+    assert '<html lang="zh-CN">' in html_zh
+    assert 'data-lang="zh"' in html_zh
+    assert "BENCHMARK BOUNTY" in html_zh
+    assert 'id="lang-toggle"' in html_zh
+    assert 'data-tab="protocol"' in html_zh
+    assert "评测广场" in html_zh
+
+    status, ctype, data_en = _req(desk_server, "GET", "/?lang=en")
+    assert status == 200 and "text/html" in ctype
+    html_en = data_en.decode("utf-8")
+    assert '<html lang="en">' in html_en
+    assert 'data-lang="en"' in html_en
+    assert "BENCHMARK BOUNTY" in html_en
+    assert "Marketplace" in html_en
+    assert "Protocol" in html_en
+    assert "Verify &amp; Proofs" in html_en
+    assert 'class="lang-btn active" data-lang-btn="en"' in html_en
+
+    status, ctype, data_zh_param = _req(desk_server, "GET", "/?lang=zh")
+    assert status == 200 and 'data-lang="zh"' in data_zh_param.decode("utf-8")
+
+    status, ctype, js_bytes = _req(desk_server, "GET", "/assets/app.js")
+    assert status == 200 and "javascript" in ctype
+    js_text = js_bytes.decode("utf-8")
+    assert "bb_lang" in js_text
+    assert "/api/protocol" in js_text
+    assert "收入已资助" in js_text
+    assert "make demo" in js_text or "repro_commands" in js_text
+
+
+def test_protocol_endpoint_and_honest_badges(desk_server):
+    status, ctype, data = _req(desk_server, "GET", "/api/protocol")
+    assert status == 200 and "application/json" in ctype
+    proto = json.loads(data)
+
+    assert proto["schema"] == "benchmark-bounty/protocol-summary/v1"
+    assert proto["context"] == "archived_devnet_simulated_points"
+    assert proto["real_tokens"] is False
+    assert proto["mainnet_deployed"] is False
+    assert proto["distinct_operators_proven"] is False
+    assert proto["field_utility"] is None
+
+    assert len(proto["stages"]) == 6
+    assert [s["title_en"] for s in proto["stages"]] == [
+        "Publish",
+        "Commit-Reveal Challenge",
+        "Dual Audit v1",
+        "Repair & Audit v2",
+        "Settle",
+        "On-Chain Commitment & Yuma",
+    ]
+
+    py = proto["pooled_yuma"]
+    assert py["netuid"] == 8
+    assert py["real_tokens"] is False
+    assert round(py["weights"]["1"] * 100, 2) == 34.48
+    assert round(py["weights"]["2"] * 100, 2) == 34.48
+    assert round(py["weights"]["3"] * 100, 2) == 15.52
+    assert round(py["weights"]["4"] * 100, 2) == 15.52
+
+    inf = proto["infra_flip"]
+    assert inf["differences"] == 65
+    assert inf["total_rows"] == 128
+    assert inf["reversed_releases"] == 8
+    assert inf["round_robin_completed"] == 0
+    assert inf["serial_completed"] == 31
+
+    mf = proto["math_fix"]
+    assert mf["in_scope"] == 5709
+    assert mf["v1_changes"] == 84
+    assert mf["v2_changes"] == 0
+
+    ut = proto["utility_delivery"]
+    assert ut["load8_completed_delta"] == 16
+    assert ut["load2_delta"] == 0
+    assert ut["lab_only"] is True
+    assert ut["affects_payout"] is False
+
+    bq = proto["buyer_quorum"]
+    assert bq["distinct_buyer_keys"] == 5
+    assert bq["min_buyers"] == 5
+    assert bq["distinct_operators_proven"] is False
+
+    assert [c["cmd"] for c in proto["repro_commands"]] == [
+        "make demo",
+        "make replay",
+        "make check",
+    ]
+
+    # Bootstrap includes matching protocol summary and English VSR prompt
+    status, _, boot_raw = _req(desk_server, "GET", "/api/bootstrap")
+    assert status == 200
+    boot = json.loads(boot_raw)
+    assert boot["protocol_summary"]["pooled_yuma"]["netuid"] == 8
+    assert boot["vsr_summary"]["problem_table"][0].get("prompt_en")
+
+    status, _, row_raw = _req(desk_server, "GET", "/api/vsr/row?id=M266.00")
+    assert status == 200
+    row = json.loads(row_raw)
+    assert "divisible by 3" in row["prompt_en"]
+
+    # Provenance cards & embeddable SVG badges
+    assert len(proto["provenance"]) == 3
+    for item in proto["provenance"]:
+        assert item["commitment_blake2b"]
+        assert item["receipt_sha256"]
+        assert item["issuer"].startswith("5")
+        assert item["real_tokens"] is False
+        code, ctype, svg = _req(desk_server, "GET", item["badge_url"])
+        assert code == 200 and "image/svg+xml" in ctype
+        assert b"<svg" in svg and b"Devnet" in svg
+
+    code, _, _ = _req(desk_server, "GET", "/badge/nonexistent.svg")
+    assert code == 404
