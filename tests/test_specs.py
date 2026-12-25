@@ -244,6 +244,104 @@ def test_additional_declarative_rule_types():
     ) is False
 
 
+def test_verifier_edge_case_regressions():
+    # 1. Exact arithmetic in threshold_cmp across all 3 engines (0.1 + 0.2 <= 0.3).
+    thr = {
+        "type": "threshold_cmp",
+        "left": {"add": [{"const": 0.1}, {"const": 0.2}]},
+        "op": "<=",
+        "right": {"const": 0.3},
+    }
+    for engine in ("canonical", "structural", "reference"):
+        assert specs.eval_rule(thr, {}, engine=engine) is True, engine
+
+    # 2. Exact tolerance boundary in json_equiv across 3 independent engines (1.0 vs 1.3, tol=0.3).
+    tol_rule = {
+        "type": "json_equiv",
+        "actual": "a",
+        "expected": "b",
+        "numeric_tolerance": 0.3,
+    }
+    tol_inp = {"a": '{"v": 1.0}', "b": '{"v": 1.3}'}
+    for engine in ("canonical", "structural", "reference"):
+        assert specs.eval_rule(tol_rule, tol_inp, engine=engine) is True, engine
+
+    # Also verify canonical engine uses flattened leaf path, not _json_structural_eq.
+    from unittest.mock import patch
+
+    with patch.object(specs, "_json_structural_eq", side_effect=AssertionError("shared comparator")):
+        assert specs.eval_rule(tol_rule, tol_inp, engine="canonical") is True
+
+    # 3. numeric_int_float_equiv=False strictly rejects int vs float even within tolerance.
+    strict_type_rule = {
+        "type": "json_equiv",
+        "actual": "a",
+        "expected": "b",
+        "numeric_int_float_equiv": False,
+        "numeric_tolerance": 1e-3,
+    }
+    for engine in ("canonical", "structural", "reference"):
+        assert specs.eval_rule(strict_type_rule, {"a": '{"v": 1}', "b": '{"v": 1.0}'}, engine=engine) is False
+        assert specs.eval_rule(strict_type_rule, {"a": '{"v": 1}', "b": '{"v": 1.0001}'}, engine=engine) is False
+        assert specs.eval_rule(strict_type_rule, {"a": '{"v": 1.0}', "b": '{"v": 1.0001}'}, engine=engine) is True
+
+    # 4. Signed zero (-0.0 vs 0.0) agrees across all 3 engines when numeric_int_float_equiv=False.
+    signed_zero_rule = {
+        "type": "json_equiv",
+        "actual": "a",
+        "expected": "b",
+        "numeric_int_float_equiv": False,
+        "numeric_tolerance": 0.0,
+    }
+    for engine in ("canonical", "structural", "reference"):
+        assert specs.eval_rule(signed_zero_rule, {"a": '{"v": -0.0}', "b": '{"v": 0.0}'}, engine=engine) is True
+
+    # 5. ignore_whitespace=False catches whitespace BEFORE punctuation tokens.
+    ws_rule = {
+        "type": "json_equiv",
+        "actual": "a",
+        "expected": "b",
+        "ignore_key_order": True,
+        "ignore_whitespace": False,
+    }
+    for engine in ("canonical", "structural", "reference"):
+        assert specs.eval_rule(ws_rule, {"a": '{"a" :1 ,"b":2 }', "b": '{"a":1,"b":2}'}, engine=engine) is False
+        assert specs.eval_rule(ws_rule, {"a": ' {"a":1}', "b": '{"a":1}'}, engine=engine) is False
+        assert specs.eval_rule(ws_rule, {"a": '{"a":1} ', "b": '{"a":1}'}, engine=engine) is False
+
+    # 6. diversity_buckets uses independent per-bucket cursors.
+    rows = [
+        {"id": "R1", "archived": False, "input": {"tag": "b12"}},
+        {"id": "R3", "archived": False, "input": {"tag": "b2"}},
+        {"id": "R2", "archived": False, "input": {"tag": "b3"}},
+        {"id": "R0", "archived": False, "input": {"tag": "none"}},
+    ]
+    sig = {
+        "type": "diversity_buckets",
+        "buckets": [
+            {"type": "string_rule", "actual": "tag", "op": "equals", "value": "b12"},
+            {"type": "string_rule", "actual": "tag", "op": "contains", "value": "2"},
+            {"type": "string_rule", "actual": "tag", "op": "equals", "value": "b3"},
+        ],
+    }
+    assert specs._select_candidates(rows, sig, 3) == ["R1", "R3", "R2"]
+
+    # 7. set_overlap keeps bool disjoint from int (True != 1, False != 0).
+    for distinct in (True, False):
+        assert specs.eval_rule(
+            {"type": "set_overlap", "actual": "a", "expected": "b", "min_hits": 1, "distinct": distinct},
+            {"a": [True, False], "b": [1, 0]},
+        ) is False
+        assert specs.eval_rule(
+            {"type": "set_overlap", "actual": "a", "expected": "b", "min_hits": 1, "distinct": distinct},
+            {"a": [True], "b": [True]},
+        ) is True
+    assert specs.eval_rule(
+        {"type": "set_overlap", "actual": "a", "expected": "b", "exact_match": True},
+        {"a": [True], "b": [1]},
+    ) is False
+
+
 @pytest.mark.parametrize(
     "mutator, match",
     [

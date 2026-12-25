@@ -443,6 +443,8 @@ def _canonicalize_json_value(
     if value is None or type(value) is bool or type(value) is str:
         return {"t": type(value).__name__, "v": value}
     if type(value) is int or type(value) is float:
+        if type(value) is float and value == 0:
+            value = 0.0
         if numeric_int_float_equiv:
             num = float(value) if type(value) is float else value
             # Normalize integer-valued floats to int tag for canonical equality.
@@ -477,8 +479,81 @@ def _canonicalize_json_value(
     return {"t": "other", "v": value}
 
 
+def _to_fraction(value: int | float) -> Fraction:
+    return Fraction(value) if type(value) is int else Fraction(str(value))
+
+
+def _flatten_json_leaves(
+    value: Any,
+    *,
+    ignore_key_order: bool,
+    path: tuple[Any, ...] = (),
+) -> list[tuple[tuple[Any, ...], str, Any]]:
+    """Engine A helper: flatten a JSON tree into ordered (path, tag, value) leaves."""
+    if value is None:
+        return [(path, "none", None)]
+    if type(value) is bool:
+        return [(path, "bool", value)]
+    if type(value) is int:
+        return [(path, "int", value)]
+    if type(value) is float:
+        return [(path, "float", 0.0 if value == 0 else value)]
+    if type(value) is str:
+        return [(path, "str", value)]
+    if isinstance(value, list):
+        if not value:
+            return [(path, "empty_list", ())]
+        leaves: list[tuple[tuple[Any, ...], str, Any]] = []
+        for idx, item in enumerate(value):
+            leaves.extend(
+                _flatten_json_leaves(
+                    item, ignore_key_order=ignore_key_order, path=(*path, ("i", idx))
+                )
+            )
+        return leaves
+    if isinstance(value, dict):
+        if not value:
+            return [(path, "empty_dict", ())]
+        keys = sorted(value.keys()) if ignore_key_order else list(value.keys())
+        leaves = []
+        for k in keys:
+            leaves.extend(
+                _flatten_json_leaves(
+                    value[k], ignore_key_order=ignore_key_order, path=(*path, ("k", k))
+                )
+            )
+        return leaves
+    return [(path, type(value).__name__, value)]
+
+
+def _json_leaf_tol_eq(
+    a: Any,
+    b: Any,
+    *,
+    ignore_key_order: bool,
+    int_float: bool,
+    tol_frac: Fraction,
+) -> bool:
+    """Engine A tolerant comparison over flattened path/leaf streams with exact Fraction."""
+    la = _flatten_json_leaves(a, ignore_key_order=ignore_key_order)
+    lb = _flatten_json_leaves(b, ignore_key_order=ignore_key_order)
+    if len(la) != len(lb):
+        return False
+    for (pa, ta, va), (pb, tb, vb) in zip(la, lb, strict=True):
+        if pa != pb:
+            return False
+        if ta in ("int", "float") and tb in ("int", "float"):
+            if not int_float and ta != tb:
+                return False
+            if abs(_to_fraction(va) - _to_fraction(vb)) > tol_frac:
+                return False
+        elif ta != tb or va != vb:
+            return False
+    return True
+
+
 def _json_equiv_canonical(rule: dict[str, Any], inp: dict[str, Any]) -> bool:
-    """Engine A: canonical JSON serialization comparison."""
+    """Engine A: canonical JSON serialization / flattened leaf-stream comparison."""
     if rule["actual"] not in inp or rule["expected"] not in inp:
         return False
     raw_a = inp[rule["actual"]]
@@ -487,7 +562,8 @@ def _json_equiv_canonical(rule: dict[str, Any], inp: dict[str, Any]) -> bool:
     ignore_key_order = rule.get("ignore_key_order", True)
     ignore_whitespace = rule.get("ignore_whitespace", True)
     int_float = rule.get("numeric_int_float_equiv", True)
-    tol = float(rule.get("numeric_tolerance", 0.0))
+    tol = rule.get("numeric_tolerance", 0.0)
+    tol_frac = _to_fraction(tol)
     ignore_fields = frozenset(rule.get("ignore_fields", ()))
     require_valid = rule.get("require_valid_json", True)
 
@@ -517,7 +593,7 @@ def _json_equiv_canonical(rule: dict[str, Any], inp: dict[str, Any]) -> bool:
         if ignore_key_order:
             if _raw_ws_style(raw_a) != _raw_ws_style(raw_b):
                 return False
-        elif not int_float and tol == 0.0:
+        elif not int_float and tol_frac == 0:
             return raw_a == raw_b
         elif _raw_ws_style(raw_a) != _raw_ws_style(raw_b):
             return False
@@ -527,13 +603,13 @@ def _json_equiv_canonical(rule: dict[str, Any], inp: dict[str, Any]) -> bool:
 
     val_a = _strip_ignored(val_a, ignore_fields)
     val_b = _strip_ignored(val_b, ignore_fields)
-    if tol > 0.0:
-        return _json_structural_eq(
+    if tol_frac > 0:
+        return _json_leaf_tol_eq(
             val_a,
             val_b,
             ignore_key_order=ignore_key_order,
             int_float=int_float,
-            tol=tol,
+            tol_frac=tol_frac,
         )
     norm_a = _canonicalize_json_value(
         val_a, ignore_key_order=ignore_key_order, numeric_int_float_equiv=int_float
@@ -545,18 +621,14 @@ def _json_equiv_canonical(rule: dict[str, Any], inp: dict[str, Any]) -> bool:
 
 
 def _raw_ws_style(text: str) -> dict[str, list[str]]:
-    """Capture formatting whitespace signatures around JSON punctuation outside strings."""
+    """Capture formatting whitespace before and after JSON punctuation outside strings."""
     buckets: dict[str, set[str]] = {}
     in_str = False
     escape = False
     i = 0
     n = len(text)
-    leading = 0
-    while leading < n and text[leading].isspace():
-        leading += 1
-    if leading:
-        buckets.setdefault("^", set()).add(text[:leading])
-    i = leading
+    pending_ws = ""
+    saw_token = False
     while i < n:
         ch = text[i]
         if in_str:
@@ -566,21 +638,44 @@ def _raw_ws_style(text: str) -> dict[str, list[str]]:
                 escape = True
             elif ch == '"':
                 in_str = False
+            pending_ws = ""
             i += 1
             continue
         if ch == '"':
+            if not saw_token and pending_ws:
+                buckets.setdefault("^", set()).add(pending_ws)
+            saw_token = True
             in_str = True
+            pending_ws = ""
             i += 1
             continue
-        if ch in "{}[],:":
+        if ch.isspace():
             j = i + 1
             while j < n and text[j].isspace():
                 j += 1
-            ws = text[i + 1 : j]
-            buckets.setdefault(ch, set()).add(ws)
+            pending_ws = text[i:j]
             i = j
             continue
+        if ch in "{}[],:":
+            if not saw_token and pending_ws:
+                buckets.setdefault("^", set()).add(pending_ws)
+            saw_token = True
+            buckets.setdefault(f"<{ch}", set()).add(pending_ws)
+            j = i + 1
+            while j < n and text[j].isspace():
+                j += 1
+            after = text[i + 1 : j]
+            buckets.setdefault(f">{ch}", set()).add(after)
+            pending_ws = after
+            i = j
+            continue
+        if not saw_token and pending_ws:
+            buckets.setdefault("^", set()).add(pending_ws)
+        saw_token = True
+        pending_ws = ""
         i += 1
+    if pending_ws:
+        buckets.setdefault("$", set()).add(pending_ws)
     return {k: sorted(v) for k, v in sorted(buckets.items())}
 
 
@@ -604,30 +699,27 @@ def _json_structural_eq(
     *,
     ignore_key_order: bool,
     int_float: bool,
-    tol: float,
+    tol_frac: Fraction,
 ) -> bool:
-    """Engine B: recursive structural comparator keeping bool disjoint from numbers."""
+    """Engine B: recursive structural comparator using exact Fraction arithmetic."""
     if a is None or b is None:
         return a is b
     if type(a) is bool or type(b) is bool:
         return type(a) is type(b) and a is b
     if (type(a) is int or type(a) is float) and (type(b) is int or type(b) is float):
-        if tol > 0.0:
-            if not int_float and type(a) is not type(b) and a == b:
-                return False
-            try:
-                return abs(float(a) - float(b)) <= tol
-            except OverflowError:
-                return abs(Decimal(str(a)) - Decimal(str(b))) <= Decimal(str(tol))
-        if int_float:
-            return a == b
-        return type(a) is type(b) and a == b
+        if not int_float and type(a) is not type(b):
+            return False
+        fa = _to_fraction(a)
+        fb = _to_fraction(b)
+        if tol_frac > 0:
+            return abs(fa - fb) <= tol_frac
+        return fa == fb
     if type(a) is str and type(b) is str:
         return a == b
     if isinstance(a, list) and isinstance(b, list):
         return len(a) == len(b) and all(
             _json_structural_eq(
-                x, y, ignore_key_order=ignore_key_order, int_float=int_float, tol=tol
+                x, y, ignore_key_order=ignore_key_order, int_float=int_float, tol_frac=tol_frac
             )
             for x, y in zip(a, b, strict=True)
         )
@@ -644,11 +736,26 @@ def _json_structural_eq(
                 b[k],
                 ignore_key_order=ignore_key_order,
                 int_float=int_float,
-                tol=tol,
+                tol_frac=tol_frac,
             )
             for k in a.keys()
         )
     return False
+
+
+def _decimal_within_tol(da: Decimal, db: Decimal, tol_dec: Decimal) -> bool:
+    """Exact Decimal |da - db| <= tol_dec without fixed 28-digit truncation."""
+    from decimal import localcontext
+
+    if da.compare(db) == 0:
+        return True
+    digits_a = len(da.as_tuple().digits)
+    digits_b = len(db.as_tuple().digits)
+    span = abs(da.adjusted() - db.adjusted())
+    needed = max(64, digits_a + digits_b + span + 8)
+    with localcontext() as ctx:
+        ctx.prec = needed
+        return abs(da - db) <= tol_dec
 
 
 def _json_decimal_eq(
@@ -665,18 +772,16 @@ def _json_decimal_eq(
     if type(a) is bool or type(b) is bool:
         return type(a) is type(b) and a is b
     if (type(a) is int or type(a) is float) and (type(b) is int or type(b) is float):
+        if not int_float and type(a) is not type(b):
+            return False
         try:
             da = Decimal(str(a))
             db = Decimal(str(b))
         except InvalidOperation:
             return False
         if tol_dec > 0:
-            if not int_float and type(a) is not type(b) and da == db:
-                return False
-            return abs(da - db) <= tol_dec
-        if int_float:
-            return da == db
-        return type(a) is type(b) and da == db
+            return _decimal_within_tol(da, db, tol_dec)
+        return da.compare(db) == 0
     if type(a) is str and type(b) is str:
         return a == b
     if isinstance(a, list) and isinstance(b, list):
@@ -717,6 +822,7 @@ def _json_equiv_eval(rule: dict[str, Any], inp: dict[str, Any], engine: str) -> 
     ignore_whitespace = rule.get("ignore_whitespace", True)
     int_float = rule.get("numeric_int_float_equiv", True)
     tol = rule.get("numeric_tolerance", 0.0)
+    tol_frac = _to_fraction(tol)
     ignore_fields = frozenset(rule.get("ignore_fields", ()))
     require_valid = rule.get("require_valid_json", True)
 
@@ -743,7 +849,7 @@ def _json_equiv_eval(rule: dict[str, Any], inp: dict[str, Any], engine: str) -> 
         if ignore_key_order:
             if _raw_ws_style(raw_a) != _raw_ws_style(raw_b):
                 return False
-        elif not int_float and float(tol) == 0.0:
+        elif not int_float and tol_frac == 0:
             return raw_a == raw_b
         elif _raw_ws_style(raw_a) != _raw_ws_style(raw_b):
             return False
@@ -763,25 +869,23 @@ def _json_equiv_eval(rule: dict[str, Any], inp: dict[str, Any], engine: str) -> 
         val_b,
         ignore_key_order=ignore_key_order,
         int_float=int_float,
-        tol=float(tol),
+        tol_frac=tol_frac,
     )
 
 
-def _eval_num_expr(expr: Any, inp: dict[str, Any], *, exact: bool = False) -> int | float | Fraction | None:
+def _eval_num_expr(expr: Any, inp: dict[str, Any]) -> Fraction | None:
     if isinstance(expr, str):
         val = inp.get(expr)
         if type(val) is int:
-            return Fraction(val) if exact else val
+            return Fraction(val)
         if type(val) is float and math.isfinite(val):
-            return Fraction(str(val)) if exact else val
+            return Fraction(str(val))
         return None
     op, payload = next(iter(expr.items()))
     if op == "const":
-        if type(payload) is int:
-            return Fraction(payload) if exact else payload
-        return Fraction(str(payload)) if exact else payload
-    left = _eval_num_expr(payload[0], inp, exact=exact)
-    right = _eval_num_expr(payload[1], inp, exact=exact)
+        return _to_fraction(payload)
+    left = _eval_num_expr(payload[0], inp)
+    right = _eval_num_expr(payload[1], inp)
     if left is None or right is None:
         return None
     if op == "add":
@@ -808,15 +912,19 @@ def _compare_values(left: Any, op: str, right: Any) -> bool:
 
 
 def _eval_threshold(rule: dict[str, Any], inp: dict[str, Any], engine: str) -> bool:
-    exact = engine == "reference"
-    left = _eval_num_expr(rule["left"], inp, exact=exact)
-    right = _eval_num_expr(rule["right"], inp, exact=exact)
+    left = _eval_num_expr(rule["left"], inp)
+    right = _eval_num_expr(rule["right"], inp)
     if left is None or right is None:
         return False
     op = rule["op"]
     if engine == "structural":
-        # Independent margin-based comparison: (right - left) against 0.
-        return _compare_values(0, op, right - left)
+        # Independent exact margin comparison: 0 <op> (right - left).
+        return _compare_values(Fraction(0), op, right - left)
+    if engine == "reference":
+        # Independent cross-multiplied integer comparison over exact rationals.
+        return _compare_values(
+            left.numerator * right.denominator, op, right.numerator * left.denominator
+        )
     return _compare_values(left, op, right)
 
 
@@ -919,22 +1027,18 @@ def eval_rule(rule: dict[str, Any], inp: dict[str, Any], *, engine: str = "canon
         top_k = rule.get("top_k")
         sliced = actual[:top_k] if top_k is not None else actual
         try:
-            exp_set = set(expected)
+            # Tag booleans separately so True/False remain disjoint from 1/0.
+            exp_set = {(type(item) is bool, item) for item in expected}
+            sliced_keys = [(type(item) is bool, item) for item in sliced]
         except TypeError:
             return False
         if rule.get("exact_match", False):
-            try:
-                return set(sliced) == exp_set and len(set(sliced)) == len(exp_set)
-            except TypeError:
-                return False
+            return set(sliced_keys) == exp_set
         distinct = rule.get("distinct", True)
         min_hits = rule.get("min_hits", len(exp_set))
-        try:
-            if distinct:
-                return len(set(sliced) & exp_set) >= min_hits
-            return sum(1 for item in sliced if item in exp_set) >= min_hits
-        except TypeError:
-            return False
+        if distinct:
+            return len(set(sliced_keys) & exp_set) >= min_hits
+        return sum(1 for item in sliced_keys if item in exp_set) >= min_hits
     if kind == "string_rule":
         actual = inp.get(rule["actual"])
         if not isinstance(actual, str):
@@ -1090,23 +1194,26 @@ def _select_candidates(
             [r for r in candidates if eval_rule(rule, r["input"], engine="canonical")]
             for rule in sig["buckets"]
         ]
-        # Round-robin one hit per syntactic risk bucket, then fill remaining slots.
-        idx = 0
+        # Round-robin one hit per syntactic risk bucket with independent cursors.
+        cursors = [0] * len(bucket_lists)
         while len(picked) < limit:
             progressed = False
-            for items in bucket_lists:
-                while idx < len(items) and items[idx]["id"] in seen:
-                    idx += 1
-                if idx < len(items):
-                    key = items[idx]["id"]
+            for bi, items in enumerate(bucket_lists):
+                cursor = cursors[bi]
+                while cursor < len(items) and items[cursor]["id"] in seen:
+                    cursor += 1
+                if cursor < len(items):
+                    key = items[cursor]["id"]
                     picked.append(key)
                     seen.add(key)
+                    cursors[bi] = cursor + 1
                     progressed = True
                     if len(picked) == limit:
                         return picked
+                else:
+                    cursors[bi] = cursor
             if not progressed:
                 break
-            idx += 1
         for r in candidates:
             if len(picked) == limit:
                 break
@@ -1115,11 +1222,11 @@ def _select_candidates(
                 seen.add(r["id"])
         return picked
 
-    def score(row: dict[str, Any]) -> float:
+    def score(row: dict[str, Any]) -> Fraction | float:
         inp = row["input"]
         if kind == "numeric_field":
-            val = _eval_num_expr(sig["expr"], inp, exact=False)
-            return float(val) if val is not None else float("-inf")
+            val = _eval_num_expr(sig["expr"], inp)
+            return val if val is not None else float("-inf")
         if kind == "boolean_rule":
             return 1.0 if eval_rule(sig["rule"], inp, engine="canonical") else 0.0
         if kind == "string_diff_metric":
