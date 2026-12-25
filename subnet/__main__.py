@@ -68,7 +68,7 @@ def summary(bundle):
         from subnet.exchange import window_summary
 
         return window_summary(bundle)
-    return dict(
+    info = dict(
         task=doc["contract"]["benchmark"]["task"],
         order=doc["contract"]["order"],
         verified_exchanges=sum(t["response"] is not None for t in doc["transcript"]),
@@ -89,6 +89,10 @@ def summary(bundle):
         captured_epoch=check_epoch(doc, proof) if proof else None,
         real_tokens=False,
     )
+    if "audit_spec" in doc["contract"]:
+        info["spec_id"] = doc["contract"]["benchmark"]["spec_id"]
+        info["spec_digest"] = doc["contract"]["audit_spec"]["spec_digest"]
+    return info
 
 
 def save(path, value):
@@ -100,7 +104,12 @@ def save(path, value):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--task", choices=TASKS, default=MATH)
+    parser.add_argument("--task", choices=TASKS, default=None)
+    parser.add_argument(
+        "--spec",
+        type=Path,
+        help="Declarative JSON AuditSpec file to run instead of a built-in task",
+    )
     parser.add_argument(
         "--seed", type=int, default=0, help="Candidate order, 0 through 999"
     )
@@ -149,6 +158,10 @@ def main():
         help="Buyer points, 10 to 10000 in steps of 10 (default 100)",
     )
     args = parser.parse_args()
+    if args.spec and args.task is not None:
+        parser.error("--spec cannot be combined with --task")
+    if args.verify and args.spec:
+        parser.error("A replay uses the embedded spec from the receipt")
     if args.budget is not None and (not valid_budget(args.budget) or args.verify):
         parser.error("Use a budget of 10 to 10000 in steps of 10 with a new round only")
     if args.verify and (args.single_version or args.example_revocation):
@@ -216,11 +229,17 @@ def main():
         else:
             save(args.out, info)
     else:
+        if args.spec:
+            from subnet.specs import load_spec
+
+            task = load_spec(args.spec).task_id
+        else:
+            task = args.task or MATH
         issuer = fresh_key()
         bundle = asyncio.run(
             asyncio.wait_for(
                 compete(
-                    args.task,
+                    task,
                     args.seed,
                     args.local_port,
                     single_version=args.single_version,

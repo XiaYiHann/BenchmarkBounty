@@ -1,0 +1,498 @@
+{
+  "schema": "benchmark-bounty-spec/1",
+  "id": "custom-sla-audit",
+  "title": "Multi-Stage Inference SLA Deadline Audit",
+  "version": "1.0.0",
+  "capability": {
+    "domain": "inference",
+    "test": "multi-stage-sla-prefix",
+    "prefix_tokens": 32,
+    "deadline_us": 1000
+  },
+  "oracle": "emit at least required_tokens with queue_us + prefill_us + decode_us <= deadline_us",
+  "source": "synthetic multi-stage serving trace fixture (32 requests)",
+  "synthetic": true,
+  "methods": [
+    "end_to_end_sum",
+    "remaining_budget"
+  ],
+  "strategies": [
+    "short_output_risk",
+    "tail_latency"
+  ],
+  "roots": [
+    "sla/incomplete-generation",
+    "sla/end-to-end-deadline-miss"
+  ],
+  "rule": {
+    "type": "all",
+    "rules": [
+      {
+        "type": "threshold_cmp",
+        "left": "tokens",
+        "op": ">=",
+        "right": "required_tokens"
+      },
+      {
+        "type": "threshold_cmp",
+        "left": {
+          "add": [
+            "queue_us",
+            {
+              "add": [
+                "prefill_us",
+                "decode_us"
+              ]
+            }
+          ]
+        },
+        "op": "<=",
+        "right": "deadline_us"
+      }
+    ]
+  },
+  "root_rules": [
+    {
+      "root": "sla/incomplete-generation",
+      "when": {
+        "type": "threshold_cmp",
+        "left": "tokens",
+        "op": "<",
+        "right": "required_tokens"
+      }
+    },
+    {
+      "root": "sla/end-to-end-deadline-miss",
+      "when": {
+        "type": "threshold_cmp",
+        "left": {
+          "add": [
+            "queue_us",
+            {
+              "add": [
+                "prefill_us",
+                "decode_us"
+              ]
+            }
+          ]
+        },
+        "op": ">",
+        "right": "deadline_us"
+      }
+    }
+  ],
+  "signals": {
+    "short_output_risk": {
+      "type": "numeric_field",
+      "filter_archived": true,
+      "expr": {
+        "sub": [
+          "required_tokens",
+          "tokens"
+        ]
+      }
+    },
+    "tail_latency": {
+      "type": "numeric_field",
+      "filter_archived": true,
+      "expr": {
+        "add": [
+          "queue_us",
+          {
+            "add": [
+              "prefill_us",
+              "decode_us"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "SLA01",
+      "archived": true,
+      "input": {
+        "tokens": 32,
+        "required_tokens": 32,
+        "queue_us": 40,
+        "prefill_us": 220,
+        "decode_us": 620,
+        "deadline_us": 1000
+      }
+    },
+    {
+      "id": "SLA02",
+      "archived": true,
+      "input": {
+        "tokens": 32,
+        "required_tokens": 32,
+        "queue_us": 25,
+        "prefill_us": 190,
+        "decode_us": 580,
+        "deadline_us": 1000
+      }
+    },
+    {
+      "id": "SLA03",
+      "archived": true,
+      "input": {
+        "tokens": 32,
+        "required_tokens": 32,
+        "queue_us": 60,
+        "prefill_us": 250,
+        "decode_us": 640,
+        "deadline_us": 1000
+      }
+    },
+    {
+      "id": "SLA04",
+      "archived": true,
+      "input": {
+        "tokens": 32,
+        "required_tokens": 32,
+        "queue_us": 15,
+        "prefill_us": 180,
+        "decode_us": 500,
+        "deadline_us": 1000
+      }
+    },
+    {
+      "id": "SLA05",
+      "archived": true,
+      "input": {
+        "tokens": 32,
+        "required_tokens": 32,
+        "queue_us": 80,
+        "prefill_us": 210,
+        "decode_us": 690,
+        "deadline_us": 1000
+      }
+    },
+    {
+      "id": "SLA06",
+      "archived": true,
+      "input": {
+        "tokens": 32,
+        "required_tokens": 32,
+        "queue_us": 50,
+        "prefill_us": 200,
+        "decode_us": 610,
+        "deadline_us": 1000
+      }
+    },
+    {
+      "id": "SLA07",
+      "archived": true,
+      "input": {
+        "tokens": 32,
+        "required_tokens": 32,
+        "queue_us": 30,
+        "prefill_us": 240,
+        "decode_us": 660,
+        "deadline_us": 1000
+      }
+    },
+    {
+      "id": "SLA08",
+      "archived": true,
+      "input": {
+        "tokens": 32,
+        "required_tokens": 32,
+        "queue_us": 45,
+        "prefill_us": 230,
+        "decode_us": 650,
+        "deadline_us": 1000
+      }
+    },
+    {
+      "id": "SLA09",
+      "archived": true,
+      "input": {
+        "tokens": 32,
+        "required_tokens": 32,
+        "queue_us": 70,
+        "prefill_us": 205,
+        "decode_us": 700,
+        "deadline_us": 1000
+      }
+    },
+    {
+      "id": "SLA10",
+      "archived": true,
+      "input": {
+        "tokens": 32,
+        "required_tokens": 32,
+        "queue_us": 35,
+        "prefill_us": 195,
+        "decode_us": 620,
+        "deadline_us": 1000
+      }
+    },
+    {
+      "id": "SLA11",
+      "archived": true,
+      "input": {
+        "tokens": 32,
+        "required_tokens": 32,
+        "queue_us": 20,
+        "prefill_us": 215,
+        "decode_us": 765,
+        "deadline_us": 1000
+      }
+    },
+    {
+      "id": "SLA12",
+      "archived": true,
+      "input": {
+        "tokens": 32,
+        "required_tokens": 32,
+        "queue_us": 55,
+        "prefill_us": 200,
+        "decode_us": 740,
+        "deadline_us": 1000
+      }
+    },
+    {
+      "id": "SLA13",
+      "archived": false,
+      "input": {
+        "tokens": 32,
+        "required_tokens": 32,
+        "queue_us": 120,
+        "prefill_us": 1050,
+        "decode_us": 700,
+        "deadline_us": 1000
+      }
+    },
+    {
+      "id": "SLA14",
+      "archived": false,
+      "input": {
+        "tokens": 32,
+        "required_tokens": 32,
+        "queue_us": 90,
+        "prefill_us": 1120,
+        "decode_us": 650,
+        "deadline_us": 1000
+      }
+    },
+    {
+      "id": "SLA15",
+      "archived": false,
+      "input": {
+        "tokens": 32,
+        "required_tokens": 32,
+        "queue_us": 200,
+        "prefill_us": 1080,
+        "decode_us": 820,
+        "deadline_us": 1000
+      }
+    },
+    {
+      "id": "SLA16",
+      "archived": false,
+      "input": {
+        "tokens": 24,
+        "required_tokens": 32,
+        "queue_us": 150,
+        "prefill_us": 1200,
+        "decode_us": 600,
+        "deadline_us": 1000
+      }
+    },
+    {
+      "id": "SLA17",
+      "archived": false,
+      "input": {
+        "tokens": 32,
+        "required_tokens": 32,
+        "queue_us": 100,
+        "prefill_us": 1005,
+        "decode_us": 710,
+        "deadline_us": 1000
+      }
+    },
+    {
+      "id": "SLA18",
+      "archived": false,
+      "input": {
+        "tokens": 16,
+        "required_tokens": 32,
+        "queue_us": 80,
+        "prefill_us": 1150,
+        "decode_us": 540,
+        "deadline_us": 1000
+      }
+    },
+    {
+      "id": "SLA19",
+      "archived": true,
+      "input": {
+        "tokens": 28,
+        "required_tokens": 32,
+        "queue_us": 30,
+        "prefill_us": 200,
+        "decode_us": 480,
+        "deadline_us": 1000
+      }
+    },
+    {
+      "id": "SLA20",
+      "archived": true,
+      "input": {
+        "tokens": 31,
+        "required_tokens": 32,
+        "queue_us": 40,
+        "prefill_us": 210,
+        "decode_us": 520,
+        "deadline_us": 1000
+      }
+    },
+    {
+      "id": "SLA21",
+      "archived": true,
+      "input": {
+        "tokens": 24,
+        "required_tokens": 32,
+        "queue_us": 20,
+        "prefill_us": 185,
+        "decode_us": 450,
+        "deadline_us": 1000
+      }
+    },
+    {
+      "id": "SLA22",
+      "archived": true,
+      "input": {
+        "tokens": 16,
+        "required_tokens": 32,
+        "queue_us": 15,
+        "prefill_us": 160,
+        "decode_us": 390,
+        "deadline_us": 1000
+      }
+    },
+    {
+      "id": "SLA23",
+      "archived": true,
+      "input": {
+        "tokens": 30,
+        "required_tokens": 32,
+        "queue_us": 50,
+        "prefill_us": 230,
+        "decode_us": 610,
+        "deadline_us": 1000
+      }
+    },
+    {
+      "id": "SLA24",
+      "archived": true,
+      "input": {
+        "tokens": 20,
+        "required_tokens": 32,
+        "queue_us": 25,
+        "prefill_us": 175,
+        "decode_us": 420,
+        "deadline_us": 1000
+      }
+    },
+    {
+      "id": "SLA25",
+      "archived": true,
+      "input": {
+        "tokens": 32,
+        "required_tokens": 32,
+        "queue_us": 120,
+        "prefill_us": 260,
+        "decode_us": 790,
+        "deadline_us": 1000
+      }
+    },
+    {
+      "id": "SLA26",
+      "archived": true,
+      "input": {
+        "tokens": 32,
+        "required_tokens": 32,
+        "queue_us": 340,
+        "prefill_us": 280,
+        "decode_us": 680,
+        "deadline_us": 1000
+      }
+    },
+    {
+      "id": "SLA27",
+      "archived": true,
+      "input": {
+        "tokens": 32,
+        "required_tokens": 32,
+        "queue_us": 95,
+        "prefill_us": 240,
+        "decode_us": 920,
+        "deadline_us": 1000
+      }
+    },
+    {
+      "id": "SLA28",
+      "archived": true,
+      "input": {
+        "tokens": 32,
+        "required_tokens": 32,
+        "queue_us": 180,
+        "prefill_us": 290,
+        "decode_us": 740,
+        "deadline_us": 1000
+      }
+    },
+    {
+      "id": "SLA29",
+      "archived": true,
+      "input": {
+        "tokens": 32,
+        "required_tokens": 32,
+        "queue_us": 420,
+        "prefill_us": 250,
+        "decode_us": 690,
+        "deadline_us": 1000
+      }
+    },
+    {
+      "id": "SLA30",
+      "archived": true,
+      "input": {
+        "tokens": 32,
+        "required_tokens": 32,
+        "queue_us": 75,
+        "prefill_us": 230,
+        "decode_us": 980,
+        "deadline_us": 1000
+      }
+    },
+    {
+      "id": "SLA31",
+      "archived": true,
+      "input": {
+        "tokens": 32,
+        "required_tokens": 32,
+        "queue_us": 110,
+        "prefill_us": 220,
+        "decode_us": 671,
+        "deadline_us": 1000
+      }
+    },
+    {
+      "id": "SLA32",
+      "archived": true,
+      "input": {
+        "tokens": 32,
+        "required_tokens": 32,
+        "queue_us": 260,
+        "prefill_us": 310,
+        "decode_us": 810,
+        "deadline_us": 1000
+      }
+    }
+  ],
+  "spec_digest": "cd215cc08bcdfcc02d48a4f6f12407025d83353af01b92d5db6ff25df4355b59"
+}

@@ -1,0 +1,704 @@
+{
+  "schema": "benchmark-bounty-spec/1",
+  "id": "tool-call-json-audit",
+  "title": "LLM Tool-Call Canonical JSON Equivalence Audit",
+  "version": "1.0.0",
+  "capability": {
+    "domain": "tool-calling",
+    "test": "canonical-json-equivalence"
+  },
+  "oracle": "valid JSON equal up to key order, whitespace, int/float form, and 1e-6 tolerance (bool disjoint from int)",
+  "source": "synthetic LLM function-calling grading regression fixture (60 calls)",
+  "synthetic": true,
+  "methods": [
+    "canonical_json",
+    "structural_cmp"
+  ],
+  "strategies": [
+    "format_first",
+    "numeric_first"
+  ],
+  "roots": [
+    "json/key-order",
+    "json/whitespace",
+    "json/numeric-equivalence"
+  ],
+  "rule": {
+    "type": "json_equiv",
+    "actual": "output",
+    "expected": "reference",
+    "ignore_key_order": true,
+    "ignore_whitespace": true,
+    "numeric_int_float_equiv": true,
+    "numeric_tolerance": 1e-06,
+    "require_valid_json": true
+  },
+  "root_rules": [
+    {
+      "root": "json/key-order",
+      "when": {
+        "type": "all",
+        "rules": [
+          {
+            "type": "json_equiv",
+            "actual": "output",
+            "expected": "reference",
+            "ignore_key_order": true,
+            "ignore_whitespace": false,
+            "numeric_int_float_equiv": false,
+            "numeric_tolerance": 0
+          },
+          {
+            "type": "not",
+            "rule": {
+              "type": "string_rule",
+              "actual": "output",
+              "op": "equals",
+              "expected": "reference"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "root": "json/whitespace",
+      "when": {
+        "type": "all",
+        "rules": [
+          {
+            "type": "json_equiv",
+            "actual": "output",
+            "expected": "reference",
+            "ignore_key_order": true,
+            "ignore_whitespace": true,
+            "numeric_int_float_equiv": false,
+            "numeric_tolerance": 0
+          },
+          {
+            "type": "not",
+            "rule": {
+              "type": "json_equiv",
+              "actual": "output",
+              "expected": "reference",
+              "ignore_key_order": true,
+              "ignore_whitespace": false,
+              "numeric_int_float_equiv": false,
+              "numeric_tolerance": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "root": "json/numeric-equivalence",
+      "when": {
+        "type": "all",
+        "rules": [
+          {
+            "type": "json_equiv",
+            "actual": "output",
+            "expected": "reference",
+            "ignore_key_order": true,
+            "ignore_whitespace": true,
+            "numeric_int_float_equiv": true,
+            "numeric_tolerance": 1e-06,
+            "require_valid_json": true
+          },
+          {
+            "type": "not",
+            "rule": {
+              "type": "json_equiv",
+              "actual": "output",
+              "expected": "reference",
+              "ignore_key_order": true,
+              "ignore_whitespace": true,
+              "numeric_int_float_equiv": false,
+              "numeric_tolerance": 0
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "signals": {
+    "format_first": {
+      "type": "diversity_buckets",
+      "filter_archived": false,
+      "buckets": [
+        {
+          "type": "json_hint",
+          "actual": "output",
+          "expected": "reference",
+          "kind": "whitespace_only"
+        },
+        {
+          "type": "json_hint",
+          "actual": "output",
+          "expected": "reference",
+          "kind": "reordered_tokens"
+        }
+      ]
+    },
+    "numeric_first": {
+      "type": "diversity_buckets",
+      "filter_archived": false,
+      "buckets": [
+        {
+          "type": "json_hint",
+          "actual": "output",
+          "expected": "reference",
+          "kind": "numeric_notation"
+        },
+        {
+          "type": "json_hint",
+          "actual": "output",
+          "expected": "reference",
+          "kind": "reordered_tokens"
+        }
+      ]
+    }
+  },
+  "records": [
+    {
+      "id": "TC01",
+      "archived": true,
+      "input": {
+        "tool": "get_weather",
+        "output": "{\"city\":\"Tokyo\",\"unit\":\"celsius\"}",
+        "reference": "{\"city\":\"Tokyo\",\"unit\":\"celsius\"}"
+      }
+    },
+    {
+      "id": "TC02",
+      "archived": true,
+      "input": {
+        "tool": "get_weather",
+        "output": "{\"city\":\"Berlin\",\"unit\":\"fahrenheit\"}",
+        "reference": "{\"city\":\"Berlin\",\"unit\":\"fahrenheit\"}"
+      }
+    },
+    {
+      "id": "TC03",
+      "archived": true,
+      "input": {
+        "tool": "search_docs",
+        "output": "{\"limit\":5,\"query\":\"bft consensus\"}",
+        "reference": "{\"limit\":5,\"query\":\"bft consensus\"}"
+      }
+    },
+    {
+      "id": "TC04",
+      "archived": true,
+      "input": {
+        "tool": "search_docs",
+        "output": "{\"limit\":10,\"query\":\"bittensor yuma\"}",
+        "reference": "{\"limit\":10,\"query\":\"bittensor yuma\"}"
+      }
+    },
+    {
+      "id": "TC05",
+      "archived": true,
+      "input": {
+        "tool": "create_ticket",
+        "output": "{\"priority\":\"high\",\"title\":\"Timeout on node 3\"}",
+        "reference": "{\"priority\":\"high\",\"title\":\"Timeout on node 3\"}"
+      }
+    },
+    {
+      "id": "TC06",
+      "archived": true,
+      "input": {
+        "tool": "create_ticket",
+        "output": "{\"priority\":\"low\",\"title\":\"Docs typo in README\"}",
+        "reference": "{\"priority\":\"low\",\"title\":\"Docs typo in README\"}"
+      }
+    },
+    {
+      "id": "TC07",
+      "archived": true,
+      "input": {
+        "tool": "book_flight",
+        "output": "{\"dest\":\"SFO\",\"origin\":\"JFK\",\"seats\":1}",
+        "reference": "{\"dest\":\"SFO\",\"origin\":\"JFK\",\"seats\":1}"
+      }
+    },
+    {
+      "id": "TC08",
+      "archived": true,
+      "input": {
+        "tool": "book_flight",
+        "output": "{\"dest\":\"NRT\",\"origin\":\"LAX\",\"seats\":2}",
+        "reference": "{\"dest\":\"NRT\",\"origin\":\"LAX\",\"seats\":2}"
+      }
+    },
+    {
+      "id": "TC09",
+      "archived": true,
+      "input": {
+        "tool": "query_sql",
+        "output": "{\"limit\":25,\"table\":\"audit_orders\"}",
+        "reference": "{\"limit\":25,\"table\":\"audit_orders\"}"
+      }
+    },
+    {
+      "id": "TC10",
+      "archived": true,
+      "input": {
+        "tool": "query_sql",
+        "output": "{\"limit\":100,\"table\":\"miner_weights\"}",
+        "reference": "{\"limit\":100,\"table\":\"miner_weights\"}"
+      }
+    },
+    {
+      "id": "TC11",
+      "archived": true,
+      "input": {
+        "tool": "send_email",
+        "output": "{\"subject\":\"Audit ready\",\"to\":\"ops@example.org\"}",
+        "reference": "{\"subject\":\"Audit ready\",\"to\":\"ops@example.org\"}"
+      }
+    },
+    {
+      "id": "TC12",
+      "archived": true,
+      "input": {
+        "tool": "send_email",
+        "output": "{\"subject\":\"Weekly summary\",\"to\":\"lead@example.org\"}",
+        "reference": "{\"subject\":\"Weekly summary\",\"to\":\"lead@example.org\"}"
+      }
+    },
+    {
+      "id": "TC13",
+      "archived": true,
+      "input": {
+        "tool": "update_calendar",
+        "output": "{\"duration_min\":30,\"title\":\"Protocol review\"}",
+        "reference": "{\"duration_min\":30,\"title\":\"Protocol review\"}"
+      }
+    },
+    {
+      "id": "TC14",
+      "archived": true,
+      "input": {
+        "tool": "update_calendar",
+        "output": "{\"duration_min\":60,\"title\":\"Design sync\"}",
+        "reference": "{\"duration_min\":60,\"title\":\"Design sync\"}"
+      }
+    },
+    {
+      "id": "TC15",
+      "archived": true,
+      "input": {
+        "tool": "run_tests",
+        "output": "{\"suite\":\"unit\",\"verbose\":false}",
+        "reference": "{\"suite\":\"unit\",\"verbose\":false}"
+      }
+    },
+    {
+      "id": "TC16",
+      "archived": true,
+      "input": {
+        "tool": "run_tests",
+        "output": "{\"suite\":\"integration\",\"verbose\":true}",
+        "reference": "{\"suite\":\"integration\",\"verbose\":true}"
+      }
+    },
+    {
+      "id": "TC17",
+      "archived": true,
+      "input": {
+        "tool": "fetch_metrics",
+        "output": "{\"metric\":\"p99_ms\",\"window\":\"1h\"}",
+        "reference": "{\"metric\":\"p99_ms\",\"window\":\"1h\"}"
+      }
+    },
+    {
+      "id": "TC18",
+      "archived": true,
+      "input": {
+        "tool": "fetch_metrics",
+        "output": "{\"metric\":\"error_rate\",\"window\":\"24h\"}",
+        "reference": "{\"metric\":\"error_rate\",\"window\":\"24h\"}"
+      }
+    },
+    {
+      "id": "TC19",
+      "archived": true,
+      "input": {
+        "tool": "lookup_order",
+        "output": "{\"include_items\":true,\"order_id\":\"ORD-1042\"}",
+        "reference": "{\"include_items\":true,\"order_id\":\"ORD-1042\"}"
+      }
+    },
+    {
+      "id": "TC20",
+      "archived": true,
+      "input": {
+        "tool": "lookup_order",
+        "output": "{\"include_items\":false,\"order_id\":\"ORD-2088\"}",
+        "reference": "{\"include_items\":false,\"order_id\":\"ORD-2088\"}"
+      }
+    },
+    {
+      "id": "TC21",
+      "archived": true,
+      "input": {
+        "tool": "calculate_tax",
+        "output": "{\"amount\":120.5,\"region\":\"CA\"}",
+        "reference": "{\"amount\":120.5,\"region\":\"CA\"}"
+      }
+    },
+    {
+      "id": "TC22",
+      "archived": true,
+      "input": {
+        "tool": "calculate_tax",
+        "output": "{\"amount\":89.99,\"region\":\"NY\"}",
+        "reference": "{\"amount\":89.99,\"region\":\"NY\"}"
+      }
+    },
+    {
+      "id": "TC23",
+      "archived": true,
+      "input": {
+        "tool": "translate_text",
+        "output": "{\"target\":\"es\",\"text\":\"Build complete\"}",
+        "reference": "{\"target\":\"es\",\"text\":\"Build complete\"}"
+      }
+    },
+    {
+      "id": "TC24",
+      "archived": true,
+      "input": {
+        "tool": "translate_text",
+        "output": "{\"target\":\"ja\",\"text\":\"Check passed\"}",
+        "reference": "{\"target\":\"ja\",\"text\":\"Check passed\"}"
+      }
+    },
+    {
+      "id": "TC25",
+      "archived": true,
+      "input": {
+        "tool": "list_files",
+        "output": "{\"path\":\"src/subnet\",\"recursive\":true}",
+        "reference": "{\"path\":\"src/subnet\",\"recursive\":true}"
+      }
+    },
+    {
+      "id": "TC26",
+      "archived": true,
+      "input": {
+        "tool": "list_files",
+        "output": "{\"path\":\"docs\",\"recursive\":false}",
+        "reference": "{\"path\":\"docs\",\"recursive\":false}"
+      }
+    },
+    {
+      "id": "TC27",
+      "archived": true,
+      "input": {
+        "tool": "ping_service",
+        "output": "{\"region\":\"us-east-1\",\"timeout_s\":5}",
+        "reference": "{\"region\":\"us-east-1\",\"timeout_s\":5}"
+      }
+    },
+    {
+      "id": "TC28",
+      "archived": true,
+      "input": {
+        "tool": "ping_service",
+        "output": "{\"region\":\"eu-west-1\",\"timeout_s\":10}",
+        "reference": "{\"region\":\"eu-west-1\",\"timeout_s\":10}"
+      }
+    },
+    {
+      "id": "TC29",
+      "archived": false,
+      "input": {
+        "tool": "get_weather",
+        "output": "{\"unit\":\"celsius\",\"city\":\"Paris\"}",
+        "reference": "{\"city\":\"Paris\",\"unit\":\"celsius\"}"
+      }
+    },
+    {
+      "id": "TC30",
+      "archived": false,
+      "input": {
+        "tool": "search_docs",
+        "output": "{\"query\":\"commit reveal\",\"limit\":8}",
+        "reference": "{\"limit\":8,\"query\":\"commit reveal\"}"
+      }
+    },
+    {
+      "id": "TC31",
+      "archived": false,
+      "input": {
+        "tool": "book_flight",
+        "output": "{\"seats\":2,\"origin\":\"SEA\",\"dest\":\"ORD\"}",
+        "reference": "{\"dest\":\"ORD\",\"origin\":\"SEA\",\"seats\":2}"
+      }
+    },
+    {
+      "id": "TC32",
+      "archived": false,
+      "input": {
+        "tool": "create_ticket",
+        "output": "{\"title\":\"Retry queue full\",\"priority\":\"medium\"}",
+        "reference": "{\"priority\":\"medium\",\"title\":\"Retry queue full\"}"
+      }
+    },
+    {
+      "id": "TC33",
+      "archived": false,
+      "input": {
+        "tool": "run_tests",
+        "output": "{\"verbose\":true,\"suite\":\"smoke\"}",
+        "reference": "{\"suite\":\"smoke\",\"verbose\":true}"
+      }
+    },
+    {
+      "id": "TC34",
+      "archived": false,
+      "input": {
+        "tool": "lookup_order",
+        "output": "{\"order_id\":\"ORD-5510\",\"include_items\":true}",
+        "reference": "{\"include_items\":true,\"order_id\":\"ORD-5510\"}"
+      }
+    },
+    {
+      "id": "TC35",
+      "archived": false,
+      "input": {
+        "tool": "get_weather",
+        "output": "{\"city\": \"London\", \"unit\": \"celsius\"}",
+        "reference": "{\"city\":\"London\",\"unit\":\"celsius\"}"
+      }
+    },
+    {
+      "id": "TC36",
+      "archived": false,
+      "input": {
+        "tool": "search_docs",
+        "output": "{\n  \"limit\": 4,\n  \"query\": \"subtensor\"\n}",
+        "reference": "{\"limit\":4,\"query\":\"subtensor\"}"
+      }
+    },
+    {
+      "id": "TC37",
+      "archived": false,
+      "input": {
+        "tool": "query_sql",
+        "output": "{\"limit\": 50, \"table\": \"settlements\"}",
+        "reference": "{\"limit\":50,\"table\":\"settlements\"}"
+      }
+    },
+    {
+      "id": "TC38",
+      "archived": false,
+      "input": {
+        "tool": "send_email",
+        "output": "{\n  \"subject\": \"Cert issued\",\n  \"to\": \"audit@example.org\"\n}",
+        "reference": "{\"subject\":\"Cert issued\",\"to\":\"audit@example.org\"}"
+      }
+    },
+    {
+      "id": "TC39",
+      "archived": false,
+      "input": {
+        "tool": "fetch_metrics",
+        "output": "{\"metric\": \"throughput\", \"window\": \"15m\"}",
+        "reference": "{\"metric\":\"throughput\",\"window\":\"15m\"}"
+      }
+    },
+    {
+      "id": "TC40",
+      "archived": false,
+      "input": {
+        "tool": "translate_text",
+        "output": "{\n  \"target\": \"fr\",\n  \"text\": \"Verified\"\n}",
+        "reference": "{\"target\":\"fr\",\"text\":\"Verified\"}"
+      }
+    },
+    {
+      "id": "TC41",
+      "archived": false,
+      "input": {
+        "tool": "calculate_tax",
+        "output": "{\"amount\":20.0,\"region\":\"TX\"}",
+        "reference": "{\"amount\":20,\"region\":\"TX\"}"
+      }
+    },
+    {
+      "id": "TC42",
+      "archived": false,
+      "input": {
+        "tool": "ping_service",
+        "output": "{\"region\":\"ap-south-1\",\"timeout_s\":10.0}",
+        "reference": "{\"region\":\"ap-south-1\",\"timeout_s\":10}"
+      }
+    },
+    {
+      "id": "TC43",
+      "archived": false,
+      "input": {
+        "tool": "query_sql",
+        "output": "{\"limit\":1e2,\"table\":\"epochs\"}",
+        "reference": "{\"limit\":100,\"table\":\"epochs\"}"
+      }
+    },
+    {
+      "id": "TC44",
+      "archived": false,
+      "input": {
+        "tool": "update_calendar",
+        "output": "{\"duration_min\":45.0,\"title\":\"Retro\"}",
+        "reference": "{\"duration_min\":45,\"title\":\"Retro\"}"
+      }
+    },
+    {
+      "id": "TC45",
+      "archived": false,
+      "input": {
+        "tool": "calculate_tax",
+        "output": "{\"amount\":3.1415924,\"region\":\"WA\"}",
+        "reference": "{\"amount\":3.141592,\"region\":\"WA\"}"
+      }
+    },
+    {
+      "id": "TC46",
+      "archived": false,
+      "input": {
+        "tool": "book_flight",
+        "output": "{\"dest\":\"BOS\",\"origin\":\"DEN\",\"seats\":3.0}",
+        "reference": "{\"dest\":\"BOS\",\"origin\":\"DEN\",\"seats\":3}"
+      }
+    },
+    {
+      "id": "TC47",
+      "archived": false,
+      "input": {
+        "tool": "get_weather",
+        "output": "{\"city\":\"Rome\",\"unit\":\"celsius\"}",
+        "reference": "{\"city\":\"Milan\",\"unit\":\"celsius\"}"
+      }
+    },
+    {
+      "id": "TC48",
+      "archived": false,
+      "input": {
+        "tool": "search_docs",
+        "output": "{\"limit\":5,\"query\":\"yuma\"}",
+        "reference": "{\"limit\":10,\"query\":\"yuma\"}"
+      }
+    },
+    {
+      "id": "TC49",
+      "archived": false,
+      "input": {
+        "tool": "create_ticket",
+        "output": "{\"priority\":\"low\",\"title\":\"Crash\"}",
+        "reference": "{\"priority\":\"high\",\"title\":\"Crash\"}"
+      }
+    },
+    {
+      "id": "TC50",
+      "archived": false,
+      "input": {
+        "tool": "run_tests",
+        "output": "{\"suite\":\"unit\",\"verbose\":true}",
+        "reference": "{\"suite\":\"unit\",\"verbose\":1}"
+      }
+    },
+    {
+      "id": "TC51",
+      "archived": false,
+      "input": {
+        "tool": "lookup_order",
+        "output": "{\"include_items\":false,\"order_id\":\"ORD-9\"}",
+        "reference": "{\"include_items\":0,\"order_id\":\"ORD-9\"}"
+      }
+    },
+    {
+      "id": "TC52",
+      "archived": false,
+      "input": {
+        "tool": "book_flight",
+        "output": "{\"dest\":\"SFO\",\"origin\":\"JFK\"}",
+        "reference": "{\"dest\":\"SFO\",\"origin\":\"JFK\",\"seats\":1}"
+      }
+    },
+    {
+      "id": "TC53",
+      "archived": false,
+      "input": {
+        "tool": "query_sql",
+        "output": "{\"extra\":1,\"limit\":10,\"table\":\"logs\"}",
+        "reference": "{\"limit\":10,\"table\":\"logs\"}"
+      }
+    },
+    {
+      "id": "TC54",
+      "archived": false,
+      "input": {
+        "tool": "send_email",
+        "output": "{\"subject\":\"Hi\",\"to\":\"a@example.org",
+        "reference": "{\"subject\":\"Hi\",\"to\":\"a@example.org\"}"
+      }
+    },
+    {
+      "id": "TC55",
+      "archived": false,
+      "input": {
+        "tool": "calculate_tax",
+        "output": "{\"amount\":3.1415,\"region\":\"OR\"}",
+        "reference": "{\"amount\":3.1416,\"region\":\"OR\"}"
+      }
+    },
+    {
+      "id": "TC56",
+      "archived": false,
+      "input": {
+        "tool": "calculate_tax",
+        "output": "{\"amount\":100.0,\"region\":\"FL\"}",
+        "reference": "{\"amount\":101.0,\"region\":\"FL\"}"
+      }
+    },
+    {
+      "id": "TC57",
+      "archived": false,
+      "input": {
+        "tool": "fetch_metrics",
+        "output": "{\"metric\":\"latency\",\"window\":\"5m\"}",
+        "reference": "{\"metric\":\"latency\",\"window\":\"1h\"}"
+      }
+    },
+    {
+      "id": "TC58",
+      "archived": false,
+      "input": {
+        "tool": "list_files",
+        "output": "{\"path\":\"src\",\"recursive\":false}",
+        "reference": "{\"path\":\"src\",\"recursive\":true}"
+      }
+    },
+    {
+      "id": "TC59",
+      "archived": false,
+      "input": {
+        "tool": "ping_service",
+        "output": "{\"region\":\"us-west-2\",\"timeout_s\":2}",
+        "reference": "{\"region\":\"us-west-2\",\"timeout_s\":3}"
+      }
+    },
+    {
+      "id": "TC60",
+      "archived": false,
+      "input": {
+        "tool": "get_weather",
+        "output": "{\"city\":\"Tokyo\",\"city\":\"Osaka\"}",
+        "reference": "{\"city\":\"Tokyo\",\"unit\":\"celsius\"}"
+      }
+    }
+  ],
+  "spec_digest": "e33bf6115df9a8cae67c452ddf3b1ed662b2834f2ee60c347b902756aca725d5"
+}

@@ -18,14 +18,48 @@ RETRIEVAL = "retrieval-at-2"
 INFRA = "inference-deadline"
 EARLY = "serving/first-token-versus-complete-prefix"
 TASKS = (MATH, RETRIEVAL, INFRA)
-STRATEGIES = {
-    MATH: ("round_robin", "random"),
-    RETRIEVAL: ("repeated", "tail"),
-    INFRA: ("long_tail", "late_start"),
-}
+_SPEC_REGISTRY = {}
+
+
+class _StrategiesDict(dict):
+    def __contains__(self, key):
+        return super().__contains__(key) or key in _SPEC_REGISTRY
+
+    def __getitem__(self, key):
+        if super().__contains__(key):
+            return super().__getitem__(key)
+        if key in _SPEC_REGISTRY:
+            return _SPEC_REGISTRY[key].strategies
+        raise KeyError(key)
+
+
+STRATEGIES = _StrategiesDict(
+    {
+        MATH: ("round_robin", "random"),
+        RETRIEVAL: ("repeated", "tail"),
+        INFRA: ("long_tail", "late_start"),
+    }
+)
+
+
+def is_spec_task(task):
+    return isinstance(task, str) and task.startswith("spec:")
+
+
+def register_spec(adapter):
+    _SPEC_REGISTRY[adapter.task_id] = adapter
+    return adapter.task_id
+
+
+def _spec_adapter(task):
+    adapter = _SPEC_REGISTRY.get(task)
+    require(adapter is not None, f"Unregistered declarative spec task: {task!r}")
+    return adapter
 
 
 def methods(task):
+    if is_spec_task(task):
+        return _spec_adapter(task).methods
     if task == INFRA:
         return ("delivery_time", "remaining_budget")
     return ("cross", "symbolic")
@@ -44,6 +78,8 @@ def require(condition, message):
 
 @lru_cache(None)
 def records(task):
+    if is_spec_task(task):
+        return _spec_adapter(task).records()
     if task == MATH:
         return vsr.scope(vsr.contract())
     if task == INFRA:
@@ -75,6 +111,8 @@ def records(task):
 
 
 def roots(task):
+    if is_spec_task(task):
+        return list(_spec_adapter(task).roots)
     if task == MATH:
         return [vsr.CAUSE]
     if task == INFRA:
@@ -85,6 +123,8 @@ def roots(task):
 
 def reference(task, r):
     """Validator's independent predicate, applied only to challenged/disputed and sampled rows."""
+    if is_spec_task(task):
+        return _spec_adapter(task).reference(r)
     if task == MATH:
         return vsr.fraction_value(r["answer"]) == vsr.fraction_value(r["reference"])
     if task == INFRA:
@@ -93,6 +133,8 @@ def reference(task, r):
 
 
 def root_cause(task, r):
+    if is_spec_task(task):
+        return _spec_adapter(task).root_cause(r)
     if task == MATH:
         return vsr.CAUSE
     if task == INFRA:
@@ -103,6 +145,8 @@ def root_cause(task, r):
 
 def grade(task, v):
     require(v in ("v1", "v2"), "Unknown version")
+    if is_spec_task(task):
+        return _spec_adapter(task).published(v)
     rows = records(task)
     if v == "v1":
         return tuple(r["archived"] for r in rows)
@@ -128,6 +172,8 @@ def bits(values):
 
 def truth(task, method):
     """Distinct implementations in separate processes. Never reads validator labels."""
+    if is_spec_task(task):
+        return _spec_adapter(task).truth(method)
     rows = records(task)
     if task == MATH:
         if method == "cross":
@@ -179,6 +225,8 @@ def audit(task, method, version):
 
 def miner_check(task, row):
     """A miner-side check of its shortlist without the validator's reference."""
+    if is_spec_task(task):
+        return _spec_adapter(task).miner_check(row)
     if task == MATH:
         a, b = vsr.product_ratio(row["answer"])
         c, d = vsr.product_ratio(row["reference"])
@@ -191,6 +239,8 @@ def miner_check(task, row):
 
 
 def investigate(task, strategy, seed, version="v1"):
+    if is_spec_task(task):
+        return _spec_adapter(task).investigate(strategy, seed, version)
     rows = records(task)
     if task == MATH:
         ids = propose(rows, strategy, seed, LIMIT)
@@ -250,6 +300,8 @@ def investigate(task, strategy, seed, version="v1"):
 
 @lru_cache(None)
 def manifest(task):
+    if is_spec_task(task):
+        return _spec_adapter(task).manifest()
     rows = records(task)
     extra = {}
     if task == INFRA:
@@ -298,13 +350,22 @@ def contract(
     *,
     single_version=None,
     budget_points=100,
+    audit_spec=None,
 ):
     require(
         valid_budget(budget_points), "Budget must be 10 to 10000 points in steps of 10"
     )
     versions = editions(single_version)
+    adapter = None
+    if audit_spec is not None:
+        from subnet.specs import validate_spec
+
+        adapter = validate_spec(audit_spec)
+        require(task == adapter.task_id, "Task ID does not match embedded audit spec")
+    elif is_spec_task(task):
+        adapter = _spec_adapter(task)
     require(
-        task in TASKS and type(seed) is int and 0 <= seed < 1000,
+        (adapter is not None or task in TASKS) and type(seed) is int and 0 <= seed < 1000,
         "Bad benchmark or seed",
     )
     require(
@@ -317,12 +378,15 @@ def contract(
         and all(len(x) == 64 for x in draws.values()),
         "A distinct sealed draw is required for each version",
     )
+    benchmark = adapter.manifest() if adapter is not None else manifest(task)
+    spec_methods = adapter.methods if adapter is not None else methods(task)
+    row_count = len(adapter.records()) if adapter is not None else len(records(task))
     spec = dict(
         order=order,
-        benchmark=manifest(task),
+        benchmark=benchmark,
         registry=registry,
         seed=seed,
-        policies=dict(zip(("3", "4"), methods(task), strict=True)),
+        policies=dict(zip(("3", "4"), spec_methods, strict=True)),
         draw_commitments=draws,
         roles={"1": "challenge", "2": "challenge", "3": "audit", "4": "audit"},
         version_order=versions,
@@ -332,9 +396,11 @@ def contract(
         bounty=budget_points * 70,
         units="hundredths of one simulated point",
         max_reports=LIMIT,
-        sample_size=min(64, len(records(task))),
+        sample_size=min(64, row_count),
         call_timeout=60,
     )
+    if adapter is not None:
+        spec["audit_spec"] = adapter.raw
     if chain is not None:
         from subnet.localchain import GENESIS
 
@@ -360,6 +426,29 @@ def contract(
 
 def check_contract(spec):
     task = spec["benchmark"]["task"]
+    embedded = spec.get("audit_spec")
+    if is_spec_task(task) or embedded is not None:
+        require(embedded is not None, "Declarative spec task requires embedded audit_spec")
+        from subnet.specs import validate_spec
+
+        adapter = validate_spec(embedded)
+        require(task == adapter.task_id, "Task ID does not match embedded audit spec")
+        expected = contract(
+            task,
+            spec["order"],
+            spec["registry"],
+            spec["seed"],
+            spec["draw_commitments"],
+            spec.get("chain"),
+            budget_points=spec["budget"] // 100,
+            single_version=spec["version_order"][0]
+            if len(spec["version_order"]) == 1
+            else None,
+            audit_spec=embedded,
+        )
+        require(digest(spec) == digest(expected), "Contract mismatch")
+        register_spec(adapter)
+        return task
     expected = contract(
         task,
         spec["order"],

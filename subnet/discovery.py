@@ -11,7 +11,7 @@ from dataclasses import asdict, dataclass
 from bounty.protocol import ROOT, digest
 from subnet.market import certificate_active
 from subnet.proof import verify_bundle
-from subnet.tasks import INFRA, MATH, RETRIEVAL, require
+from subnet.tasks import INFRA, MATH, RETRIEVAL, is_spec_task, require
 
 SOURCES = {
     INFRA: "evidence/infra/localnet.json",
@@ -31,6 +31,13 @@ class Need:
 
 def capability(task, spec):
     data = spec["benchmark"]
+    if is_spec_task(task):
+        return Need(
+            data["domain"],
+            data["test"],
+            prefix_tokens=data.get("prefix_tokens"),
+            deadline_us=data.get("deadline_us"),
+        )
     if task == INFRA:
         return Need(
             "inference",
@@ -149,16 +156,61 @@ def match(need, offers, *, field_evidence=False):
     )
 
 
+def inspect_spec(spec_or_path, *, field_evidence=False):
+    """Inspect a declarative AuditSpec and match its Need against local catalog offers."""
+    from subnet.specs import AuditSpecAdapter, load_spec, validate_spec
+
+    if isinstance(spec_or_path, AuditSpecAdapter):
+        adapter = spec_or_path
+    elif isinstance(spec_or_path, dict):
+        adapter = validate_spec(spec_or_path)
+    else:
+        adapter = load_spec(spec_or_path, register=False)
+    info = adapter.manifest()
+    need = capability(adapter.task_id, {"benchmark": info})
+    return dict(
+        scope="spec_only",
+        task=adapter.task_id,
+        spec_id=info["spec_id"],
+        spec_digest=info["spec_digest"],
+        title=info["spec_title"],
+        version=info["spec_version"],
+        rows=info["rows"],
+        roots=info["roots"],
+        methods=list(adapter.methods),
+        strategies=list(adapter.strategies),
+        oracle=info["oracle"],
+        source=info["source"],
+        synthetic=info["synthetic"],
+        graders=info["graders"],
+        need=asdict(need),
+        **match(need, catalog(), field_evidence=field_evidence),
+    )
+
+
 def main():
     templates = examples()
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--need", choices=list(templates), required=True)
+    target = parser.add_mutually_exclusive_group(required=True)
+    target.add_argument("--need", choices=list(templates))
+    target.add_argument(
+        "--spec",
+        help="Path to a declarative AuditSpec JSON file to inspect and match",
+    )
     parser.add_argument(
         "--field-evidence",
         action="store_true",
         help="Require measured downstream business utility",
     )
     args = parser.parse_args()
+    if args.spec:
+        print(
+            json.dumps(
+                inspect_spec(args.spec, field_evidence=args.field_evidence),
+                indent=2,
+            )
+        )
+        return
     need = templates[args.need]
     print(
         json.dumps(
